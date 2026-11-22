@@ -4,48 +4,55 @@ export default async function Home() {
   const t = await getTranslations("Hero");
   const nav = await getTranslations("Navigation");
   const locale = await getLocale();
-  const alternateLocale = locale === "sv" ? "en" : "sv";
 
   return (
     <main
       id="home"
-      className="min-h-screen overflow-hidden bg-cream text-charcoal"
+      className="relative min-h-screen overflow-hidden bg-charcoal text-white"
     >
+      <div className="absolute inset-0">
+        <video
+          className="h-full w-full object-cover"
+          src="/videos/kaytech-hero.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+        />
+        <div className="absolute inset-0 bg-charcoal/65" />
+        <div className="absolute inset-0 bg-gradient-to-r from-charcoal/80 via-charcoal/45 to-transparent" />
+      </div>
+
       <header className="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-6 py-7 lg:px-12">
         <a href={`/${locale}`} className="text-2xl font-bold tracking-tight">
-          KAY<span className="text-terracotta">.</span>TECH
+          KAY<span className="text-coral">.</span>TECH
         </a>
 
         <nav className="hidden items-center gap-10 text-sm font-medium md:flex">
-          <a href="#home" className="transition-colors hover:text-terracotta">
+          <a href="#home" className="transition-colors hover:text-coral">
             {nav("home")}
           </a>
-          <a
-            href="#services"
-            className="transition-colors hover:text-terracotta"
-          >
+          <a href="#services" className="transition-colors hover:text-coral">
             {nav("services")}
           </a>
-          <a href="#about" className="transition-colors hover:text-terracotta">
+          <a href="#about" className="transition-colors hover:text-coral">
             {nav("about")}
           </a>
-          <a
-            href="#contact"
-            className="transition-colors hover:text-terracotta"
-          >
+          <a href="#contact" className="transition-colors hover:text-coral">
             {nav("contact")}
           </a>
         </nav>
 
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1 rounded-full bg-white/70 p-1 shadow-sm">
+          <div className="flex items-center gap-1 rounded-full border border-white/20 bg-white/10 p-1 backdrop-blur-md">
             <a
               href="/sv"
               aria-current={locale === "sv" ? "page" : undefined}
               className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
                 locale === "sv"
-                  ? "bg-charcoal text-white"
-                  : "text-charcoal/60 hover:text-terracotta"
+                  ? "bg-white text-charcoal"
+                  : "text-white/70 hover:text-white"
               }`}
             >
               SV
@@ -56,8 +63,8 @@ export default async function Home() {
               aria-current={locale === "en" ? "page" : undefined}
               className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
                 locale === "en"
-                  ? "bg-charcoal text-white"
-                  : "text-charcoal/60 hover:text-terracotta"
+                  ? "bg-white text-charcoal"
+                  : "text-white/70 hover:text-white"
               }`}
             >
               EN
@@ -66,71 +73,42 @@ export default async function Home() {
 
           <a
             href="#contact"
-            className="hidden rounded-full bg-charcoal px-6 py-3 text-sm font-medium text-white transition hover:bg-terracotta sm:inline-flex"
+            className="hidden rounded-full bg-coral px-6 py-3 text-sm font-semibold text-white transition hover:bg-white hover:text-charcoal sm:inline-flex"
           >
             {t("button")} →
           </a>
         </div>
       </header>
 
-      <section className="mx-auto grid min-h-[75vh] max-w-7xl items-center gap-12 px-6 py-16 lg:grid-cols-2 lg:px-12 lg:py-24">
-        <div className="relative z-10">
-          <p className="mb-8 text-sm font-semibold uppercase tracking-[0.3em] text-terracotta">
+      <section className="relative z-10 mx-auto flex min-h-[calc(100svh-88px)] max-w-7xl items-center px-6 py-20 lg:px-12">
+        <div className="max-w-3xl">
+          <p className="mb-8 text-sm font-semibold uppercase tracking-[0.3em] text-coral">
             Digital Studio & Technology
           </p>
 
-          <h1 className="max-w-3xl text-5xl font-semibold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">
+          <h1 className="max-w-3xl text-5xl font-semibold leading-[1.08] tracking-tight sm:text-6xl lg:text-8xl">
             {t("title")}
-            <span className="text-terracotta">.</span>
+            <span className="text-coral">.</span>
           </h1>
 
-          <p className="mt-8 max-w-xl text-lg leading-relaxed text-charcoal/70">
+          <p className="mt-8 max-w-xl text-lg leading-relaxed text-white/80 sm:text-xl">
             {t("description")}
           </p>
 
           <div className="mt-10 flex flex-wrap gap-4">
             <a
               href="#contact"
-              className="rounded-full bg-terracotta px-8 py-4 text-sm font-semibold text-white transition hover:bg-charcoal"
+              className="rounded-full bg-coral px-8 py-4 text-sm font-semibold text-white transition hover:bg-white hover:text-charcoal"
             >
               {t("button")} →
             </a>
 
             <a
               href="#services"
-              className="rounded-full border border-charcoal/30 px-8 py-4 text-sm font-semibold transition hover:border-terracotta hover:text-terracotta"
+              className="rounded-full border border-white/40 px-8 py-4 text-sm font-semibold text-white transition hover:border-coral hover:bg-white/10"
             >
               {nav("services")}
             </a>
-          </div>
-        </div>
-
-        <div className="relative mx-auto aspect-[4/5] w-full max-w-lg lg:aspect-[5/6]">
-          <div className="absolute inset-0 rotate-6 rounded-[45%_45%_35%_35%] bg-peach" />
-
-          <div className="absolute inset-4 overflow-hidden rounded-[45%_45%_35%_35%] bg-gradient-to-br from-[#f7c9b3] via-[#df9879] to-[#a94f38]">
-            <div className="absolute -right-12 top-12 h-64 w-64 rounded-full bg-[#f9ddc9]/50 blur-2xl" />
-            <div className="absolute -bottom-16 -left-12 h-72 w-72 rounded-full bg-[#8f4433]/50 blur-2xl" />
-
-            <div className="absolute inset-0 flex flex-col justify-between p-8 text-white">
-              <span className="text-xs font-semibold uppercase tracking-[0.3em]">
-                KAY TECH
-              </span>
-
-              <div>
-                <p className="text-sm uppercase tracking-[0.2em] text-white/80">
-                  Creativity meets technology
-                </p>
-
-                <p className="mt-3 text-4xl font-semibold leading-tight tracking-tight">
-                  Imagine.
-                  <br />
-                  Create.
-                  <br />
-                  Innovate.
-                </p>
-              </div>
-            </div>
           </div>
         </div>
       </section>
