@@ -1,0 +1,13 @@
+{
+  "Navigation": {
+    "home": "Home",
+    "services": "Services",
+    "about": "About us",
+    "contact": "Contact"
+  },
+  "Hero": {
+    "title": "We create digital experiences",
+    "description": "We combine technology, creativity and strategy to develop digital solutions.",
+    "button": "Contact us"
+  }
+}

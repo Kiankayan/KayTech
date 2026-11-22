@@ -1,0 +1,13 @@
+{
+  "Navigation": {
+    "home": "Hem",
+    "services": "Tjänster",
+    "about": "Om oss",
+    "contact": "Kontakt"
+  },
+  "Hero": {
+    "title": "Vi skapar digitala upplevelser",
+    "description": "Vi kombinerar teknik, kreativitet och strategi för att utveckla digitala lösningar.",
+    "button": "Kontakta oss"
+  }
+}
