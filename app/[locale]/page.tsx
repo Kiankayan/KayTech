@@ -6,6 +6,7 @@ export default async function Home() {
   const s = await getTranslations("Services");
   const a = await getTranslations("About");
   const c = await getTranslations("Contact");
+  const f = await getTranslations("Footer");
   const locale = await getLocale();
 
   const services = [
@@ -273,6 +274,91 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      <footer className="bg-charcoal px-6 pb-8 pt-16 text-white lg:px-12">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid gap-12 border-b border-white/15 pb-12 md:grid-cols-3">
+            <div className="max-w-sm">
+              <a
+                href={`/${locale}`}
+                className="text-2xl font-bold tracking-tight"
+              >
+                KAY<span className="text-coral">.</span>TECH
+              </a>
+
+              <p className="mt-3 text-sm font-medium text-coral">
+                {f("tagline")}
+              </p>
+
+              <p className="mt-5 leading-relaxed text-white/60">
+                {f("description")}
+              </p>
+            </div>
+
+            <div>
+              <h3 className="text-sm font-semibold uppercase tracking-widest text-white/90">
+                {f("navigation")}
+              </h3>
+
+              <nav className="mt-6 flex flex-col items-start gap-4 text-sm text-white/60">
+                <a href="#home" className="transition-colors hover:text-coral">
+                  {nav("home")}
+                </a>
+                <a
+                  href="#services"
+                  className="transition-colors hover:text-coral"
+                >
+                  {nav("services")}
+                </a>
+                <a href="#about" className="transition-colors hover:text-coral">
+                  {nav("about")}
+                </a>
+              </nav>
+            </div>
+
+            <div>
+              <h3 className="text-sm font-semibold uppercase tracking-widest text-white/90">
+                {f("contact")}
+              </h3>
+
+              <a
+                href="#contact"
+                className="mt-6 inline-block text-sm text-white/60 transition-colors hover:text-coral"
+              >
+                {nav("contact")} →
+              </a>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-5 pt-8 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-xs text-white/40">
+              © {new Date().getFullYear()} KAY TECH. {f("rights")}
+            </p>
+
+            <div className="flex items-center gap-4 text-xs font-semibold">
+              <a
+                href="/sv"
+                className={`transition-colors hover:text-coral ${
+                  locale === "sv" ? "text-coral" : "text-white/50"
+                }`}
+              >
+                SV
+              </a>
+
+              <span className="text-white/20">|</span>
+
+              <a
+                href="/en"
+                className={`transition-colors hover:text-coral ${
+                  locale === "en" ? "text-coral" : "text-white/50"
+                }`}
+              >
+                EN
+              </a>
+            </div>
+          </div>
+        </div>
+      </footer>
     </main>
   );
 }
