@@ -332,7 +332,7 @@ export default async function Home() {
 
           <div className="flex flex-col gap-5 pt-8 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs text-white/40">
-              © {new Date().getFullYear()} KAY TECH. {f("rights")}
+              © 2026 KAY TECH. {f("rights")}
             </p>
 
             <div className="flex items-center gap-4 text-xs font-semibold">
