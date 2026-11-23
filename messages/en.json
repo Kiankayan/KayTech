@@ -40,6 +40,32 @@
     "emailLabel": "Send us an email",
     "availability": "We look forward to hearing from you."
   },
+  "ContactPage": {
+    "eyebrow": "Contact KAY TECH",
+    "title": "Let's talk about your project.",
+    "description": "Tell us about your ideas, challenges or needs. We'll get back to you as soon as possible.",
+    "name": "Name",
+    "namePlaceholder": "Your full name",
+    "email": "Email address",
+    "emailPlaceholder": "name@company.com",
+    "company": "Company",
+    "companyPlaceholder": "Your company name (optional)",
+    "service": "What do you need help with?",
+    "servicePlaceholder": "Select a service",
+    "webDevelopment": "Web Development",
+    "systemDevelopment": "System Development",
+    "itConsulting": "IT Consulting",
+    "other": "Other",
+    "message": "Tell us about your project",
+    "messagePlaceholder": "Please describe what you need help with...",
+    "submit": "Send inquiry",
+    "sending": "Sending...",
+    "successTitle": "Thank you for your inquiry!",
+    "successMessage": "Your message has been sent. We'll get back to you as soon as possible.",
+    "errorTitle": "Something went wrong",
+    "errorMessage": "Your message could not be sent. Please try again later.",
+    "required": "This field is required."
+  },
 
   "ITConsulting": {
     "eyebrow": "IT Consulting",
