@@ -20,5 +20,16 @@
     "systemDescription": "Custom-built systems and applications that simplify workflows and solve real business needs.",
     "consultingTitle": "IT Consulting",
     "consultingDescription": "Technical guidance and support for businesses looking to develop and improve their digital solutions."
+  },
+  "About": {
+    "eyebrow": "About KAY TECH",
+    "title": "Technology with vision and purpose.",
+    "description": "We believe in the power of technology to create new opportunities. KAY TECH combines technical expertise, creativity and a strategic perspective to develop digital solutions that make a difference.",
+    "innovationTitle": "Innovation",
+    "innovationDescription": "We explore new ideas and opportunities to create smarter digital solutions.",
+    "technologyTitle": "Technology",
+    "technologyDescription": "We use modern technology to build sustainable and well-designed solutions.",
+    "partnershipTitle": "Partnership",
+    "partnershipDescription": "We value close collaboration and long-term relationships."
   }
 }
