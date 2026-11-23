@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Navbar from "@/components/Navbar";
 import { getLocale, getTranslations } from "next-intl/server";
 
 export default async function Home() {
@@ -69,61 +70,16 @@ export default async function Home() {
           <div className="absolute inset-0 bg-gradient-to-r from-charcoal/80 via-charcoal/45 to-transparent" />
         </div>
 
-        <header className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-7 lg:px-12">
-          <a href={`/${locale}`} className="text-2xl font-bold tracking-tight">
-            KAY<span className="text-coral">.</span>TECH
-          </a>
-
-          <nav className="hidden items-center gap-10 text-sm font-medium md:flex">
-            <a href="#home" className="transition-colors hover:text-coral">
-              {nav("home")}
-            </a>
-            <a href="#services" className="transition-colors hover:text-coral">
-              {nav("services")}
-            </a>
-            <a href="#about" className="transition-colors hover:text-coral">
-              {nav("about")}
-            </a>
-            <a href="#contact" className="transition-colors hover:text-coral">
-              {nav("contact")}
-            </a>
-          </nav>
-
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1 rounded-full border border-white/20 bg-white/10 p-1 backdrop-blur-md">
-              <a
-                href="/sv"
-                aria-current={locale === "sv" ? "page" : undefined}
-                className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
-                  locale === "sv"
-                    ? "bg-white text-charcoal"
-                    : "text-white/70 hover:text-white"
-                }`}
-              >
-                SV
-              </a>
-
-              <a
-                href="/en"
-                aria-current={locale === "en" ? "page" : undefined}
-                className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
-                  locale === "en"
-                    ? "bg-white text-charcoal"
-                    : "text-white/70 hover:text-white"
-                }`}
-              >
-                EN
-              </a>
-            </div>
-
-            <a
-              href="#contact"
-              className="hidden rounded-full bg-coral px-6 py-3 text-sm font-semibold text-white transition hover:bg-white hover:text-charcoal sm:inline-flex"
-            >
-              {t("button")} →
-            </a>
-          </div>
-        </header>
+        <Navbar
+          locale={locale}
+          labels={{
+            home: nav("home"),
+            services: nav("services"),
+            about: nav("about"),
+            contact: nav("contact"),
+            button: t("button"),
+          }}
+        />
 
         <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center px-6 py-20 lg:px-12">
           <div className="max-w-3xl">
