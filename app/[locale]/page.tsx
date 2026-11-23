@@ -221,13 +221,13 @@ export default async function Home() {
               {c("description")}
             </p>
 
-            <a
-              href="mailto:contact@kaytech.se"
+            <Link
+              href={`/${locale}/contact`}
               className="mt-10 inline-flex items-center gap-4 rounded-full bg-coral px-8 py-4 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:text-charcoal"
             >
               {c("button")}
               <span className="text-xl">→</span>
-            </a>
+            </Link>
 
             <p className="mt-8 text-sm text-white/50">{c("emailLabel")}</p>
 
