@@ -42,6 +42,21 @@
     "availability": "Vi ser fram emot att höra från dig."
   },
 
+  "ITConsulting": {
+    "eyebrow": "IT-konsulting",
+    "title": "Rätt teknisk väg framåt för din verksamhet.",
+    "description": "Vi hjälper företag att fatta genomtänkta tekniska beslut, utveckla sina digitala lösningar och hitta rätt väg framåt i en föränderlig digital värld.",
+    "sectionTitle": "Teknisk kompetens som skapar möjligheter",
+    "sectionDescription": "Med ett strategiskt och lösningsorienterat perspektiv hjälper vi verksamheter att förstå sina tekniska behov och identifiera möjligheter till utveckling och förbättring.",
+    "featureOneTitle": "Teknisk rådgivning",
+    "featureOneDescription": "Stöd vid tekniska beslut, val av lösningar och planering av digital utveckling.",
+    "featureTwoTitle": "Digital utveckling",
+    "featureTwoDescription": "Vi identifierar möjligheter att förbättra och vidareutveckla befintliga digitala lösningar.",
+    "featureThreeTitle": "Strategisk vägledning",
+    "featureThreeDescription": "Vi hjälper dig att skapa en tydlig teknisk riktning utifrån verksamhetens mål och behov.",
+    "contactButton": "Diskutera ditt projekt"
+  },
+
   "Footer": {
     "tagline": "Digital Studio & Technology",
     "description": "Vi skapar digitala lösningar med teknik, kreativitet och vision.",

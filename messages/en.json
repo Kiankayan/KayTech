@@ -41,6 +41,21 @@
     "availability": "We look forward to hearing from you."
   },
 
+  "ITConsulting": {
+    "eyebrow": "IT Consulting",
+    "title": "The right technical direction for your business.",
+    "description": "We help businesses make informed technical decisions, develop their digital solutions and find the right direction in an evolving digital world.",
+    "sectionTitle": "Technical expertise that creates opportunities",
+    "sectionDescription": "With a strategic and solution-oriented approach, we help businesses understand their technical needs and identify opportunities for development and improvement.",
+    "featureOneTitle": "Technical Consulting",
+    "featureOneDescription": "Guidance on technical decisions, solution selection and digital development planning.",
+    "featureTwoTitle": "Digital Development",
+    "featureTwoDescription": "We identify opportunities to improve and further develop existing digital solutions.",
+    "featureThreeTitle": "Strategic Guidance",
+    "featureThreeDescription": "We help you establish a clear technical direction based on your business goals and needs.",
+    "contactButton": "Discuss your project"
+  },
+
   "Footer": {
     "tagline": "Digital Studio & Technology",
     "description": "We create digital solutions through technology, creativity and vision.",
