@@ -20,5 +20,17 @@
     "systemDescription": "Skräddarsydda system och applikationer som förenklar arbetsflöden och löser verkliga behov.",
     "consultingTitle": "IT-konsulting",
     "consultingDescription": "Teknisk rådgivning och stöd för företag som vill utveckla och förbättra sina digitala lösningar."
+  },
+
+  "About": {
+    "eyebrow": "Om KAY TECH",
+    "title": "Teknik med vision och syfte.",
+    "description": "Vi tror på teknikens kraft att skapa nya möjligheter. KAY TECH kombinerar teknisk kompetens, kreativitet och ett strategiskt perspektiv för att utveckla digitala lösningar som gör skillnad.",
+    "innovationTitle": "Innovation",
+    "innovationDescription": "Vi utforskar nya idéer och möjligheter för att skapa smartare digitala lösningar.",
+    "technologyTitle": "Teknik",
+    "technologyDescription": "Vi använder modern teknik för att bygga hållbara och genomtänkta lösningar.",
+    "partnershipTitle": "Samarbete",
+    "partnershipDescription": "Vi värdesätter nära samarbeten och långsiktiga relationer."
   }
 }
