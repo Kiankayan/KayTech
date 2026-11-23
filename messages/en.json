@@ -39,5 +39,13 @@
     "button": "Contact us",
     "emailLabel": "Send us an email",
     "availability": "We look forward to hearing from you."
+  },
+
+  "Footer": {
+    "tagline": "Digital Studio & Technology",
+    "description": "We create digital solutions through technology, creativity and vision.",
+    "navigation": "Explore",
+    "contact": "Contact",
+    "rights": "All rights reserved."
   }
 }
