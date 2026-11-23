@@ -4,6 +4,7 @@ export default async function Home() {
   const t = await getTranslations("Hero");
   const nav = await getTranslations("Navigation");
   const s = await getTranslations("Services");
+  const a = await getTranslations("About");
   const locale = await getLocale();
 
   const services = [
@@ -21,6 +22,24 @@ export default async function Home() {
       number: "03",
       title: s("consultingTitle"),
       description: s("consultingDescription"),
+    },
+  ];
+
+  const values = [
+    {
+      number: "01",
+      title: a("innovationTitle"),
+      description: a("innovationDescription"),
+    },
+    {
+      number: "02",
+      title: a("technologyTitle"),
+      description: a("technologyDescription"),
+    },
+    {
+      number: "03",
+      title: a("partnershipTitle"),
+      description: a("partnershipDescription"),
     },
   ];
 
@@ -172,6 +191,46 @@ export default async function Home() {
                   <span className="text-2xl text-terracotta transition-transform duration-300 group-hover:translate-x-2">
                     →
                   </span>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="about" className="bg-sand px-6 py-24 lg:px-12 lg:py-32">
+        <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-2 lg:items-center">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-terracotta">
+              {a("eyebrow")}
+            </p>
+
+            <h2 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
+              {a("title")}
+            </h2>
+
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-charcoal/70">
+              {a("description")}
+            </p>
+          </div>
+
+          <div className="grid gap-4">
+            {values.map((value) => (
+              <article
+                key={value.number}
+                className="rounded-2xl border border-charcoal/10 bg-cream p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+              >
+                <div className="flex items-start gap-5">
+                  <span className="text-sm font-semibold tracking-widest text-terracotta">
+                    {value.number}
+                  </span>
+
+                  <div>
+                    <h3 className="text-xl font-semibold">{value.title}</h3>
+                    <p className="mt-2 leading-relaxed text-charcoal/65">
+                      {value.description}
+                    </p>
+                  </div>
                 </div>
               </article>
             ))}
