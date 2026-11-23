@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 
 export default async function Home() {
@@ -14,16 +15,19 @@ export default async function Home() {
       number: "01",
       title: s("webTitle"),
       description: s("webDescription"),
+      href: `/${locale}/services/web-development`,
     },
     {
       number: "02",
       title: s("systemTitle"),
       description: s("systemDescription"),
+      href: `/${locale}/services/system-development`,
     },
     {
       number: "03",
       title: s("consultingTitle"),
       description: s("consultingDescription"),
+      href: `/${locale}/services/it-consulting`,
     },
   ];
 
@@ -173,8 +177,9 @@ export default async function Home() {
 
           <div className="mt-16 grid gap-6 md:grid-cols-3">
             {services.map((service) => (
-              <article
+              <Link
                 key={service.number}
+                href={service.href}
                 className="group flex min-h-72 flex-col rounded-3xl border border-charcoal/10 bg-white/70 p-8 transition-all duration-300 hover:-translate-y-2 hover:border-terracotta/40 hover:shadow-xl"
               >
                 <span className="text-sm font-semibold tracking-widest text-terracotta">
@@ -194,7 +199,7 @@ export default async function Home() {
                     →
                   </span>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
         </div>
