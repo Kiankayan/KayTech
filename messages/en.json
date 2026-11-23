@@ -9,5 +9,16 @@
     "title": "We create digital experiences",
     "description": "We combine technology, creativity and strategy to develop digital solutions.",
     "button": "Contact us"
+  },
+  "Services": {
+    "eyebrow": "What we offer",
+    "title": "Technology that drives progress",
+    "description": "We help businesses strengthen their digital presence through modern technology solutions.",
+    "webTitle": "Web Development",
+    "webDescription": "Modern, responsive websites and web applications that create value for your business.",
+    "systemTitle": "System Development",
+    "systemDescription": "Custom-built systems and applications that simplify workflows and solve real business needs.",
+    "consultingTitle": "IT Consulting",
+    "consultingDescription": "Technical guidance and support for businesses looking to develop and improve their digital solutions."
   }
 }
