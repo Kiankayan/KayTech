@@ -92,11 +92,7 @@ export default function ContactForm({ labels }: ContactFormProps) {
     setStatus("idle");
 
     try {
-      const submissionData = new FormData();
-
-      Object.entries(formData).forEach(([key, value]) => {
-        submissionData.append(key, value);
-      });
+      const submissionData = new FormData(event.currentTarget);
 
       submissionData.append("_subject", "New contact request - KAY TECH");
 
@@ -132,6 +128,16 @@ export default function ContactForm({ labels }: ContactFormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="_gotcha">Leave this field empty</label>
+        <input
+          id="_gotcha"
+          type="text"
+          name="_gotcha"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
       <div className="grid gap-6 md:grid-cols-2">
         <div>
           <label htmlFor="name" className="mb-2 block text-sm font-semibold">
@@ -197,6 +203,7 @@ export default function ContactForm({ labels }: ContactFormProps) {
           name="service"
           value={formData.service}
           onChange={handleChange}
+          required
           className={inputClass}
         >
           <option value="">{labels.servicePlaceholder}</option>
