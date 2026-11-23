@@ -31,5 +31,13 @@
     "technologyDescription": "We use modern technology to build sustainable and well-designed solutions.",
     "partnershipTitle": "Partnership",
     "partnershipDescription": "We value close collaboration and long-term relationships."
+  },
+  "Contact": {
+    "eyebrow": "Let's talk",
+    "title": "Have a project in mind?",
+    "description": "Whether you have a clear idea or simply want to explore the possibilities, we'd be happy to help you take the next step.",
+    "button": "Contact us",
+    "emailLabel": "Send us an email",
+    "availability": "We look forward to hearing from you."
   }
 }
