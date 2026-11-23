@@ -61,5 +61,19 @@
     "featureThreeTitle": "Modern Technology",
     "featureThreeDescription": "We use modern technologies to create fast, stable and sustainable solutions.",
     "contactButton": "Discuss your project"
+  },
+  "SystemDevelopment": {
+    "eyebrow": "System Development",
+    "title": "Smart systems that simplify your business.",
+    "description": "We develop custom systems and applications that streamline workflows, solve practical challenges and create long-term value.",
+    "sectionTitle": "Technology tailored to your needs",
+    "sectionDescription": "Every business has unique challenges. We develop technical solutions focused on functionality, usability and future growth.",
+    "featureOneTitle": "Custom Systems",
+    "featureOneDescription": "Solutions designed around your business needs and specific workflows.",
+    "featureTwoTitle": "Application Development",
+    "featureTwoDescription": "Modern applications that make processes simpler and more efficient.",
+    "featureThreeTitle": "System Integrations",
+    "featureThreeDescription": "We connect systems and services to create smoother digital workflows.",
+    "contactButton": "Discuss your project"
   }
 }

@@ -62,5 +62,20 @@
     "featureThreeTitle": "Modern teknik",
     "featureThreeDescription": "Vi använder moderna tekniker för att skapa snabba, stabila och hållbara lösningar.",
     "contactButton": "Diskutera ditt projekt"
+  },
+
+  "SystemDevelopment": {
+    "eyebrow": "Systemutveckling",
+    "title": "Smarta system som förenklar din verksamhet.",
+    "description": "Vi utvecklar skräddarsydda system och applikationer som effektiviserar arbetsflöden, löser konkreta problem och skapar långsiktigt värde.",
+    "sectionTitle": "Teknik anpassad efter dina behov",
+    "sectionDescription": "Varje verksamhet har unika utmaningar. Vi utvecklar tekniska lösningar med fokus på funktionalitet, användbarhet och framtida utvecklingsmöjligheter.",
+    "featureOneTitle": "Skräddarsydda system",
+    "featureOneDescription": "Lösningar som utformas efter verksamhetens specifika behov och arbetsflöden.",
+    "featureTwoTitle": "Applikationsutveckling",
+    "featureTwoDescription": "Moderna applikationer som gör processer enklare och mer effektiva.",
+    "featureThreeTitle": "Integrationer",
+    "featureThreeDescription": "Vi kopplar samman system och tjänster för ett smidigare digitalt arbetsflöde.",
+    "contactButton": "Diskutera ditt projekt"
   }
 }
