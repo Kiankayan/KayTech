@@ -94,6 +94,22 @@ export default function ContactForm({ labels }: ContactFormProps) {
     try {
       const submissionData = new FormData(event.currentTarget);
 
+      const serviceLabels: Record<string, string> = {
+        "web-development": labels.webDevelopment,
+        "system-development": labels.systemDevelopment,
+        "it-consulting": labels.itConsulting,
+        other: labels.other,
+      };
+
+      submissionData.set(
+        "service",
+        serviceLabels[formData.service] ?? formData.service,
+      );
+
+      if (!formData.company.trim()) {
+        submissionData.delete("company");
+      }
+
       submissionData.append("_subject", "New contact request - KAY TECH");
 
       const response = await fetch(FORMSPREE_ENDPOINT, {
