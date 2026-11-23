@@ -47,5 +47,19 @@
     "navigation": "Explore",
     "contact": "Contact",
     "rights": "All rights reserved."
+  },
+  "WebDevelopment": {
+    "eyebrow": "Web Development",
+    "title": "Digital experiences built for the future.",
+    "description": "We develop modern websites and web applications that help businesses grow, communicate and create digital value.",
+    "sectionTitle": "From idea to digital solution",
+    "sectionDescription": "We combine design, technology and functionality to create digital experiences that work for both users and businesses.",
+    "featureOneTitle": "Web Design",
+    "featureOneDescription": "Thoughtful design focused on user experience, structure and visual identity.",
+    "featureTwoTitle": "Responsive Development",
+    "featureTwoDescription": "Websites that work across mobile, tablet and desktop.",
+    "featureThreeTitle": "Modern Technology",
+    "featureThreeDescription": "We use modern technologies to create fast, stable and sustainable solutions.",
+    "contactButton": "Discuss your project"
   }
 }

@@ -48,5 +48,19 @@
     "navigation": "Utforska",
     "contact": "Kontakt",
     "rights": "Alla rättigheter förbehållna."
+  },
+  "WebDevelopment": {
+    "eyebrow": "Webbutveckling",
+    "title": "Digitala upplevelser byggda för framtiden.",
+    "description": "Vi utvecklar moderna webbplatser och webbapplikationer som hjälper företag att växa, kommunicera och skapa värde digitalt.",
+    "sectionTitle": "Från idé till digital lösning",
+    "sectionDescription": "Vi kombinerar design, teknik och funktionalitet för att skapa digitala upplevelser som fungerar lika bra för användaren som för verksamheten.",
+    "featureOneTitle": "Webbdesign",
+    "featureOneDescription": "Genomtänkt design med fokus på användarupplevelse, struktur och visuell identitet.",
+    "featureTwoTitle": "Responsiv utveckling",
+    "featureTwoDescription": "Webbplatser som fungerar på mobil, surfplatta och dator.",
+    "featureThreeTitle": "Modern teknik",
+    "featureThreeDescription": "Vi använder moderna tekniker för att skapa snabba, stabila och hållbara lösningar.",
+    "contactButton": "Diskutera ditt projekt"
   }
 }
