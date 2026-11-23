@@ -41,6 +41,32 @@
     "emailLabel": "Skicka ett mejl",
     "availability": "Vi ser fram emot att höra från dig."
   },
+  "ContactPage": {
+    "eyebrow": "Kontakta KAY TECH",
+    "title": "Låt oss prata om ditt projekt.",
+    "description": "Berätta om dina idéer, utmaningar eller behov. Vi återkommer så snart vi kan.",
+    "name": "Namn",
+    "namePlaceholder": "Ditt fullständiga namn",
+    "email": "E-postadress",
+    "emailPlaceholder": "namn@foretag.se",
+    "company": "Företag",
+    "companyPlaceholder": "Ditt företagsnamn (valfritt)",
+    "service": "Vad behöver du hjälp med?",
+    "servicePlaceholder": "Välj en tjänst",
+    "webDevelopment": "Webbutveckling",
+    "systemDevelopment": "Systemutveckling",
+    "itConsulting": "IT-konsulting",
+    "other": "Annat",
+    "message": "Berätta om ditt projekt",
+    "messagePlaceholder": "Beskriv gärna vad du behöver hjälp med...",
+    "submit": "Skicka förfrågan",
+    "sending": "Skickar...",
+    "successTitle": "Tack för din förfrågan!",
+    "successMessage": "Ditt meddelande har skickats. Vi återkommer så snart vi kan.",
+    "errorTitle": "Något gick fel",
+    "errorMessage": "Det gick inte att skicka meddelandet. Försök igen senare.",
+    "required": "Detta fält är obligatoriskt."
+  },
 
   "ITConsulting": {
     "eyebrow": "IT-konsulting",
