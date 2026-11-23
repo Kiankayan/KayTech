@@ -40,5 +40,13 @@
     "button": "Kontakta oss",
     "emailLabel": "Skicka ett mejl",
     "availability": "Vi ser fram emot att höra från dig."
+  },
+
+  "Footer": {
+    "tagline": "Digital Studio & Technology",
+    "description": "Vi skapar digitala lösningar med teknik, kreativitet och vision.",
+    "navigation": "Utforska",
+    "contact": "Kontakt",
+    "rights": "Alla rättigheter förbehållna."
   }
 }
