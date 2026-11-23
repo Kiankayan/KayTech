@@ -32,5 +32,13 @@
     "technologyDescription": "Vi använder modern teknik för att bygga hållbara och genomtänkta lösningar.",
     "partnershipTitle": "Samarbete",
     "partnershipDescription": "Vi värdesätter nära samarbeten och långsiktiga relationer."
+  },
+  "Contact": {
+    "eyebrow": "Låt oss prata",
+    "title": "Har du ett projekt i åtanke?",
+    "description": "Oavsett om du har en tydlig idé eller bara vill diskutera möjligheterna hjälper vi dig gärna att ta nästa steg.",
+    "button": "Kontakta oss",
+    "emailLabel": "Skicka ett mejl",
+    "availability": "Vi ser fram emot att höra från dig."
   }
 }
