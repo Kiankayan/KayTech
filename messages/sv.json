@@ -9,5 +9,16 @@
     "title": "Vi skapar digitala upplevelser",
     "description": "Vi kombinerar teknik, kreativitet och strategi för att utveckla digitala lösningar.",
     "button": "Kontakta oss"
+  },
+  "Services": {
+    "eyebrow": "Vad vi erbjuder",
+    "title": "Teknik som driver utveckling",
+    "description": "Vi hjälper företag att utveckla sin digitala närvaro med moderna tekniska lösningar.",
+    "webTitle": "Webbutveckling",
+    "webDescription": "Moderna, responsiva webbplatser och webbapplikationer som skapar värde för din verksamhet.",
+    "systemTitle": "Systemutveckling",
+    "systemDescription": "Skräddarsydda system och applikationer som förenklar arbetsflöden och löser verkliga behov.",
+    "consultingTitle": "IT-konsulting",
+    "consultingDescription": "Teknisk rådgivning och stöd för företag som vill utveckla och förbättra sina digitala lösningar."
   }
 }
