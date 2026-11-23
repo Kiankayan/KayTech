@@ -5,6 +5,7 @@ export default async function Home() {
   const nav = await getTranslations("Navigation");
   const s = await getTranslations("Services");
   const a = await getTranslations("About");
+  const c = await getTranslations("Contact");
   const locale = await getLocale();
 
   const services = [
@@ -234,6 +235,41 @@ export default async function Home() {
                 </div>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="contact"
+        className="relative overflow-hidden bg-charcoal px-6 py-24 text-white lg:px-12 lg:py-32"
+      >
+        <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-terracotta/20 blur-3xl" />
+        <div className="relative mx-auto max-w-7xl">
+          <div className="max-w-3xl">
+            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-coral">
+              {c("eyebrow")}
+            </p>
+
+            <h2 className="mt-6 text-4xl font-semibold tracking-tight sm:text-5xl lg:text-7xl">
+              {c("title")}
+              <span className="text-coral">.</span>
+            </h2>
+
+            <p className="mt-8 max-w-2xl text-lg leading-relaxed text-white/70">
+              {c("description")}
+            </p>
+
+            <a
+              href="mailto:contact@kaytech.se"
+              className="mt-10 inline-flex items-center gap-4 rounded-full bg-coral px-8 py-4 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:text-charcoal"
+            >
+              {c("button")}
+              <span className="text-xl">→</span>
+            </a>
+
+            <p className="mt-8 text-sm text-white/50">{c("emailLabel")}</p>
+
+            <p className="mt-2 text-sm text-white/70">{c("availability")}</p>
           </div>
         </div>
       </section>
