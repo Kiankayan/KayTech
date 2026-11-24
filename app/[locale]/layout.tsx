@@ -15,19 +15,34 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "KAY TECH | Digital Studio",
-  description: "KAY TECH – Digital Studio & Technology.",
-};
-
-export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
-}
-
 type Props = {
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
 };
+
+export async function generateMetadata({
+  params,
+}: Pick<Props, "params">): Promise<Metadata> {
+  const { locale } = await params;
+
+  const isSwedish = locale === "sv";
+
+  return {
+    title: {
+      default: isSwedish
+        ? "KAY TECH | Digital studio och teknik"
+        : "KAY TECH | Digital Studio & Technology",
+      template: "%s | KAY TECH",
+    },
+    description: isSwedish
+      ? "KAY TECH är en digital studio i Stockholm som utvecklar moderna webbplatser, system och digitala lösningar för företag."
+      : "KAY TECH is a digital studio based in Stockholm, developing modern websites, systems and digital solutions for businesses.",
+  };
+}
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
 
 export default async function LocaleLayout({ children, params }: Props) {
   const { locale } = await params;
