@@ -82,19 +82,28 @@ export default async function LocaleLayout({ children, params }: Props) {
     notFound();
   }
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "KAY TECH",
-    url: "https://example.com",
-    description:
-      "KAY TECH är en digital studio som utvecklar moderna webbplatser, system och digitala lösningar.",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Stockholm",
-      addressCountry: "SE",
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: "KAY TECH",
+      url: "https://example.com",
+      description:
+        "KAY TECH är en digital studio som utvecklar moderna webbplatser, system och digitala lösningar.",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Stockholm",
+        addressCountry: "SE",
+      },
     },
-  };
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "KAY TECH",
+      url: "https://example.com",
+      inLanguage: ["sv", "en"],
+    },
+  ];
 
   return (
     <html
