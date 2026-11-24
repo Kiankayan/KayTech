@@ -19,6 +19,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: isSwedish
       ? "KAY TECH är en digital studio i Stockholm som skapar moderna webbplatser, skräddarsydda system och digitala lösningar för företag."
       : "KAY TECH is a digital studio in Stockholm creating modern websites, custom systems and digital solutions for businesses.",
+    alternates: {
+      canonical: `/${locale}`,
+      languages: {
+        sv: "/sv",
+        en: "/en",
+      },
+    },
   };
 }
 
