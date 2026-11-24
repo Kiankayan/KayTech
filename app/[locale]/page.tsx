@@ -87,6 +87,7 @@ export default async function Home() {
           <video
             className="h-full w-full object-cover"
             src="/videos/kaytech-hero.mp4"
+            poster="/images/kaytech-hero-poster.jpg"
             autoPlay
             muted
             loop
