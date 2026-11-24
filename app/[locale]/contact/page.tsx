@@ -8,7 +8,7 @@ export default async function ContactPage() {
 
   return (
     <main className="min-h-screen bg-cream px-6 py-32 text-charcoal">
-      <section className="mx-auto max-w-4xl">
+      <section className="mx-auto max-w-7xl">
         <div className="mb-12 max-w-2xl">
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-coral">
             {t("eyebrow")}
@@ -23,31 +23,66 @@ export default async function ContactPage() {
           </p>
         </div>
 
-        <ContactForm
-          labels={{
-            name: t("name"),
-            namePlaceholder: t("namePlaceholder"),
-            email: t("email"),
-            emailPlaceholder: t("emailPlaceholder"),
-            company: t("company"),
-            companyPlaceholder: t("companyPlaceholder"),
-            service: t("service"),
-            servicePlaceholder: t("servicePlaceholder"),
-            webDevelopment: t("webDevelopment"),
-            systemDevelopment: t("systemDevelopment"),
-            itConsulting: t("itConsulting"),
-            other: t("other"),
-            message: t("message"),
-            messagePlaceholder: t("messagePlaceholder"),
-            submit: t("submit"),
-            sending: t("sending"),
-            successTitle: t("successTitle"),
-            successMessage: t("successMessage"),
-            errorTitle: t("errorTitle"),
-            errorMessage: t("errorMessage"),
-            required: t("required"),
-          }}
-        />
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <div className="mb-8">
+              <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-coral">
+                {locale === "sv" ? "Vårt verksamhetsområde" : "Our location"}
+              </p>
+
+              <h2 className="mb-3 text-2xl font-semibold tracking-tight md:text-3xl">
+                Stockholm City
+              </h2>
+
+              <p className="max-w-xl leading-relaxed text-charcoal/70">
+                {locale === "sv"
+                  ? "KAY TECH är baserat i Stockholm och erbjuder digitala tjänster och tekniska lösningar på distans."
+                  : "KAY TECH is based in Stockholm and provides digital services and technology solutions remotely."}
+              </p>
+            </div>
+
+            <div className="overflow-hidden rounded-2xl border border-charcoal/10">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d130351.19556258996!2d17.921350826343602!3d59.3039423287295!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x465f763119640bcb%3A0xa80d27d3679d7766!2sStockholm!5e0!3m2!1ssv!2sse!4v1795499309672!5m2!1ssv!2sse"
+                title="Google Maps - Stockholm"
+                width="100%"
+                height="450"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
+            </div>
+          </div>
+
+          <div>
+            <ContactForm
+              labels={{
+                name: t("name"),
+                namePlaceholder: t("namePlaceholder"),
+                email: t("email"),
+                emailPlaceholder: t("emailPlaceholder"),
+                company: t("company"),
+                companyPlaceholder: t("companyPlaceholder"),
+                service: t("service"),
+                servicePlaceholder: t("servicePlaceholder"),
+                webDevelopment: t("webDevelopment"),
+                systemDevelopment: t("systemDevelopment"),
+                itConsulting: t("itConsulting"),
+                other: t("other"),
+                message: t("message"),
+                messagePlaceholder: t("messagePlaceholder"),
+                submit: t("submit"),
+                sending: t("sending"),
+                successTitle: t("successTitle"),
+                successMessage: t("successMessage"),
+                errorTitle: t("errorTitle"),
+                errorMessage: t("errorMessage"),
+                required: t("required"),
+              }}
+            />
+          </div>
+        </div>
 
         <div className="mt-24 border-t border-charcoal/10 pt-16">
           <div className="mb-10 max-w-2xl">
