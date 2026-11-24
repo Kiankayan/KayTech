@@ -1,6 +1,26 @@
+import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import ContactForm from "@/components/ContactForm";
 import CalendlyButton from "@/components/CalendlyButton";
+
+type Props = {
+  params: Promise<{ locale: string }>;
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+
+  const isSwedish = locale === "sv";
+
+  return {
+    title: isSwedish
+      ? "Kontakta KAY TECH | Boka ett möte"
+      : "Contact KAY TECH | Book a Meeting",
+    description: isSwedish
+      ? "Kontakta KAY TECH i Stockholm för webbutveckling, systemutveckling och IT-konsultation. Berätta om ditt projekt eller boka ett kostnadsfritt introduktionsmöte."
+      : "Contact KAY TECH in Stockholm for web development, software development and IT consulting. Tell us about your project or book a free introductory meeting.",
+  };
+}
 
 export default async function ContactPage() {
   const t = await getTranslations("ContactPage");
