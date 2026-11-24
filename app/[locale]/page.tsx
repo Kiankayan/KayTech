@@ -267,12 +267,12 @@ export default async function Home() {
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-12 border-b border-white/15 pb-12 md:grid-cols-3">
             <div className="max-w-sm">
-              <a
+              <Link
                 href={`/${locale}`}
                 className="text-2xl font-bold tracking-tight"
               >
                 KAY<span className="text-coral">.</span>TECH
-              </a>
+              </Link>
 
               <p className="mt-3 text-sm font-medium text-coral">
                 {f("tagline")}
