@@ -4,6 +4,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
+import JsonLd from "@/components/seo/JsonLd";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -81,12 +82,27 @@ export default async function LocaleLayout({ children, params }: Props) {
     notFound();
   }
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "KAY TECH",
+    url: "https://example.com",
+    description:
+      "KAY TECH är en digital studio som utvecklar moderna webbplatser, system och digitala lösningar.",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Stockholm",
+      addressCountry: "SE",
+    },
+  };
+
   return (
     <html
       lang={locale}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <JsonLd data={jsonLd} />
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
     </html>
