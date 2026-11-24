@@ -28,6 +28,9 @@ export async function generateMetadata({
   const isSwedish = locale === "sv";
 
   return {
+    metadataBase: new URL(
+      process.env.NEXT_PUBLIC_SITE_URL || "https://example.com",
+    ),
     title: {
       default: isSwedish
         ? "KAY TECH | Digital studio och teknik"
