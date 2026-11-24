@@ -19,6 +19,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: isSwedish
       ? "Kontakta KAY TECH i Stockholm för webbutveckling, systemutveckling och IT-konsultation. Berätta om ditt projekt eller boka ett kostnadsfritt introduktionsmöte."
       : "Contact KAY TECH in Stockholm for web development, software development and IT consulting. Tell us about your project or book a free introductory meeting.",
+    alternates: {
+      canonical: `/${locale}/contact`,
+      languages: {
+        sv: "/sv/contact",
+        en: "/en/contact",
+      },
+    },
   };
 }
 
