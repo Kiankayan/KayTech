@@ -40,6 +40,33 @@ export async function generateMetadata({
     description: isSwedish
       ? "KAY TECH är en digital studio i Stockholm som utvecklar moderna webbplatser, system och digitala lösningar för företag."
       : "KAY TECH is a digital studio based in Stockholm, developing modern websites, systems and digital solutions for businesses.",
+    openGraph: {
+      type: "website",
+      siteName: "KAY TECH",
+      locale: isSwedish ? "sv_SE" : "en_US",
+      title: isSwedish
+        ? "KAY TECH | Digital studio och teknik"
+        : "KAY TECH | Digital Studio & Technology",
+      description: isSwedish
+        ? "KAY TECH utvecklar moderna webbplatser, system och digitala lösningar för företag."
+        : "KAY TECH develops modern websites, systems and digital solutions for businesses.",
+      images: [
+        {
+          url: "/og-image.png",
+          alt: "KAY TECH - Digital Studio & Technology",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: isSwedish
+        ? "KAY TECH | Digital studio och teknik"
+        : "KAY TECH | Digital Studio & Technology",
+      description: isSwedish
+        ? "KAY TECH utvecklar moderna webbplatser, system och digitala lösningar för företag."
+        : "KAY TECH develops modern websites, systems and digital solutions for businesses.",
+      images: ["/og-image.png"],
+    },
   };
 }
 
