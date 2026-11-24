@@ -1,8 +1,10 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import ContactForm from "@/components/ContactForm";
+import CalendlyButton from "@/components/CalendlyButton";
 
 export default async function ContactPage() {
   const t = await getTranslations("ContactPage");
+  const locale = await getLocale();
 
   return (
     <main className="min-h-screen bg-cream px-6 py-32 text-charcoal">
@@ -46,6 +48,30 @@ export default async function ContactPage() {
             required: t("required"),
           }}
         />
+
+        <div className="mt-24 border-t border-charcoal/10 pt-16">
+          <div className="mb-10 max-w-2xl">
+            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-coral">
+              {locale === "sv" ? "Boka ett möte" : "Book a meeting"}
+            </p>
+
+            <h2 className="mb-5 text-3xl font-semibold tracking-tight md:text-4xl">
+              {locale === "sv"
+                ? "Låt oss prata om ditt projekt."
+                : "Let's talk about your project."}
+            </h2>
+
+            <p className="text-lg leading-relaxed text-charcoal/70">
+              {locale === "sv"
+                ? "Boka ett kostnadsfritt introduktionsmöte på 30 minuter med KAY TECH via Google Meet."
+                : "Book a free 30-minute introductory meeting with KAY TECH via Google Meet."}
+            </p>
+          </div>
+
+          <div className="flex justify-start">
+            <CalendlyButton locale={locale} />
+          </div>
+        </div>
       </section>
     </main>
   );
