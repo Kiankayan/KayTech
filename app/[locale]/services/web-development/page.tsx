@@ -18,6 +18,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: isSwedish
       ? "KAY TECH utvecklar moderna, responsiva och användarvänliga webbplatser för företag. Vi skapar digitala lösningar med fokus på design, prestanda och användarupplevelse."
       : "KAY TECH builds modern, responsive and user-friendly websites for businesses, with a focus on design, performance and user experience.",
+    alternates: {
+      canonical: `/${locale}/services/web-development`,
+      languages: {
+        sv: "/sv/services/web-development",
+        en: "/en/services/web-development",
+      },
+    },
   };
 }
 
