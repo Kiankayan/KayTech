@@ -18,6 +18,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: isSwedish
       ? "KAY TECH erbjuder IT-konsultation för företag med fokus på teknikval, digital strategi och utveckling. Vi hjälper företag att hitta smarta och hållbara digitala lösningar."
       : "KAY TECH provides IT consulting for businesses, focusing on technology choices, digital strategy and development to help build smart and sustainable digital solutions.",
+    alternates: {
+      canonical: `/${locale}/services/it-consulting`,
+      languages: {
+        sv: "/sv/services/it-consulting",
+        en: "/en/services/it-consulting",
+      },
+    },
   };
 }
 
