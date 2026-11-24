@@ -18,6 +18,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: isSwedish
       ? "KAY TECH utvecklar skräddarsydda digitala system och applikationer för företag. Vi skapar moderna lösningar som effektiviserar arbetsflöden och stödjer verksamhetens behov."
       : "KAY TECH develops custom digital systems and applications for businesses, creating modern solutions that streamline workflows and support business needs.",
+    alternates: {
+      canonical: `/${locale}/services/system-development`,
+      languages: {
+        sv: "/sv/services/system-development",
+        en: "/en/services/system-development",
+      },
+    },
   };
 }
 
