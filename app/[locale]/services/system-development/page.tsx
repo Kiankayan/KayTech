@@ -1,5 +1,25 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+
+type Props = {
+  params: Promise<{ locale: string }>;
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+
+  const isSwedish = locale === "sv";
+
+  return {
+    title: isSwedish
+      ? "Systemutveckling för företag | KAY TECH"
+      : "Custom Software Development | KAY TECH",
+    description: isSwedish
+      ? "KAY TECH utvecklar skräddarsydda digitala system och applikationer för företag. Vi skapar moderna lösningar som effektiviserar arbetsflöden och stödjer verksamhetens behov."
+      : "KAY TECH develops custom digital systems and applications for businesses, creating modern solutions that streamline workflows and support business needs.",
+  };
+}
 
 export default async function SystemDevelopmentPage() {
   const t = await getTranslations("SystemDevelopment");
