@@ -143,7 +143,10 @@ export default async function Home() {
         </div>
       </section>
 
-      <section id="services" className="bg-cream px-6 py-24 lg:px-12 lg:py-32">
+      <section
+        id="services"
+        className="scroll-mt-24 md:scroll-mt-0 bg-cream px-6 py-24 lg:px-12 lg:py-32"
+      >
         <div className="mx-auto max-w-7xl">
           <div className="max-w-2xl">
             <p className="text-sm font-semibold uppercase tracking-[0.3em] text-terracotta">
@@ -189,7 +192,10 @@ export default async function Home() {
         </div>
       </section>
 
-      <section id="about" className="bg-sand px-6 py-24 lg:px-12 lg:py-32">
+      <section
+        id="about"
+        className="scroll-mt-24 md:scroll-mt-0 bg-sand px-6 py-24 lg:px-12 lg:py-32"
+      >
         <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-2 lg:items-center">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.3em] text-terracotta">
@@ -231,7 +237,7 @@ export default async function Home() {
 
       <section
         id="contact"
-        className="relative overflow-hidden bg-charcoal px-6 py-24 text-white lg:px-12 lg:py-32"
+        className="scroll-mt-24 md:scroll-mt-0 relative overflow-hidden bg-charcoal px-6 py-24 text-white lg:px-12 lg:py-32"
       >
         <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-terracotta/20 blur-3xl" />
         <div className="relative mx-auto max-w-7xl">

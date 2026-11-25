@@ -15,6 +15,7 @@ type NavbarProps = {
 
 export default function Navbar({ locale, labels }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -29,6 +30,8 @@ export default function Navbar({ locale, labels }: NavbarProps) {
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
+
+  const closeMobileMenu = () => setMobileMenuOpen(false);
 
   return (
     <header
@@ -101,12 +104,59 @@ export default function Navbar({ locale, labels }: NavbarProps) {
 
           <a
             href="#contact"
-            className="hidden rounded-full bg-coral px-6 py-3 text-sm font-semibold text-white transition hover:bg-charcoal sm:inline-flex"
+            className="hidden rounded-full bg-coral px-6 py-3 text-sm font-semibold text-white transition hover:bg-charcoal md:inline-flex"
           >
             {labels.button} →
           </a>
+
+          <button
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-current/20 md:hidden"
+          >
+            <span className="text-2xl leading-none">
+              {mobileMenuOpen ? "×" : "☰"}
+            </span>
+          </button>
         </div>
       </div>
+
+      {mobileMenuOpen && (
+        <div
+          id="mobile-navigation"
+          className={`border-t px-6 py-6 backdrop-blur-xl md:hidden ${
+            scrolled
+              ? "border-charcoal/10 bg-cream/95 text-charcoal"
+              : "border-white/10 bg-charcoal/95 text-white"
+          }`}
+        >
+          <nav className="flex flex-col gap-6 text-base font-medium">
+            <a href="#home" onClick={closeMobileMenu}>
+              {labels.home}
+            </a>
+            <a href="#services" onClick={closeMobileMenu}>
+              {labels.services}
+            </a>
+            <a href="#about" onClick={closeMobileMenu}>
+              {labels.about}
+            </a>
+            <a href="#contact" onClick={closeMobileMenu}>
+              {labels.contact}
+            </a>
+
+            <a
+              href="#contact"
+              onClick={closeMobileMenu}
+              className="mt-2 inline-flex justify-center rounded-full bg-coral px-6 py-3 text-sm font-semibold text-white transition hover:bg-charcoal"
+            >
+              {labels.button} →
+            </a>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
