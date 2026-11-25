@@ -257,7 +257,7 @@ export default async function Home() {
 
             <Link
               href={`/${locale}/contact`}
-              className="mt-10 inline-flex items-center gap-4 rounded-full bg-coral px-8 py-4 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:text-charcoal"
+              className="mt-10 inline-flex items-center gap-4 rounded-full bg-coral px-8 py-4 text-sm font-semibold text-white transition-all duration-300 hover:translate-x-2 hover:bg-white hover:text-charcoal"
             >
               {c("button")}
               <span className="text-xl">→</span>
@@ -295,17 +295,25 @@ export default async function Home() {
                 {f("navigation")}
               </h3>
 
-              <nav className="mt-6 flex flex-col items-start gap-4 text-sm text-white/60">
-                <a href="#home" className="transition-colors hover:text-coral">
+              <nav className="mt-6 flex flex-col items-start gap-4 text-sm">
+                <a
+                  href="#home"
+                  className="relative inline-block text-white/60 transition-colors duration-300 hover:text-coral after:absolute after:-bottom-2 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-coral after:transition-transform after:duration-300 after:ease-out after:content-[''] hover:after:scale-x-100"
+                >
                   {nav("home")}
                 </a>
+
                 <a
                   href="#services"
-                  className="transition-colors hover:text-coral"
+                  className="relative inline-block text-white/60 transition-colors duration-300 hover:text-coral after:absolute after:-bottom-2 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-coral after:transition-transform after:duration-300 after:ease-out after:content-[''] hover:after:scale-x-100"
                 >
                   {nav("services")}
                 </a>
-                <a href="#about" className="transition-colors hover:text-coral">
+
+                <a
+                  href="#about"
+                  className="relative inline-block text-white/60 transition-colors duration-300 hover:text-coral after:absolute after:-bottom-2 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-coral after:transition-transform after:duration-300 after:ease-out after:content-[''] hover:after:scale-x-100"
+                >
                   {nav("about")}
                 </a>
               </nav>
@@ -318,7 +326,7 @@ export default async function Home() {
 
               <a
                 href="#contact"
-                className="mt-6 inline-block text-sm text-white/60 transition-colors hover:text-coral"
+                className="relative mt-6 inline-block text-sm text-white/60 transition-colors duration-300 hover:text-coral after:absolute after:-bottom-2 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-coral after:transition-transform after:duration-300 after:ease-out after:content-[''] hover:after:scale-x-100"
               >
                 {nav("contact")} →
               </a>
