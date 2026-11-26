@@ -9,6 +9,10 @@ type WebDevelopmentHeroProps = {
   title: string;
   description: string;
   contactButton: string;
+  exploreButton: string;
+  benefits: string[];
+  responsiveTitle: string;
+  responsiveDescription: string;
 };
 
 export default function WebDevelopmentHero({
@@ -17,6 +21,10 @@ export default function WebDevelopmentHero({
   title,
   description,
   contactButton,
+  exploreButton,
+  benefits,
+  responsiveTitle,
+  responsiveDescription,
 }: WebDevelopmentHeroProps) {
   return (
     <section className="relative isolate overflow-hidden bg-cream px-6 py-24 text-charcoal md:px-12 lg:min-h-[760px] lg:px-20 lg:py-32">
@@ -56,19 +64,17 @@ export default function WebDevelopmentHero({
               href="#web-features"
               className="inline-flex items-center rounded-full border border-charcoal/20 px-8 py-4 text-sm font-semibold transition-all duration-300 hover:border-terracotta hover:bg-white"
             >
-              Utforska tjänsten
+              {exploreButton}
             </a>
           </div>
 
           <div className="mt-12 flex flex-wrap gap-x-7 gap-y-4 text-sm font-medium text-charcoal/65">
-            {["Responsiv design", "Hög prestanda", "Användarvänlig UX"].map(
-              (item) => (
-                <span key={item} className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-coral" />
-                  {item}
-                </span>
-              ),
-            )}
+            {benefits.map((item) => (
+              <span key={item} className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-coral" />
+                {item}
+              </span>
+            ))}
           </div>
         </motion.div>
 
@@ -165,9 +171,9 @@ export default function WebDevelopmentHero({
                 ✓
               </span>
               <div>
-                <p className="text-xs font-semibold">Responsiv design</p>
+                <p className="text-xs font-semibold">{responsiveTitle}</p>
                 <p className="mt-1 text-[10px] text-charcoal/50">
-                  Alla skärmstorlekar
+                  {responsiveDescription}
                 </p>
               </div>
             </div>
