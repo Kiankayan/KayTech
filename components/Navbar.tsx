@@ -236,55 +236,135 @@ export default function Navbar({ locale, labels }: NavbarProps) {
 
           <button
             type="button"
-            aria-label="Toggle navigation menu"
+            aria-label={
+              mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"
+            }
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-current/20 md:hidden"
+            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-current/20 md:hidden"
           >
-            <span className="text-2xl leading-none">
-              {mobileMenuOpen ? "×" : "☰"}
+            <span className="relative flex h-5 w-6 flex-col justify-between">
+              <span
+                className={`h-0.5 w-6 rounded-full bg-current transition-all duration-300 ease-in-out ${
+                  mobileMenuOpen
+                    ? "translate-y-[9px] rotate-45"
+                    : "translate-y-0 rotate-0"
+                }`}
+              />
+
+              <span
+                className={`h-0.5 w-6 rounded-full bg-current transition-all duration-300 ease-in-out ${
+                  mobileMenuOpen
+                    ? "scale-x-0 opacity-0"
+                    : "scale-x-100 opacity-100"
+                }`}
+              />
+
+              <span
+                className={`h-0.5 w-6 rounded-full bg-current transition-all duration-300 ease-in-out ${
+                  mobileMenuOpen
+                    ? "-translate-y-[9px] -rotate-45"
+                    : "translate-y-0 rotate-0"
+                }`}
+              />
             </span>
           </button>
         </div>
       </div>
 
-      {mobileMenuOpen && (
-        <div
-          id="mobile-navigation"
-          className={`border-t px-6 py-6 backdrop-blur-xl md:hidden ${
-            scrolled
-              ? "border-charcoal/10 bg-cream/95 text-charcoal"
-              : "border-white/10 bg-charcoal/95 text-white"
-          }`}
-        >
-          <nav className="flex flex-col gap-6 text-base font-medium">
-            <a href="#home" onClick={closeMobileMenu}>
-              {labels.home}
-            </a>
+      <div
+        id="mobile-navigation"
+        aria-hidden={!mobileMenuOpen}
+        inert={!mobileMenuOpen}
+        className={`grid transition-[grid-template-rows,opacity] duration-500 ease-in-out md:hidden ${
+          mobileMenuOpen
+            ? "grid-rows-[1fr] opacity-100"
+            : "grid-rows-[0fr] opacity-0"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <div
+            className={`border-t px-6 py-6 backdrop-blur-xl transition-[background-color,border-color,color,backdrop-filter,transform] duration-500 ease-in-out ${
+              mobileMenuOpen ? "translate-y-0" : "-translate-y-3"
+            } ${
+              scrolled
+                ? "border-charcoal/10 bg-cream/95 text-charcoal"
+                : "border-white/10 bg-charcoal/95 text-white"
+            }`}
+          >
+            <nav className="flex flex-col gap-6 text-base font-medium">
+              <a
+                href="#home"
+                onClick={() => {
+                  setActiveSection("home");
+                  closeMobileMenu();
+                }}
+                className={`relative w-fit after:absolute after:-bottom-2 after:left-0 after:h-px after:w-full after:origin-left after:bg-current after:transition-transform after:duration-300 after:ease-out after:content-[''] ${
+                  activeSection === "home"
+                    ? "after:scale-x-100"
+                    : "after:scale-x-0 hover:after:scale-x-100"
+                }`}
+              >
+                {labels.home}
+              </a>
 
-            <a href="#services" onClick={closeMobileMenu}>
-              {labels.services}
-            </a>
+              <a
+                href="#services"
+                onClick={() => {
+                  setActiveSection("services");
+                  closeMobileMenu();
+                }}
+                className={`relative w-fit after:absolute after:-bottom-2 after:left-0 after:h-px after:w-full after:origin-left after:bg-current after:transition-transform after:duration-300 after:ease-out after:content-[''] ${
+                  activeSection === "services"
+                    ? "after:scale-x-100"
+                    : "after:scale-x-0 hover:after:scale-x-100"
+                }`}
+              >
+                {labels.services}
+              </a>
 
-            <a href="#about" onClick={closeMobileMenu}>
-              {labels.about}
-            </a>
+              <a
+                href="#about"
+                onClick={() => {
+                  setActiveSection("about");
+                  closeMobileMenu();
+                }}
+                className={`relative w-fit after:absolute after:-bottom-2 after:left-0 after:h-px after:w-full after:origin-left after:bg-current after:transition-transform after:duration-300 after:ease-out after:content-[''] ${
+                  activeSection === "about"
+                    ? "after:scale-x-100"
+                    : "after:scale-x-0 hover:after:scale-x-100"
+                }`}
+              >
+                {labels.about}
+              </a>
 
-            <a href="#contact" onClick={closeMobileMenu}>
-              {labels.contact}
-            </a>
+              <a
+                href="#contact"
+                onClick={() => {
+                  setActiveSection("contact");
+                  closeMobileMenu();
+                }}
+                className={`relative w-fit after:absolute after:-bottom-2 after:left-0 after:h-px after:w-full after:origin-left after:bg-current after:transition-transform after:duration-300 after:ease-out after:content-[''] ${
+                  activeSection === "contact"
+                    ? "after:scale-x-100"
+                    : "after:scale-x-0 hover:after:scale-x-100"
+                }`}
+              >
+                {labels.contact}
+              </a>
 
-            <a
-              href="#contact"
-              onClick={closeMobileMenu}
-              className="mt-2 inline-flex justify-center rounded-full bg-coral px-6 py-3 text-sm font-semibold text-white transition hover:bg-charcoal"
-            >
-              {labels.button} →
-            </a>
-          </nav>
+              <a
+                href="#contact"
+                onClick={closeMobileMenu}
+                className="mt-2 inline-flex justify-center rounded-full bg-coral px-6 py-3 text-sm font-semibold text-white transition hover:bg-charcoal"
+              >
+                {labels.button} →
+              </a>
+            </nav>
+          </div>
         </div>
-      )}
+      </div>
     </header>
   );
 }
