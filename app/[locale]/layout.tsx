@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
+import Navbar from "@/components/Navbar";
 import "../globals.css";
 import JsonLd from "@/components/seo/JsonLd";
 
@@ -82,6 +84,16 @@ export default async function LocaleLayout({ children, params }: Props) {
     notFound();
   }
 
+  const nav = await getTranslations({
+    locale,
+    namespace: "Navigation",
+  });
+
+  const hero = await getTranslations({
+    locale,
+    namespace: "Hero",
+  });
+
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -112,7 +124,19 @@ export default async function LocaleLayout({ children, params }: Props) {
     >
       <body className="min-h-full flex flex-col">
         <JsonLd data={jsonLd} />
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          <Navbar
+            locale={locale}
+            labels={{
+              home: nav("home"),
+              services: nav("services"),
+              about: nav("about"),
+              contact: nav("contact"),
+              button: hero("button"),
+            }}
+          />
+          {children}
+        </NextIntlClientProvider>
       </body>
     </html>
   );

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Link, usePathname, useRouter } from "../i18n/navigation";
+import { useEffect, useLayoutEffect, useState } from "react";
 
 type NavbarProps = {
   locale: string;
@@ -17,6 +18,11 @@ export default function Navbar({ locale, labels }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+  const [selectedLocale, setSelectedLocale] = useState(locale);
+  const [isAnimating, setIsAnimating] = useState(false);
+
+  const pathname = usePathname();
+  const router = useRouter();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -79,6 +85,22 @@ export default function Navbar({ locale, labels }: NavbarProps) {
     return () => observer.disconnect();
   }, []);
 
+  useLayoutEffect(() => {
+    setIsAnimating(false);
+    setSelectedLocale(locale);
+  }, [locale]);
+
+  const changeLocale = (nextLocale: "sv" | "en") => {
+    if (nextLocale === locale) return;
+
+    setIsAnimating(true);
+    setSelectedLocale(nextLocale);
+
+    window.setTimeout(() => {
+      router.replace(pathname, { locale: nextLocale });
+    }, 300);
+  };
+
   const closeMobileMenu = () => setMobileMenuOpen(false);
 
   return (
@@ -106,6 +128,7 @@ export default function Navbar({ locale, labels }: NavbarProps) {
           >
             {labels.home}
           </a>
+
           <a
             href="#services"
             onClick={() => setActiveSection("services")}
@@ -117,6 +140,7 @@ export default function Navbar({ locale, labels }: NavbarProps) {
           >
             {labels.services}
           </a>
+
           <a
             href="#about"
             onClick={() => setActiveSection("about")}
@@ -128,6 +152,7 @@ export default function Navbar({ locale, labels }: NavbarProps) {
           >
             {labels.about}
           </a>
+
           <a
             href="#contact"
             onClick={() => setActiveSection("contact")}
@@ -143,43 +168,63 @@ export default function Navbar({ locale, labels }: NavbarProps) {
 
         <div className="flex items-center gap-3">
           <div
-            className={`flex items-center gap-1 rounded-full border p-1 backdrop-blur-md ${
+            className={`relative flex items-center rounded-full border p-1 backdrop-blur-md ${
               scrolled
                 ? "border-charcoal/10 bg-charcoal/5"
                 : "border-white/20 bg-white/10"
             }`}
           >
-            <a
-              href="/sv"
-              aria-current={locale === "sv" ? "page" : undefined}
-              className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-500 ease-in-out ${
-                locale === "sv"
+            <span
+              className={`absolute bottom-1 left-1 top-1 w-[calc(50%_-_4px)] rounded-full ${
+                isAnimating
+                  ? "transition-transform duration-300 ease-in-out"
+                  : "transition-none"
+              } ${
+                selectedLocale === "en" ? "translate-x-full" : "translate-x-0"
+              } ${scrolled ? "bg-charcoal" : "bg-white"}`}
+            />
+
+            <Link
+              href={pathname}
+              locale="sv"
+              onClick={(event) => {
+                event.preventDefault();
+                changeLocale("sv");
+              }}
+              aria-current={selectedLocale === "sv" ? "page" : undefined}
+              className={`relative z-10 rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-300 ${
+                selectedLocale === "sv"
                   ? scrolled
-                    ? "bg-charcoal text-white"
-                    : "bg-white text-charcoal"
+                    ? "text-white"
+                    : "text-charcoal"
                   : scrolled
                     ? "text-charcoal/60 hover:text-charcoal"
                     : "text-white/70 hover:text-white"
               }`}
             >
               SV
-            </a>
+            </Link>
 
-            <a
-              href="/en"
-              aria-current={locale === "en" ? "page" : undefined}
-              className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-500 ease-in-out ${
-                locale === "en"
+            <Link
+              href={pathname}
+              locale="en"
+              onClick={(event) => {
+                event.preventDefault();
+                changeLocale("en");
+              }}
+              aria-current={selectedLocale === "en" ? "page" : undefined}
+              className={`relative z-10 rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-300 ${
+                selectedLocale === "en"
                   ? scrolled
-                    ? "bg-charcoal text-white"
-                    : "bg-white text-charcoal"
+                    ? "text-white"
+                    : "text-charcoal"
                   : scrolled
                     ? "text-charcoal/60 hover:text-charcoal"
                     : "text-white/70 hover:text-white"
               }`}
             >
               EN
-            </a>
+            </Link>
           </div>
 
           <a
@@ -217,12 +262,15 @@ export default function Navbar({ locale, labels }: NavbarProps) {
             <a href="#home" onClick={closeMobileMenu}>
               {labels.home}
             </a>
+
             <a href="#services" onClick={closeMobileMenu}>
               {labels.services}
             </a>
+
             <a href="#about" onClick={closeMobileMenu}>
               {labels.about}
             </a>
+
             <a href="#contact" onClick={closeMobileMenu}>
               {labels.contact}
             </a>

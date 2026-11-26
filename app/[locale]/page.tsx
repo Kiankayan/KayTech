@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
 import { getLocale, getTranslations } from "next-intl/server";
 
 type Props = {
@@ -97,17 +96,6 @@ export default async function Home() {
           <div className="absolute inset-0 bg-charcoal/65" />
           <div className="absolute inset-0 bg-gradient-to-r from-charcoal/80 via-charcoal/45 to-transparent" />
         </div>
-
-        <Navbar
-          locale={locale}
-          labels={{
-            home: nav("home"),
-            services: nav("services"),
-            about: nav("about"),
-            contact: nav("contact"),
-            button: t("button"),
-          }}
-        />
 
         <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center px-6 py-20 lg:px-12">
           <div className="max-w-3xl">
