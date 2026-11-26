@@ -47,6 +47,8 @@ export default async function WebDevelopmentPage({ params }: Props) {
     },
   ];
 
+  const benefits = [t("benefitOne"), t("benefitTwo"), t("benefitThree")];
+
   return (
     <main className="min-h-screen bg-cream text-charcoal">
       <WebDevelopmentHero
@@ -55,6 +57,10 @@ export default async function WebDevelopmentPage({ params }: Props) {
         title={t("title")}
         description={t("description")}
         contactButton={t("contactButton")}
+        exploreButton={t("exploreButton")}
+        benefits={benefits}
+        responsiveTitle={t("responsiveTitle")}
+        responsiveDescription={t("responsiveDescription")}
       />
 
       <section

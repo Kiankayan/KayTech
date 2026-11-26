@@ -21,7 +21,6 @@
     "consultingTitle": "IT-konsulting",
     "consultingDescription": "Teknisk rådgivning och stöd för företag som vill utveckla och förbättra sina digitala lösningar."
   },
-
   "About": {
     "eyebrow": "Om KAY TECH",
     "title": "Teknik med vision och syfte.",
@@ -67,7 +66,6 @@
     "errorMessage": "Det gick inte att skicka meddelandet. Försök igen senare.",
     "required": "Detta fält är obligatoriskt."
   },
-
   "ITConsulting": {
     "eyebrow": "IT-konsulting",
     "title": "Rätt teknisk väg framåt för din verksamhet.",
@@ -82,7 +80,6 @@
     "featureThreeDescription": "Vi hjälper dig att skapa en tydlig teknisk riktning utifrån verksamhetens mål och behov.",
     "contactButton": "Diskutera ditt projekt"
   },
-
   "Footer": {
     "tagline": "Digital Studio & Technology",
     "description": "Vi skapar digitala lösningar med teknik, kreativitet och vision.",
@@ -102,9 +99,14 @@
     "featureTwoDescription": "Webbplatser som fungerar på mobil, surfplatta och dator.",
     "featureThreeTitle": "Modern teknik",
     "featureThreeDescription": "Vi använder moderna tekniker för att skapa snabba, stabila och hållbara lösningar.",
-    "contactButton": "Diskutera ditt projekt"
+    "contactButton": "Diskutera ditt projekt",
+    "exploreButton": "Utforska tjänsten",
+    "benefitOne": "Responsiv design",
+    "benefitTwo": "Hög prestanda",
+    "benefitThree": "Användarvänlig UX",
+    "responsiveTitle": "Responsiv design",
+    "responsiveDescription": "Alla skärmstorlekar"
   },
-
   "SystemDevelopment": {
     "eyebrow": "Systemutveckling",
     "title": "Smarta system som förenklar din verksamhet.",

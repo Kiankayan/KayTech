@@ -66,7 +66,6 @@
     "errorMessage": "Your message could not be sent. Please try again later.",
     "required": "This field is required."
   },
-
   "ITConsulting": {
     "eyebrow": "IT Consulting",
     "title": "The right technical direction for your business.",
@@ -81,7 +80,6 @@
     "featureThreeDescription": "We help you establish a clear technical direction based on your business goals and needs.",
     "contactButton": "Discuss your project"
   },
-
   "Footer": {
     "tagline": "Digital Studio & Technology",
     "description": "We create digital solutions through technology, creativity and vision.",
@@ -101,7 +99,13 @@
     "featureTwoDescription": "Websites that work across mobile, tablet and desktop.",
     "featureThreeTitle": "Modern Technology",
     "featureThreeDescription": "We use modern technologies to create fast, stable and sustainable solutions.",
-    "contactButton": "Discuss your project"
+    "contactButton": "Discuss your project",
+    "exploreButton": "Explore the service",
+    "benefitOne": "Responsive design",
+    "benefitTwo": "High performance",
+    "benefitThree": "User-friendly UX",
+    "responsiveTitle": "Responsive design",
+    "responsiveDescription": "All screen sizes"
   },
   "SystemDevelopment": {
     "eyebrow": "System Development",
