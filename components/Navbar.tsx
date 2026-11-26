@@ -24,6 +24,9 @@ export default function Navbar({ locale, labels }: NavbarProps) {
   const pathname = usePathname();
   const router = useRouter();
 
+  const isHomePage = pathname === "/";
+  const solidNavbar = scrolled || !isHomePage;
+
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY >= window.innerHeight - 100);
@@ -103,73 +106,59 @@ export default function Navbar({ locale, labels }: NavbarProps) {
 
   const closeMobileMenu = () => setMobileMenuOpen(false);
 
+  const navItems = [
+    { label: labels.home, href: "/#home", section: "home" },
+    { label: labels.services, href: "/#services", section: "services" },
+    { label: labels.about, href: "/#about", section: "about" },
+    { label: labels.contact, href: "/#contact", section: "contact" },
+  ];
+
+  const navLinkClass = (section: string, mobile = false) =>
+    `relative ${
+      mobile ? "w-fit" : ""
+    } after:absolute after:-bottom-2 after:left-0 after:h-px after:w-full after:origin-left after:bg-current after:transition-transform after:duration-300 after:ease-out after:content-[''] ${
+      activeSection === section
+        ? "after:scale-x-100"
+        : "after:scale-x-0 hover:after:scale-x-100"
+    }`;
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,color,box-shadow,backdrop-filter] duration-500 ease-in-out ${
-        scrolled
+        solidNavbar
           ? "border-b border-charcoal/10 bg-cream/95 text-charcoal shadow-md backdrop-blur-md"
           : "border-b border-transparent bg-transparent text-white"
       }`}
     >
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-7 lg:px-12">
-        <a href={`/${locale}`} className="text-2xl font-bold tracking-tight">
+        <Link
+          href="/#home"
+          onClick={() => {
+            setActiveSection("home");
+            closeMobileMenu();
+          }}
+          className="text-2xl font-bold tracking-tight"
+        >
           KAY<span className="text-coral">.</span>TECH
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-10 text-sm font-medium md:flex">
-          <a
-            href="#home"
-            onClick={() => setActiveSection("home")}
-            className={`relative after:absolute after:-bottom-2 after:left-0 after:h-px after:w-full after:origin-left after:bg-current after:transition-transform after:duration-300 after:ease-out after:content-[''] ${
-              activeSection === "home"
-                ? "after:scale-x-100"
-                : "after:scale-x-0 hover:after:scale-x-100"
-            }`}
-          >
-            {labels.home}
-          </a>
-
-          <a
-            href="#services"
-            onClick={() => setActiveSection("services")}
-            className={`relative after:absolute after:-bottom-2 after:left-0 after:h-px after:w-full after:origin-left after:bg-current after:transition-transform after:duration-300 after:ease-out after:content-[''] ${
-              activeSection === "services"
-                ? "after:scale-x-100"
-                : "after:scale-x-0 hover:after:scale-x-100"
-            }`}
-          >
-            {labels.services}
-          </a>
-
-          <a
-            href="#about"
-            onClick={() => setActiveSection("about")}
-            className={`relative after:absolute after:-bottom-2 after:left-0 after:h-px after:w-full after:origin-left after:bg-current after:transition-transform after:duration-300 after:ease-out after:content-[''] ${
-              activeSection === "about"
-                ? "after:scale-x-100"
-                : "after:scale-x-0 hover:after:scale-x-100"
-            }`}
-          >
-            {labels.about}
-          </a>
-
-          <a
-            href="#contact"
-            onClick={() => setActiveSection("contact")}
-            className={`relative after:absolute after:-bottom-2 after:left-0 after:h-px after:w-full after:origin-left after:bg-current after:transition-transform after:duration-300 after:ease-out after:content-[''] ${
-              activeSection === "contact"
-                ? "after:scale-x-100"
-                : "after:scale-x-0 hover:after:scale-x-100"
-            }`}
-          >
-            {labels.contact}
-          </a>
+          {navItems.map((item) => (
+            <Link
+              key={item.section}
+              href={item.href}
+              onClick={() => setActiveSection(item.section)}
+              className={navLinkClass(item.section)}
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
 
         <div className="flex items-center gap-3">
           <div
             className={`relative flex items-center rounded-full border p-1 backdrop-blur-md ${
-              scrolled
+              solidNavbar
                 ? "border-charcoal/10 bg-charcoal/5"
                 : "border-white/20 bg-white/10"
             }`}
@@ -181,7 +170,7 @@ export default function Navbar({ locale, labels }: NavbarProps) {
                   : "transition-none"
               } ${
                 selectedLocale === "en" ? "translate-x-full" : "translate-x-0"
-              } ${scrolled ? "bg-charcoal" : "bg-white"}`}
+              } ${solidNavbar ? "bg-charcoal" : "bg-white"}`}
             />
 
             <Link
@@ -194,10 +183,10 @@ export default function Navbar({ locale, labels }: NavbarProps) {
               aria-current={selectedLocale === "sv" ? "page" : undefined}
               className={`relative z-10 rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-300 ${
                 selectedLocale === "sv"
-                  ? scrolled
+                  ? solidNavbar
                     ? "text-white"
                     : "text-charcoal"
-                  : scrolled
+                  : solidNavbar
                     ? "text-charcoal/60 hover:text-charcoal"
                     : "text-white/70 hover:text-white"
               }`}
@@ -215,10 +204,10 @@ export default function Navbar({ locale, labels }: NavbarProps) {
               aria-current={selectedLocale === "en" ? "page" : undefined}
               className={`relative z-10 rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-300 ${
                 selectedLocale === "en"
-                  ? scrolled
+                  ? solidNavbar
                     ? "text-white"
                     : "text-charcoal"
-                  : scrolled
+                  : solidNavbar
                     ? "text-charcoal/60 hover:text-charcoal"
                     : "text-white/70 hover:text-white"
               }`}
@@ -227,12 +216,12 @@ export default function Navbar({ locale, labels }: NavbarProps) {
             </Link>
           </div>
 
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             className="hidden rounded-full bg-coral px-6 py-3 text-sm font-semibold text-white transition hover:bg-charcoal md:inline-flex"
           >
             {labels.button} →
-          </a>
+          </Link>
 
           <button
             type="button"
@@ -288,79 +277,33 @@ export default function Navbar({ locale, labels }: NavbarProps) {
             className={`border-t px-6 py-6 backdrop-blur-xl transition-[background-color,border-color,color,backdrop-filter,transform] duration-500 ease-in-out ${
               mobileMenuOpen ? "translate-y-0" : "-translate-y-3"
             } ${
-              scrolled
+              solidNavbar
                 ? "border-charcoal/10 bg-cream/95 text-charcoal"
                 : "border-white/10 bg-charcoal/95 text-white"
             }`}
           >
             <nav className="flex flex-col gap-6 text-base font-medium">
-              <a
-                href="#home"
-                onClick={() => {
-                  setActiveSection("home");
-                  closeMobileMenu();
-                }}
-                className={`relative w-fit after:absolute after:-bottom-2 after:left-0 after:h-px after:w-full after:origin-left after:bg-current after:transition-transform after:duration-300 after:ease-out after:content-[''] ${
-                  activeSection === "home"
-                    ? "after:scale-x-100"
-                    : "after:scale-x-0 hover:after:scale-x-100"
-                }`}
-              >
-                {labels.home}
-              </a>
+              {navItems.map((item) => (
+                <Link
+                  key={item.section}
+                  href={item.href}
+                  onClick={() => {
+                    setActiveSection(item.section);
+                    closeMobileMenu();
+                  }}
+                  className={navLinkClass(item.section, true)}
+                >
+                  {item.label}
+                </Link>
+              ))}
 
-              <a
-                href="#services"
-                onClick={() => {
-                  setActiveSection("services");
-                  closeMobileMenu();
-                }}
-                className={`relative w-fit after:absolute after:-bottom-2 after:left-0 after:h-px after:w-full after:origin-left after:bg-current after:transition-transform after:duration-300 after:ease-out after:content-[''] ${
-                  activeSection === "services"
-                    ? "after:scale-x-100"
-                    : "after:scale-x-0 hover:after:scale-x-100"
-                }`}
-              >
-                {labels.services}
-              </a>
-
-              <a
-                href="#about"
-                onClick={() => {
-                  setActiveSection("about");
-                  closeMobileMenu();
-                }}
-                className={`relative w-fit after:absolute after:-bottom-2 after:left-0 after:h-px after:w-full after:origin-left after:bg-current after:transition-transform after:duration-300 after:ease-out after:content-[''] ${
-                  activeSection === "about"
-                    ? "after:scale-x-100"
-                    : "after:scale-x-0 hover:after:scale-x-100"
-                }`}
-              >
-                {labels.about}
-              </a>
-
-              <a
-                href="#contact"
-                onClick={() => {
-                  setActiveSection("contact");
-                  closeMobileMenu();
-                }}
-                className={`relative w-fit after:absolute after:-bottom-2 after:left-0 after:h-px after:w-full after:origin-left after:bg-current after:transition-transform after:duration-300 after:ease-out after:content-[''] ${
-                  activeSection === "contact"
-                    ? "after:scale-x-100"
-                    : "after:scale-x-0 hover:after:scale-x-100"
-                }`}
-              >
-                {labels.contact}
-              </a>
-
-              <a
-                href="#contact"
+              <Link
+                href="/#contact"
                 onClick={closeMobileMenu}
                 className="mt-2 inline-flex justify-center rounded-full bg-coral px-6 py-3 text-sm font-semibold text-white transition hover:bg-charcoal"
               >
                 {labels.button} →
-              </a>
+              </Link>
             </nav>
           </div>
         </div>
