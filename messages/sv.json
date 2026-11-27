@@ -150,5 +150,31 @@
     "title": "Samarbeten som skapar värde",
     "description": "Bra samarbeten börjar med förståelse, förtroende och gemensamma mål.",
     "demoLabel": "Illustrativa exempel – inte riktiga kundrecensioner"
+  },
+  "WebShowcase": {
+    "eyebrow": "Mer än bara en webbplats",
+    "title": "Digitala upplevelser som gör intryck.",
+    "description": "En bra webbplats handlar om mer än utseende. Vi kombinerar genomtänkt design, tydlig struktur och modern teknik för att skapa upplevelser som engagerar besökare och stärker verksamheter.",
+    "pointOne": "Design som speglar ditt varumärke",
+    "pointTwo": "En upplevelse anpassad för alla skärmar",
+    "pointThree": "Genomtänkt struktur och användarvänlighet"
+  },
+  "WebProcess": {
+    "eyebrow": "Så arbetar vi",
+    "title": "En tydlig väg från idé till lansering.",
+    "description": "Varje projekt börjar med förståelse och utvecklas genom ett strukturerat samarbete.",
+    "stepOneTitle": "Upptäcka",
+    "stepOneDescription": "Vi lär känna din verksamhet, dina mål och vad webbplatsen behöver uppnå.",
+    "stepTwoTitle": "Designa",
+    "stepTwoDescription": "Vi planerar struktur och utformar en visuell upplevelse som passar ditt varumärke.",
+    "stepThreeTitle": "Utveckla",
+    "stepThreeDescription": "Vi bygger webbplatsen med modern teknik, responsiv design och fokus på kvalitet.",
+    "stepFourTitle": "Lansera",
+    "stepFourDescription": "Vi testar lösningen och förbereder den för lansering."
+  },
+  "WebTechnologies": {
+    "eyebrow": "Teknik och verktyg",
+    "title": "Byggt med modern teknik.",
+    "description": "Vi använder beprövade och moderna tekniker för att skapa snabba, stabila och skalbara digitala lösningar."
   }
 }

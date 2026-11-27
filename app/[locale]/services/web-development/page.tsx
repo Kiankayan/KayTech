@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import WebDevelopmentHero from "./components/WebDevelopmentHero";
+import {
+  WebShowcaseSection,
+  WebProcessSection,
+  WebTechnologiesSection,
+} from "./components/WebDevelopmentSections";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -31,6 +36,39 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function WebDevelopmentPage({ params }: Props) {
   const { locale } = await params;
   const t = await getTranslations("WebDevelopment");
+  const showcase = await getTranslations("WebShowcase");
+  const process = await getTranslations("WebProcess");
+  const technologies = await getTranslations("WebTechnologies");
+
+  const processSteps = [
+    {
+      title: process("stepOneTitle"),
+      description: process("stepOneDescription"),
+    },
+    {
+      title: process("stepTwoTitle"),
+      description: process("stepTwoDescription"),
+    },
+    {
+      title: process("stepThreeTitle"),
+      description: process("stepThreeDescription"),
+    },
+    {
+      title: process("stepFourTitle"),
+      description: process("stepFourDescription"),
+    },
+  ];
+
+  const technologyItems = [
+    "React",
+    "Next.js",
+    "TypeScript",
+    "Tailwind CSS",
+    "Node.js",
+    "Express",
+    "PostgreSQL",
+    "Prisma",
+  ];
 
   const features = [
     {
@@ -98,6 +136,28 @@ export default async function WebDevelopmentPage({ params }: Props) {
           </div>
         </div>
       </section>
+      <WebShowcaseSection
+        eyebrow={showcase("eyebrow")}
+        title={showcase("title")}
+        description={showcase("description")}
+        pointOne={showcase("pointOne")}
+        pointTwo={showcase("pointTwo")}
+        pointThree={showcase("pointThree")}
+      />
+
+      <WebProcessSection
+        eyebrow={process("eyebrow")}
+        title={process("title")}
+        description={process("description")}
+        steps={processSteps}
+      />
+
+      <WebTechnologiesSection
+        eyebrow={technologies("eyebrow")}
+        title={technologies("title")}
+        description={technologies("description")}
+        technologies={technologyItems}
+      />
     </main>
   );
 }

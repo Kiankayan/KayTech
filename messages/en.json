@@ -146,9 +146,35 @@
     "toolsDescription": "We use modern development tools and efficient workflows to build and deliver high-quality solutions."
   },
   "Testimonials": {
-    "eyebrow": "Vad våra kunder säger",
-    "title": "Samarbeten som skapar värde",
-    "description": "Bra samarbeten börjar med förståelse, förtroende och gemensamma mål.",
-    "demoLabel": "Illustrativa exempel – inte riktiga kundrecensioner"
+    "eyebrow": "What Our Clients Say",
+    "title": "Partnerships that create value",
+    "description": "Great partnerships begin with understanding, trust and shared goals.",
+    "demoLabel": "Illustrative examples – not real customer testimonials"
+  },
+  "WebShowcase": {
+    "eyebrow": "More than just a website",
+    "title": "Digital experiences that make an impact.",
+    "description": "A great website is about more than appearance. We combine thoughtful design, clear structure and modern technology to create experiences that engage visitors and strengthen businesses.",
+    "pointOne": "Design that reflects your brand",
+    "pointTwo": "An experience built for every screen",
+    "pointThree": "Thoughtful structure and usability"
+  },
+  "WebProcess": {
+    "eyebrow": "How we work",
+    "title": "A clear path from idea to launch.",
+    "description": "Every project begins with understanding and develops through a structured collaboration.",
+    "stepOneTitle": "Discover",
+    "stepOneDescription": "We learn about your business, your goals and what your website needs to achieve.",
+    "stepTwoTitle": "Design",
+    "stepTwoDescription": "We plan the structure and create a visual experience that reflects your brand.",
+    "stepThreeTitle": "Develop",
+    "stepThreeDescription": "We build your website using modern technology, responsive design and a focus on quality.",
+    "stepFourTitle": "Launch",
+    "stepFourDescription": "We test the solution and prepare it for launch."
+  },
+  "WebTechnologies": {
+    "eyebrow": "Technology and tools",
+    "title": "Built with modern technology.",
+    "description": "We use proven and modern technologies to create fast, reliable and scalable digital solutions."
   }
 }
