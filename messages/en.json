@@ -108,6 +108,7 @@
     "responsiveDescription": "All screen sizes"
   },
   "SystemDevelopment": {
+    "exploreButton": "Explore the service",
     "eyebrow": "System Development",
     "title": "Smart systems that simplify your business.",
     "description": "We develop custom systems and applications that streamline workflows, solve practical challenges and create long-term value.",

@@ -108,6 +108,7 @@
     "responsiveDescription": "Alla skärmstorlekar"
   },
   "SystemDevelopment": {
+    "exploreButton": "Utforska tjänsten",
     "eyebrow": "Systemutveckling",
     "title": "Smarta system som förenklar din verksamhet.",
     "description": "Vi utvecklar skräddarsydda system och applikationer som effektiviserar arbetsflöden, löser konkreta problem och skapar långsiktigt värde.",
