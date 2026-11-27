@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
+import AboutSection from "@/components/AboutSection";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -180,57 +181,12 @@ export default async function Home() {
         </div>
       </section>
 
-      <section
-        id="about"
-        className="scroll-mt-24 bg-sand px-6 py-24 lg:px-12 lg:py-32"
-      >
-        <div className="mx-auto max-w-7xl">
-          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.3em] text-terracotta">
-                {a("eyebrow")}
-              </p>
-
-              <h2 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
-                {a("title")}
-              </h2>
-
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-charcoal/70">
-                {a("description")}
-              </p>
-            </div>
-
-            <div className="relative">
-              <div className="absolute -bottom-5 -left-5 h-32 w-32 rounded-3xl bg-coral/30" />
-
-              <img
-                src="/images/kaytech-about.jpg"
-                alt="A team collaborating on a digital project"
-                className="relative z-10 aspect-[4/3] w-full rounded-3xl object-cover shadow-xl"
-              />
-            </div>
-          </div>
-
-          <div className="mt-20 grid gap-5 md:grid-cols-3">
-            {values.map((value) => (
-              <article
-                key={value.number}
-                className="rounded-2xl border border-charcoal/10 bg-cream p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-              >
-                <span className="text-sm font-semibold tracking-widest text-terracotta">
-                  {value.number}
-                </span>
-
-                <h3 className="mt-6 text-xl font-semibold">{value.title}</h3>
-
-                <p className="mt-3 leading-relaxed text-charcoal/65">
-                  {value.description}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <AboutSection
+        eyebrow={a("eyebrow")}
+        title={a("title")}
+        description={a("description")}
+        values={values}
+      />
 
       <section
         id="contact"
