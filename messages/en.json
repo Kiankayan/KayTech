@@ -133,5 +133,16 @@
     "designDescription": "We create a thoughtful structure and plan a solution that fits the needs of your project.",
     "developTitle": "Develop",
     "developDescription": "We build, test and improve the solution with a focus on quality, usability and long-term value."
+  },
+  "Expertise": {
+    "eyebrow": "Our Expertise",
+    "title": "Technology that drives progress",
+    "description": "We combine modern technology and thoughtful development to create digital solutions that help businesses move forward.",
+    "frontendTitle": "Frontend Development",
+    "frontendDescription": "We build modern, responsive and user-friendly interfaces with a focus on performance and design.",
+    "backendTitle": "Backend & APIs",
+    "backendDescription": "We develop reliable backend solutions, APIs and databases that power digital applications.",
+    "toolsTitle": "Tools & Workflows",
+    "toolsDescription": "We use modern development tools and efficient workflows to build and deliver high-quality solutions."
   }
 }

@@ -1,0 +1,70 @@
+type ExpertiseItem = {
+  number: string;
+  title: string;
+  description: string;
+  technologies: string[];
+};
+
+type ExpertiseSectionProps = {
+  eyebrow: string;
+  title: string;
+  description: string;
+  items: ExpertiseItem[];
+};
+
+export default function ExpertiseSection({
+  eyebrow,
+  title,
+  description,
+  items,
+}: ExpertiseSectionProps) {
+  return (
+    <section id="expertise" className="bg-sand px-6 py-24 lg:px-12 lg:py-32">
+      <div className="mx-auto max-w-7xl">
+        <div className="max-w-3xl">
+          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-terracotta">
+            {eyebrow}
+          </p>
+
+          <h2 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
+            {title}
+          </h2>
+
+          <p className="mt-6 text-lg leading-relaxed text-charcoal/70">
+            {description}
+          </p>
+        </div>
+
+        <div className="mt-16 grid gap-6 md:grid-cols-3">
+          {items.map((item) => (
+            <article
+              key={item.number}
+              className="rounded-2xl border border-charcoal/10 bg-cream p-8"
+            >
+              <span className="text-sm font-semibold tracking-widest text-terracotta">
+                {item.number}
+              </span>
+
+              <h3 className="mt-8 text-2xl font-semibold">{item.title}</h3>
+
+              <p className="mt-4 leading-relaxed text-charcoal/70">
+                {item.description}
+              </p>
+
+              <div className="mt-8 flex flex-wrap gap-2">
+                {item.technologies.map((technology) => (
+                  <span
+                    key={technology}
+                    className="rounded-full border border-charcoal/10 px-3 py-1.5 text-sm text-charcoal/70"
+                  >
+                    {technology}
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

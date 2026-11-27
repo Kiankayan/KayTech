@@ -3,6 +3,8 @@ import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import AboutSection from "@/components/AboutSection";
 import ApproachSection from "@/components/ApproachSection";
+import ExpertiseSection from "@/components/ExpertiseSection";
+
 type Props = {
   params: Promise<{ locale: string }>;
 };
@@ -35,6 +37,7 @@ export default async function Home() {
   const s = await getTranslations("Services");
   const a = await getTranslations("About");
   const approach = await getTranslations("Approach");
+  const expertise = await getTranslations("Expertise");
   const c = await getTranslations("Contact");
   const f = await getTranslations("Footer");
   const locale = await getLocale();
@@ -93,6 +96,27 @@ export default async function Home() {
       number: "03",
       title: approach("developTitle"),
       description: approach("developDescription"),
+    },
+  ];
+
+  const expertiseItems = [
+    {
+      number: "01",
+      title: expertise("frontendTitle"),
+      description: expertise("frontendDescription"),
+      technologies: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
+    },
+    {
+      number: "02",
+      title: expertise("backendTitle"),
+      description: expertise("backendDescription"),
+      technologies: ["Node.js", "Express", "REST APIs", "Prisma", "PostgreSQL"],
+    },
+    {
+      number: "03",
+      title: expertise("toolsTitle"),
+      description: expertise("toolsDescription"),
+      technologies: ["Git", "GitHub", "Deployment", "API Integration"],
     },
   ];
 
@@ -212,6 +236,12 @@ export default async function Home() {
         title={approach("title")}
         description={approach("description")}
         steps={approachSteps}
+      />
+      <ExpertiseSection
+        eyebrow={expertise("eyebrow")}
+        title={expertise("title")}
+        description={expertise("description")}
+        items={expertiseItems}
       />
 
       <section

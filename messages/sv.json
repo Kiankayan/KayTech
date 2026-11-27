@@ -133,5 +133,16 @@
     "designDescription": "Vi tar fram en genomtänkt struktur och planerar en lösning som passar projektets behov.",
     "developTitle": "Utveckla",
     "developDescription": "Vi bygger, testar och förbättrar lösningen med fokus på kvalitet, användarvänlighet och långsiktighet."
+  },
+  "Expertise": {
+    "eyebrow": "Vår kompetens",
+    "title": "Teknik som driver utveckling",
+    "description": "Vi kombinerar modern teknik och genomtänkt utveckling för att skapa digitala lösningar som hjälper företag framåt.",
+    "frontendTitle": "Frontendutveckling",
+    "frontendDescription": "Vi bygger moderna, responsiva och användarvänliga gränssnitt med fokus på prestanda och design.",
+    "backendTitle": "Backend & API:er",
+    "backendDescription": "Vi utvecklar stabila backendlösningar, API:er och databaser som får applikationer att fungera.",
+    "toolsTitle": "Verktyg & arbetsflöden",
+    "toolsDescription": "Vi använder moderna utvecklingsverktyg och effektiva arbetsflöden för att skapa och leverera kvalitativa lösningar."
   }
 }
