@@ -4,6 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import AboutSection from "@/components/AboutSection";
 import ApproachSection from "@/components/ApproachSection";
 import ExpertiseSection from "@/components/ExpertiseSection";
+import TestimonialsSection from "@/components/TestimonialsSection";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -38,6 +39,7 @@ export default async function Home() {
   const a = await getTranslations("About");
   const approach = await getTranslations("Approach");
   const expertise = await getTranslations("Expertise");
+  const testimonials = await getTranslations("Testimonials");
   const c = await getTranslations("Contact");
   const f = await getTranslations("Footer");
   const locale = await getLocale();
@@ -117,6 +119,30 @@ export default async function Home() {
       title: expertise("toolsTitle"),
       description: expertise("toolsDescription"),
       technologies: ["Git", "GitHub", "Deployment", "API Integration"],
+    },
+  ];
+
+  const testimonialItems = [
+    {
+      quote:
+        "The team understood our vision and turned it into a modern digital experience.",
+      name: "Alex Morgan",
+      role: "Business Owner",
+      image: "/images/testimonial-1.jpg",
+    },
+    {
+      quote:
+        "A smooth development process with a strong focus on quality and usability.",
+      name: "Jamie Taylor",
+      role: "Project Manager",
+      image: "/images/testimonial-2.jpg",
+    },
+    {
+      quote:
+        "Their technical approach helped us turn a complex idea into a clear solution.",
+      name: "Jordan Lee",
+      role: "Founder",
+      image: "/images/testimonial-3.jpg",
     },
   ];
 
@@ -244,6 +270,13 @@ export default async function Home() {
         items={expertiseItems}
       />
 
+      <TestimonialsSection
+        eyebrow={testimonials("eyebrow")}
+        title={testimonials("title")}
+        description={testimonials("description")}
+        demoLabel={testimonials("demoLabel")}
+        testimonials={testimonialItems}
+      />
       <section
         id="contact"
         className="scroll-mt-24 md:scroll-mt-0 relative overflow-hidden bg-charcoal px-6 py-24 text-white lg:px-12 lg:py-32"

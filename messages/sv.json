@@ -144,5 +144,11 @@
     "backendDescription": "Vi utvecklar stabila backendlösningar, API:er och databaser som får applikationer att fungera.",
     "toolsTitle": "Verktyg & arbetsflöden",
     "toolsDescription": "Vi använder moderna utvecklingsverktyg och effektiva arbetsflöden för att skapa och leverera kvalitativa lösningar."
+  },
+  "Testimonials": {
+    "eyebrow": "Vad våra kunder säger",
+    "title": "Samarbeten som skapar värde",
+    "description": "Bra samarbeten börjar med förståelse, förtroende och gemensamma mål.",
+    "demoLabel": "Illustrativa exempel – inte riktiga kundrecensioner"
   }
 }

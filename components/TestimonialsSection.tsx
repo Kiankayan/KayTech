@@ -1,0 +1,135 @@
+"use client";
+
+import { useState } from "react";
+
+type Testimonial = {
+  quote: string;
+  name: string;
+  role: string;
+  image: string;
+};
+
+type TestimonialsSectionProps = {
+  eyebrow: string;
+  title: string;
+  description: string;
+  demoLabel: string;
+  testimonials: Testimonial[];
+};
+
+export default function TestimonialsSection({
+  eyebrow,
+  title,
+  description,
+  demoLabel,
+  testimonials,
+}: TestimonialsSectionProps) {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const currentTestimonial = testimonials[activeIndex];
+
+  const showPrevious = () => {
+    setActiveIndex((current) =>
+      current === 0 ? testimonials.length - 1 : current - 1,
+    );
+  };
+
+  const showNext = () => {
+    setActiveIndex((current) =>
+      current === testimonials.length - 1 ? 0 : current + 1,
+    );
+  };
+
+  if (testimonials.length === 0) {
+    return null;
+  }
+
+  return (
+    <section
+      id="testimonials"
+      className="bg-cream px-6 py-24 lg:px-12 lg:py-32"
+    >
+      <div className="mx-auto max-w-7xl">
+        <div className="max-w-3xl">
+          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-terracotta">
+            {eyebrow}
+          </p>
+
+          <h2 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
+            {title}
+          </h2>
+
+          <p className="mt-6 text-lg leading-relaxed text-charcoal/70">
+            {description}
+          </p>
+        </div>
+
+        <div className="mt-16 rounded-3xl border border-charcoal/10 bg-sand p-8 lg:p-12">
+          <p className="text-xs font-semibold uppercase tracking-widest text-terracotta">
+            {demoLabel}
+          </p>
+
+          <div className="mt-8 grid gap-10 md:grid-cols-[1fr_auto] md:items-center">
+            <div>
+              <p className="text-2xl leading-relaxed sm:text-3xl">
+                “{currentTestimonial.quote}”
+              </p>
+
+              <div className="mt-10 flex items-center gap-4">
+                <img
+                  src={currentTestimonial.image}
+                  alt=""
+                  className="h-36 w-36 shrink-0 rounded-full object-cover"
+                />
+
+                <div>
+                  <p className="font-semibold">{currentTestimonial.name}</p>
+                  <p className="mt-1 text-sm text-charcoal/60">
+                    {currentTestimonial.role}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={showPrevious}
+                aria-label="Previous testimonial"
+                className="flex h-12 w-12 items-center justify-center rounded-full border border-charcoal/20 transition hover:bg-charcoal hover:text-white"
+              >
+                ←
+              </button>
+
+              <button
+                type="button"
+                onClick={showNext}
+                aria-label="Next testimonial"
+                className="flex h-12 w-12 items-center justify-center rounded-full border border-charcoal/20 transition hover:bg-charcoal hover:text-white"
+              >
+                →
+              </button>
+            </div>
+          </div>
+
+          <div className="mt-10 flex gap-2">
+            {testimonials.map((testimonial, index) => (
+              <button
+                key={testimonial.name}
+                type="button"
+                onClick={() => setActiveIndex(index)}
+                aria-label={`Go to testimonial ${index + 1}`}
+                aria-current={activeIndex === index ? "true" : undefined}
+                className={`h-1.5 rounded-full transition-all ${
+                  activeIndex === index
+                    ? "w-10 bg-terracotta"
+                    : "w-5 bg-charcoal/20"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

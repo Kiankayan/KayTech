@@ -144,5 +144,11 @@
     "backendDescription": "We develop reliable backend solutions, APIs and databases that power digital applications.",
     "toolsTitle": "Tools & Workflows",
     "toolsDescription": "We use modern development tools and efficient workflows to build and deliver high-quality solutions."
+  },
+  "Testimonials": {
+    "eyebrow": "Vad våra kunder säger",
+    "title": "Samarbeten som skapar värde",
+    "description": "Bra samarbeten börjar med förståelse, förtroende och gemensamma mål.",
+    "demoLabel": "Illustrativa exempel – inte riktiga kundrecensioner"
   }
 }
