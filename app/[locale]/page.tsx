@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import AboutSection from "@/components/AboutSection";
-
+import ApproachSection from "@/components/ApproachSection";
 type Props = {
   params: Promise<{ locale: string }>;
 };
@@ -34,6 +34,7 @@ export default async function Home() {
   const nav = await getTranslations("Navigation");
   const s = await getTranslations("Services");
   const a = await getTranslations("About");
+  const approach = await getTranslations("Approach");
   const c = await getTranslations("Contact");
   const f = await getTranslations("Footer");
   const locale = await getLocale();
@@ -74,6 +75,24 @@ export default async function Home() {
       number: "03",
       title: a("partnershipTitle"),
       description: a("partnershipDescription"),
+    },
+  ];
+
+  const approachSteps = [
+    {
+      number: "01",
+      title: approach("discoverTitle"),
+      description: approach("discoverDescription"),
+    },
+    {
+      number: "02",
+      title: approach("designTitle"),
+      description: approach("designDescription"),
+    },
+    {
+      number: "03",
+      title: approach("developTitle"),
+      description: approach("developDescription"),
     },
   ];
 
@@ -186,6 +205,13 @@ export default async function Home() {
         title={a("title")}
         description={a("description")}
         values={values}
+      />
+
+      <ApproachSection
+        eyebrow={approach("eyebrow")}
+        title={approach("title")}
+        description={approach("description")}
+        steps={approachSteps}
       />
 
       <section

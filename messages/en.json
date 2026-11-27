@@ -122,5 +122,16 @@
     "featureThreeTitle": "System Integrations",
     "featureThreeDescription": "We connect systems and services to create smoother digital workflows.",
     "contactButton": "Discuss your project"
+  },
+  "Approach": {
+    "eyebrow": "Our Process",
+    "title": "From idea to finished solution",
+    "description": "We work closely with our clients through a structured process to create digital solutions that make a real difference.",
+    "discoverTitle": "Discover",
+    "discoverDescription": "We start by understanding your business, needs and goals to identify the right direction.",
+    "designTitle": "Design",
+    "designDescription": "We create a thoughtful structure and plan a solution that fits the needs of your project.",
+    "developTitle": "Develop",
+    "developDescription": "We build, test and improve the solution with a focus on quality, usability and long-term value."
   }
 }

@@ -122,5 +122,16 @@
     "featureThreeTitle": "Integrationer",
     "featureThreeDescription": "Vi kopplar samman system och tjänster för ett smidigare digitalt arbetsflöde.",
     "contactButton": "Diskutera ditt projekt"
+  },
+  "Approach": {
+    "eyebrow": "Vår arbetsprocess",
+    "title": "Från idé till färdig lösning",
+    "description": "Vi arbetar strukturerat och nära våra kunder för att skapa digitala lösningar som gör verklig skillnad.",
+    "discoverTitle": "Förstå",
+    "discoverDescription": "Vi börjar med att förstå verksamheten, behoven och målen för att hitta rätt väg framåt.",
+    "designTitle": "Planera",
+    "designDescription": "Vi tar fram en genomtänkt struktur och planerar en lösning som passar projektets behov.",
+    "developTitle": "Utveckla",
+    "developDescription": "Vi bygger, testar och förbättrar lösningen med fokus på kvalitet, användarvänlighet och långsiktighet."
   }
 }
