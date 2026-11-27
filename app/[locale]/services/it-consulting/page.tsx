@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import ITConsultingHero from "./components/ITConsultingHero";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -28,7 +28,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function ITConsultingPage() {
+export default async function ITConsultingPage({ params }: Props) {
+  const { locale } = await params;
   const t = await getTranslations("ITConsulting");
 
   const features = [
@@ -48,30 +49,19 @@ export default async function ITConsultingPage() {
 
   return (
     <main className="min-h-screen bg-cream text-charcoal">
-      <section className="px-6 py-28 md:px-12 lg:px-20">
-        <div className="mx-auto max-w-5xl">
-          <p className="mb-6 text-sm font-semibold uppercase tracking-[0.2em] text-terracotta">
-            {t("eyebrow")}
-          </p>
+      <ITConsultingHero
+        locale={locale}
+        eyebrow={t("eyebrow")}
+        title={t("title")}
+        description={t("description")}
+        contactButton={t("contactButton")}
+        exploreButton={t("exploreButton")}
+      />
 
-          <h1 className="max-w-4xl text-4xl font-semibold leading-tight md:text-6xl">
-            {t("title")}
-          </h1>
-
-          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-charcoal/70">
-            {t("description")}
-          </p>
-
-          <Link
-            href="/contact"
-            className="mt-10 inline-flex rounded-full bg-charcoal px-8 py-4 text-sm font-medium text-cream transition hover:bg-terracotta"
-          >
-            {t("contactButton")}
-          </Link>
-        </div>
-      </section>
-
-      <section className="bg-sand/50 px-6 py-24 md:px-12 lg:px-20">
+      <section
+        id="consulting-services"
+        className="bg-sand/50 px-6 py-24 md:px-12 lg:px-20"
+      >
         <div className="mx-auto max-w-6xl">
           <div className="max-w-3xl">
             <h2 className="text-3xl font-semibold md:text-4xl">

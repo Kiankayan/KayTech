@@ -67,6 +67,7 @@
     "required": "This field is required."
   },
   "ITConsulting": {
+    "exploreButton": "Explore the service",
     "eyebrow": "IT Consulting",
     "title": "The right technical direction for your business.",
     "description": "We help businesses make informed technical decisions, develop their digital solutions and find the right direction in an evolving digital world.",

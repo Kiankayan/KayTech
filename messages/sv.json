@@ -67,6 +67,7 @@
     "required": "Detta fält är obligatoriskt."
   },
   "ITConsulting": {
+    "exploreButton": "Utforska tjänsten",
     "eyebrow": "IT-konsulting",
     "title": "Rätt teknisk väg framåt för din verksamhet.",
     "description": "Vi hjälper företag att fatta genomtänkta tekniska beslut, utveckla sina digitala lösningar och hitta rätt väg framåt i en föränderlig digital värld.",
