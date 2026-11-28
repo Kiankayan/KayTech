@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import WebDevelopmentHero from "./components/WebDevelopmentHero";
 import {
+  WebFeaturesSection,
   WebShowcaseSection,
   WebProcessSection,
   WebTechnologiesSection,
@@ -103,41 +104,12 @@ export default async function WebDevelopmentPage({ params }: Props) {
         responsiveDescription={t("responsiveDescription")}
       />
 
-      <section
-        id="web-features"
-        className="bg-sand/50 px-6 py-24 md:px-12 lg:px-20"
-      >
-        <div className="mx-auto max-w-6xl">
-          <div className="max-w-3xl">
-            <h2 className="text-3xl font-semibold md:text-4xl">
-              {t("sectionTitle")}
-            </h2>
+      <WebFeaturesSection
+        title={t("sectionTitle")}
+        description={t("sectionDescription")}
+        features={features}
+      />
 
-            <p className="mt-6 text-lg leading-relaxed text-charcoal/70">
-              {t("sectionDescription")}
-            </p>
-          </div>
-
-          <div className="mt-16 grid gap-6 md:grid-cols-3">
-            {features.map((feature, index) => (
-              <article
-                key={feature.title}
-                className="rounded-2xl border border-charcoal/10 bg-cream p-8"
-              >
-                <span className="text-sm font-semibold text-terracotta">
-                  0{index + 1}
-                </span>
-
-                <h3 className="mt-8 text-xl font-semibold">{feature.title}</h3>
-
-                <p className="mt-4 leading-relaxed text-charcoal/70">
-                  {feature.description}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
       <WebShowcaseSection
         eyebrow={showcase("eyebrow")}
         title={showcase("title")}
