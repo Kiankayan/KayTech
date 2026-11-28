@@ -5,6 +5,7 @@ import AboutSection from "@/components/AboutSection";
 import ApproachSection from "@/components/ApproachSection";
 import ExpertiseSection from "@/components/ExpertiseSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
+import ServicesSection from "@/components/ServicesSection";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -200,54 +201,12 @@ export default async function Home() {
         </div>
       </section>
 
-      <section
-        id="services"
-        className="scroll-mt-24 md:scroll-mt-0 bg-cream px-6 py-24 lg:px-12 lg:py-32"
-      >
-        <div className="mx-auto max-w-7xl">
-          <div className="max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-terracotta">
-              {s("eyebrow")}
-            </p>
-
-            <h2 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
-              {s("title")}
-            </h2>
-
-            <p className="mt-6 text-lg leading-relaxed text-charcoal/65">
-              {s("description")}
-            </p>
-          </div>
-
-          <div className="mt-16 grid gap-6 md:grid-cols-3">
-            {services.map((service) => (
-              <Link
-                key={service.number}
-                href={service.href}
-                className="group flex min-h-72 flex-col rounded-3xl border border-charcoal/10 bg-white/70 p-8 transition-all duration-300 hover:-translate-y-2 hover:border-terracotta/40 hover:shadow-xl"
-              >
-                <span className="text-sm font-semibold tracking-widest text-terracotta">
-                  {service.number}
-                </span>
-
-                <h3 className="mt-12 text-2xl font-semibold tracking-tight">
-                  {service.title}
-                </h3>
-
-                <p className="mt-4 leading-relaxed text-charcoal/65">
-                  {service.description}
-                </p>
-
-                <div className="mt-auto flex justify-end pt-8">
-                  <span className="text-2xl text-terracotta transition-transform duration-300 group-hover:translate-x-2">
-                    →
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ServicesSection
+        eyebrow={s("eyebrow")}
+        title={s("title")}
+        description={s("description")}
+        services={services}
+      />
 
       <AboutSection
         eyebrow={a("eyebrow")}
