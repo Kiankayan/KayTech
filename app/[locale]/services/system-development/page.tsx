@@ -6,7 +6,7 @@ import {
   SystemProcessSection,
   SystemTechnologiesSection,
 } from "./components/SystemDevelopmentSections";
-import SystemDevelopmentCTA from "./components/SystemDevelopmentSections";
+import SystemDevelopmentCTA from "./components/SystemDevelopmentCTA";
 
 type Props = {
   params: Promise<{ locale: string }>;
