@@ -182,5 +182,38 @@
     "title": "Låt oss skapa något riktigt bra tillsammans.",
     "description": "Oavsett om du vill bygga en ny webbplats eller utveckla en befintlig lösning hjälper vi dig att ta nästa steg.",
     "buttonText": "Diskutera ditt projekt"
+  },
+  "SystemShowcase": {
+    "eyebrow": "Skräddarsydda system",
+    "title": "System som ger verksamheten bättre överblick.",
+    "description": "Vi utvecklar digitala system som samlar viktig information, förenklar arbetsflöden och ger verksamheten verktygen att arbeta smartare.",
+    "pointOne": "Samlad information och tydlig överblick",
+    "pointTwo": "Effektivare arbetsflöden och processer",
+    "pointThree": "Lösningar som kan växa med verksamheten",
+    "demoLabel": "Illustrativ systemdesign"
+  },
+  "SystemProcess": {
+    "eyebrow": "Vår utvecklingsprocess",
+    "title": "Från verksamhetens behov till fungerande system.",
+    "description": "Vi arbetar strukturerat genom hela utvecklingen för att skapa lösningar som fungerar i praktiken och kan utvecklas över tid.",
+    "stepOneTitle": "Analysera",
+    "stepOneDescription": "Vi kartlägger verksamhetens behov, utmaningar och mål för att förstå vad systemet behöver lösa.",
+    "stepTwoTitle": "Planera",
+    "stepTwoDescription": "Vi utformar systemets struktur, funktioner och tekniska lösning utifrån projektets krav.",
+    "stepThreeTitle": "Utveckla",
+    "stepThreeDescription": "Vi bygger systemet, integrerar nödvändiga funktioner och testar att allt fungerar som det ska.",
+    "stepFourTitle": "Lansera",
+    "stepFourDescription": "Vi förbereder systemet för användning och säkerställer en stabil övergång till drift."
+  },
+  "SystemTechnologies": {
+    "eyebrow": "Teknik och arkitektur",
+    "title": "Stabil teknik för smarta system.",
+    "description": "Vi kombinerar moderna utvecklingsverktyg, backendteknik och databaser för att skapa pålitliga och skalbara system."
+  },
+  "SystemDevelopmentCTA": {
+    "eyebrow": "Har du en idé för ett nytt system?",
+    "title": "Låt oss utveckla en lösning som förenklar din verksamhet.",
+    "description": "Berätta om dina behov och utmaningar. Tillsammans kan vi utforska hur rätt teknisk lösning kan göra skillnad.",
+    "buttonText": "Diskutera ditt projekt"
   }
 }

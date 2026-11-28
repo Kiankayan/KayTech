@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import SystemDevelopmentHero from "./components/SystemDevelopmentHero";
+import {
+  SystemShowcaseSection,
+  SystemProcessSection,
+  SystemTechnologiesSection,
+} from "./components/SystemDevelopmentSections";
+import SystemDevelopmentCTA from "./components/SystemDevelopmentSections";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -30,7 +36,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function SystemDevelopmentPage({ params }: Props) {
   const { locale } = await params;
+
   const t = await getTranslations("SystemDevelopment");
+  const showcase = await getTranslations("SystemShowcase");
+  const process = await getTranslations("SystemProcess");
+  const technologies = await getTranslations("SystemTechnologies");
+  const cta = await getTranslations("SystemDevelopmentCTA");
 
   const features = [
     {
@@ -45,6 +56,36 @@ export default async function SystemDevelopmentPage({ params }: Props) {
       title: t("featureThreeTitle"),
       description: t("featureThreeDescription"),
     },
+  ];
+
+  const processSteps = [
+    {
+      title: process("stepOneTitle"),
+      description: process("stepOneDescription"),
+    },
+    {
+      title: process("stepTwoTitle"),
+      description: process("stepTwoDescription"),
+    },
+    {
+      title: process("stepThreeTitle"),
+      description: process("stepThreeDescription"),
+    },
+    {
+      title: process("stepFourTitle"),
+      description: process("stepFourDescription"),
+    },
+  ];
+
+  const technologyItems = [
+    "TypeScript",
+    "Node.js",
+    "Express",
+    "React",
+    "Next.js",
+    "PostgreSQL",
+    "Prisma",
+    "REST APIs",
   ];
 
   return (
@@ -93,6 +134,38 @@ export default async function SystemDevelopmentPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      <SystemShowcaseSection
+        eyebrow={showcase("eyebrow")}
+        title={showcase("title")}
+        description={showcase("description")}
+        pointOne={showcase("pointOne")}
+        pointTwo={showcase("pointTwo")}
+        pointThree={showcase("pointThree")}
+        demoLabel={showcase("demoLabel")}
+      />
+
+      <SystemProcessSection
+        eyebrow={process("eyebrow")}
+        title={process("title")}
+        description={process("description")}
+        steps={processSteps}
+      />
+
+      <SystemTechnologiesSection
+        eyebrow={technologies("eyebrow")}
+        title={technologies("title")}
+        description={technologies("description")}
+        technologies={technologyItems}
+      />
+
+      <SystemDevelopmentCTA
+        locale={locale}
+        eyebrow={cta("eyebrow")}
+        title={cta("title")}
+        description={cta("description")}
+        buttonText={cta("buttonText")}
+      />
     </main>
   );
 }

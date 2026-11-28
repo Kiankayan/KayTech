@@ -182,5 +182,38 @@
     "title": "Let's create something great together.",
     "description": "Whether you want to build a new website or improve an existing solution, we're here to help you take the next step.",
     "buttonText": "Discuss your project"
+  },
+  "SystemShowcase": {
+    "eyebrow": "Custom-built systems",
+    "title": "Systems that give your business a clearer overview.",
+    "description": "We develop digital systems that bring important information together, simplify workflows and give businesses the tools to work smarter.",
+    "pointOne": "Centralized information and clear visibility",
+    "pointTwo": "More efficient workflows and processes",
+    "pointThree": "Solutions that grow with your business",
+    "demoLabel": "Illustrative system design"
+  },
+  "SystemProcess": {
+    "eyebrow": "Our development process",
+    "title": "From business needs to a working system.",
+    "description": "We follow a structured development process to create solutions that work in practice and can evolve over time.",
+    "stepOneTitle": "Analyze",
+    "stepOneDescription": "We identify your business needs, challenges and goals to understand what the system needs to solve.",
+    "stepTwoTitle": "Plan",
+    "stepTwoDescription": "We define the system structure, features and technical solution based on the project requirements.",
+    "stepThreeTitle": "Develop",
+    "stepThreeDescription": "We build the system, integrate the required features and test that everything works as expected.",
+    "stepFourTitle": "Deploy",
+    "stepFourDescription": "We prepare the system for use and ensure a smooth transition into operation."
+  },
+  "SystemTechnologies": {
+    "eyebrow": "Technology and architecture",
+    "title": "Reliable technology for smarter systems.",
+    "description": "We combine modern development tools, backend technologies and databases to create reliable and scalable systems."
+  },
+  "SystemDevelopmentCTA": {
+    "eyebrow": "Have an idea for a new system?",
+    "title": "Let's develop a solution that makes your business work smarter.",
+    "description": "Tell us about your needs and challenges. Together, we can explore how the right technical solution can make a difference.",
+    "buttonText": "Discuss your project"
   }
 }
