@@ -1,7 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
-
 declare global {
   interface Window {
     Calendly?: {
@@ -14,8 +12,18 @@ type CalendlyButtonProps = {
   locale: string;
 };
 
-export default function CalendlyButton({ locale }: CalendlyButtonProps) {
-  useEffect(() => {
+let calendlyLoadPromise: Promise<void> | null = null;
+
+function loadCalendly(): Promise<void> {
+  if (window.Calendly) {
+    return Promise.resolve();
+  }
+
+  if (calendlyLoadPromise) {
+    return calendlyLoadPromise;
+  }
+
+  calendlyLoadPromise = new Promise((resolve, reject) => {
     const stylesheet = document.createElement("link");
     stylesheet.href = "https://assets.calendly.com/assets/external/widget.css";
     stylesheet.rel = "stylesheet";
@@ -24,18 +32,33 @@ export default function CalendlyButton({ locale }: CalendlyButtonProps) {
     const script = document.createElement("script");
     script.src = "https://assets.calendly.com/assets/external/widget.js";
     script.async = true;
-    document.body.appendChild(script);
 
-    return () => {
+    script.onload = () => resolve();
+
+    script.onerror = () => {
+      calendlyLoadPromise = null;
       stylesheet.remove();
       script.remove();
+      reject(new Error("Could not load Calendly"));
     };
-  }, []);
 
-  const openCalendly = () => {
-    window.Calendly?.initPopupWidget({
-      url: `https://calendly.com/kian-taklif/kay-tech-introduction-meeting?locale=${locale}`,
-    });
+    document.body.appendChild(script);
+  });
+
+  return calendlyLoadPromise;
+}
+
+export default function CalendlyButton({ locale }: CalendlyButtonProps) {
+  const openCalendly = async () => {
+    try {
+      await loadCalendly();
+
+      window.Calendly?.initPopupWidget({
+        url: `https://calendly.com/kian-taklif/kay-tech-introduction-meeting?locale=${locale}`,
+      });
+    } catch (error) {
+      console.error("Could not open Calendly:", error);
+    }
   };
 
   return (
