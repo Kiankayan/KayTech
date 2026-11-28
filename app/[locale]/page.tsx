@@ -8,6 +8,7 @@ import TestimonialsSection from "@/components/TestimonialsSection";
 import ServicesSection from "@/components/ServicesSection";
 import AnimatedHeading from "@/components/AnimatedHeading";
 import AnimatedReveal from "@/components/AnimatedReveal";
+import AnimatedSectionHeading from "@/components/AnimatedSectionHeading";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -250,32 +251,45 @@ export default async function Home() {
         className="scroll-mt-24 md:scroll-mt-0 relative overflow-hidden bg-charcoal px-6 py-24 text-white lg:px-12 lg:py-32"
       >
         <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-terracotta/20 blur-3xl" />
+
         <div className="relative mx-auto max-w-7xl">
           <div className="max-w-3xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-coral">
-              {c("eyebrow")}
-            </p>
+            <AnimatedSectionHeading>
+              <p className="text-sm font-semibold uppercase tracking-[0.3em] text-coral">
+                {c("eyebrow")}
+              </p>
+            </AnimatedSectionHeading>
 
-            <h2 className="mt-6 text-4xl font-semibold tracking-tight sm:text-5xl lg:text-7xl">
-              {c("title")}
-              <span className="text-coral">.</span>
-            </h2>
+            <AnimatedSectionHeading delay={0.15}>
+              <h2 className="mt-6 text-4xl font-semibold tracking-tight sm:text-5xl lg:text-7xl">
+                {c("title")}
+                <span className="text-coral">.</span>
+              </h2>
+            </AnimatedSectionHeading>
 
-            <p className="mt-8 max-w-2xl text-lg leading-relaxed text-white/70">
-              {c("description")}
-            </p>
+            <AnimatedSectionHeading delay={0.3}>
+              <p className="mt-8 max-w-2xl text-lg leading-relaxed text-white/70">
+                {c("description")}
+              </p>
+            </AnimatedSectionHeading>
 
-            <Link
-              href={`/${locale}/contact`}
-              className="mt-10 inline-flex items-center gap-4 rounded-full bg-coral px-8 py-4 text-sm font-semibold text-white transition-all duration-300 hover:translate-x-2 hover:bg-white hover:text-charcoal"
-            >
-              {c("button")}
-              <span className="text-xl">→</span>
-            </Link>
+            <AnimatedSectionHeading delay={0.45}>
+              <Link
+                href={`/${locale}/contact`}
+                className="mt-10 inline-flex items-center gap-4 rounded-full bg-coral px-8 py-4 text-sm font-semibold text-white transition-all duration-300 hover:translate-x-2 hover:bg-white hover:text-charcoal"
+              >
+                {c("button")}
+                <span className="text-xl">→</span>
+              </Link>
+            </AnimatedSectionHeading>
 
-            <p className="mt-8 text-sm text-white/50">{c("emailLabel")}</p>
+            <AnimatedSectionHeading delay={0.6}>
+              <p className="mt-8 text-sm text-white/50">{c("emailLabel")}</p>
+            </AnimatedSectionHeading>
 
-            <p className="mt-2 text-sm text-white/70">{c("availability")}</p>
+            <AnimatedSectionHeading delay={0.75}>
+              <p className="mt-2 text-sm text-white/70">{c("availability")}</p>
+            </AnimatedSectionHeading>
           </div>
         </div>
       </section>
