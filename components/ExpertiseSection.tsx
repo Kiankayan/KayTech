@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
+import AnimatedSectionHeading from "@/components/AnimatedSectionHeading";
 
 type ExpertiseItem = {
   number: string;
@@ -28,17 +29,23 @@ export default function ExpertiseSection({
     <section id="expertise" className="bg-sand px-6 py-24 lg:px-12 lg:py-32">
       <div className="mx-auto max-w-7xl">
         <div className="max-w-3xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-terracotta">
-            {eyebrow}
-          </p>
+          <AnimatedSectionHeading>
+            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-terracotta">
+              {eyebrow}
+            </p>
+          </AnimatedSectionHeading>
 
-          <h2 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
-            {title}
-          </h2>
+          <AnimatedSectionHeading delay={0.15}>
+            <h2 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
+              {title}
+            </h2>
+          </AnimatedSectionHeading>
 
-          <p className="mt-6 text-lg leading-relaxed text-charcoal/70">
-            {description}
-          </p>
+          <AnimatedSectionHeading delay={0.3}>
+            <p className="mt-6 text-lg leading-relaxed text-charcoal/70">
+              {description}
+            </p>
+          </AnimatedSectionHeading>
         </div>
 
         <div className="mt-16 grid gap-6 md:grid-cols-3">
