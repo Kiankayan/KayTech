@@ -144,26 +144,35 @@ export default async function Footer() {
             © 2026 KAY TECH. {f("rights")}
           </p>
 
-          <div className="flex items-center gap-4 text-xs font-semibold">
+          <div className="flex flex-wrap items-center gap-5">
             <Link
-              href="/sv"
-              className={`transition-colors hover:text-coral ${
-                locale === "sv" ? "text-coral" : "text-white/50"
-              }`}
+              href={`/${locale}/privacy-policy`}
+              className="text-xs text-white/50 transition-colors hover:text-coral"
             >
-              SV
+              {locale === "sv" ? "Integritetspolicy" : "Privacy Policy"}
             </Link>
 
-            <span className="text-white/20">|</span>
+            <div className="flex items-center gap-4 text-xs font-semibold">
+              <Link
+                href="/sv"
+                className={`text-xs transition-colors hover:text-coral ${
+                  locale === "sv" ? "text-coral" : "text-white/50"
+                }`}
+              >
+                SV
+              </Link>
 
-            <Link
-              href="/en"
-              className={`transition-colors hover:text-coral ${
-                locale === "en" ? "text-coral" : "text-white/50"
-              }`}
-            >
-              EN
-            </Link>
+              <span className="text-white/20">|</span>
+
+              <Link
+                href="/en"
+                className={`text-xs transition-colors hover:text-coral ${
+                  locale === "en" ? "text-coral" : "text-white/50"
+                }`}
+              >
+                EN
+              </Link>
+            </div>
           </div>
         </div>
       </div>
