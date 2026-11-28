@@ -6,7 +6,7 @@ import {
   ITConsultingProcessSection,
   ITConsultingTechnologiesSection,
 } from "./components/ITConsultingSections";
-import ITConsultingCTA from "./components/ITConsultingSections";
+import ITConsultingCTA from "./components/ITConsultingCTA";
 
 type Props = {
   params: Promise<{ locale: string }>;
