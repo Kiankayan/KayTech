@@ -57,7 +57,7 @@ export default function ExpertiseSection({
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 1.2, ease: "easeOut" }}
           >
-            <div className="absolute -bottom-6 -right-6 -z-10 h-40 w-40 rounded-3xl bg-terracotta/20" />
+            <div className="absolute -bottom-6 -right-6 -z-10 h-40 w-40 rounded-3xl bg-coral/30" />
 
             <div className="relative z-10 h-[260px] overflow-hidden rounded-3xl sm:h-[340px] lg:h-[400px]">
               <Image

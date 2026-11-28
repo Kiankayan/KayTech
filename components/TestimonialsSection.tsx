@@ -94,7 +94,7 @@ export default function TestimonialsSection({
             ease: "easeOut",
           }}
         >
-          <div className="absolute -left-6 -top-6 -z-10 h-40 w-40 rounded-3xl bg-terracotta/20" />
+          <div className="absolute -left-6 -top-6 -z-10 h-40 w-40 rounded-3xl bg-coral/30" />
 
           <div className="relative z-10 rounded-3xl border border-charcoal/10 bg-sand p-8 lg:p-12">
             <p className="text-xs font-semibold uppercase tracking-widest text-terracotta">

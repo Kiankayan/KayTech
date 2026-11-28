@@ -61,7 +61,7 @@ export default function ApproachSection({
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 1, ease: "easeOut" }}
           >
-            <div className="absolute -right-6 -top-6 -z-10 h-40 w-40 rounded-3xl bg-terracotta/20" />
+            <div className="absolute -right-6 -top-6 -z-10 h-40 w-40 rounded-3xl bg-coral/30" />
 
             <div className="relative z-10 overflow-hidden rounded-3xl border border-charcoal/10 bg-sand p-6 sm:p-8">
               <div className="mt-6">

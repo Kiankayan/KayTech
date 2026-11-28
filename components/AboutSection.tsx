@@ -62,7 +62,7 @@ export default function AboutSection({
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.9, ease: "easeOut" }}
           >
-            <div className="absolute -bottom-5 -left-5 h-32 w-32 rounded-3xl bg-coral/30" />
+            <div className="absolute -bottom-6 -left-6 h-40 w-40 rounded-3xl bg-coral/30" />
 
             <img
               src="/images/kaytech-about.jpg"
