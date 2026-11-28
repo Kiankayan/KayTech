@@ -215,5 +215,39 @@
     "title": "Låt oss utveckla en lösning som förenklar din verksamhet.",
     "description": "Berätta om dina behov och utmaningar. Tillsammans kan vi utforska hur rätt teknisk lösning kan göra skillnad.",
     "buttonText": "Diskutera ditt projekt"
+  },
+
+  "ITConsultingShowcase": {
+    "eyebrow": "Teknisk rådgivning",
+    "title": "Rätt tekniska beslut skapar bättre möjligheter.",
+    "description": "Vi hjälper företag att förstå sina tekniska behov, utvärdera olika lösningar och skapa en tydlig riktning för sin digitala utveckling.",
+    "pointOne": "Tydligare tekniska strategier och prioriteringar",
+    "pointTwo": "Genomtänkta arkitekturer och teknikval",
+    "pointThree": "Hållbar utveckling med långsiktigt värde",
+    "demoLabel": "Illustrativ systemarkitektur"
+  },
+  "ITConsultingProcess": {
+    "eyebrow": "Vårt konsultationsarbete",
+    "title": "Från tekniska utmaningar till tydliga lösningar.",
+    "description": "Vi arbetar nära verksamheten för att förstå nuläget, identifiera möjligheter och rekommendera lösningar som skapar verklig nytta.",
+    "stepOneTitle": "Förstå",
+    "stepOneDescription": "Vi analyserar verksamhetens behov, befintliga system och tekniska utmaningar.",
+    "stepTwoTitle": "Utvärdera",
+    "stepTwoDescription": "Vi granskar teknik, arkitektur och möjliga lösningar för att hitta rätt väg framåt.",
+    "stepThreeTitle": "Rekommendera",
+    "stepThreeDescription": "Vi tar fram konkreta rekommendationer, prioriteringar och en tydlig utvecklingsriktning.",
+    "stepFourTitle": "Utveckla",
+    "stepFourDescription": "Vi hjälper till att omsätta strategin i praktiken genom strukturerad teknisk utveckling."
+  },
+  "ITConsultingTechnologies": {
+    "eyebrow": "Teknik och kompetens",
+    "title": "Teknisk förståelse som driver utvecklingen framåt.",
+    "description": "Vi arbetar med moderna tekniker och utvecklingsprinciper för att hjälpa företag att bygga stabila, effektiva och framtidssäkra digitala lösningar."
+  },
+  "ITConsultingCTA": {
+    "eyebrow": "Behöver du teknisk vägledning?",
+    "title": "Låt oss hitta rätt riktning för din digitala utveckling.",
+    "description": "Berätta om dina tekniska utmaningar och framtida mål. Tillsammans kan vi identifiera möjligheter och hitta en lösning som passar verksamheten.",
+    "buttonText": "Boka ett samtal"
   }
 }

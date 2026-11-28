@@ -215,5 +215,38 @@
     "title": "Let's develop a solution that makes your business work smarter.",
     "description": "Tell us about your needs and challenges. Together, we can explore how the right technical solution can make a difference.",
     "buttonText": "Discuss your project"
+  },
+  "ITConsultingShowcase": {
+    "eyebrow": "Technical consulting",
+    "title": "Better technical decisions create better opportunities.",
+    "description": "We help businesses understand their technical needs, evaluate different solutions and establish a clear direction for their digital development.",
+    "pointOne": "Clearer technical strategies and priorities",
+    "pointTwo": "Thoughtful architecture and technology choices",
+    "pointThree": "Sustainable development with long-term value",
+    "demoLabel": "Illustrative system architecture"
+  },
+  "ITConsultingProcess": {
+    "eyebrow": "Our consulting approach",
+    "title": "From technical challenges to clear solutions.",
+    "description": "We work closely with businesses to understand their current situation, identify opportunities and recommend solutions that create real value.",
+    "stepOneTitle": "Understand",
+    "stepOneDescription": "We analyze business needs, existing systems and technical challenges.",
+    "stepTwoTitle": "Evaluate",
+    "stepTwoDescription": "We assess technologies, architecture and possible solutions to identify the right direction.",
+    "stepThreeTitle": "Recommend",
+    "stepThreeDescription": "We provide practical recommendations, priorities and a clear development roadmap.",
+    "stepFourTitle": "Develop",
+    "stepFourDescription": "We help turn the strategy into practice through structured technical development."
+  },
+  "ITConsultingTechnologies": {
+    "eyebrow": "Technology and expertise",
+    "title": "Technical understanding that moves development forward.",
+    "description": "We work with modern technologies and development principles to help businesses build stable, efficient and future-ready digital solutions."
+  },
+  "ITConsultingCTA": {
+    "eyebrow": "Need technical guidance?",
+    "title": "Let's find the right direction for your digital development.",
+    "description": "Tell us about your technical challenges and future goals. Together, we can identify opportunities and find a solution that fits your business.",
+    "buttonText": "Book a consultation"
   }
 }

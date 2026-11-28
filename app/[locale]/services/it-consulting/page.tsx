@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import ITConsultingHero from "./components/ITConsultingHero";
+import {
+  ITConsultingShowcaseSection,
+  ITConsultingProcessSection,
+  ITConsultingTechnologiesSection,
+} from "./components/ITConsultingSections";
+import ITConsultingCTA from "./components/ITConsultingSections";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -31,6 +37,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ITConsultingPage({ params }: Props) {
   const { locale } = await params;
   const t = await getTranslations("ITConsulting");
+  const showcase = await getTranslations("ITConsultingShowcase");
+  const process = await getTranslations("ITConsultingProcess");
+  const technologies = await getTranslations("ITConsultingTechnologies");
+  const cta = await getTranslations("ITConsultingCTA");
 
   const features = [
     {
@@ -45,6 +55,36 @@ export default async function ITConsultingPage({ params }: Props) {
       title: t("featureThreeTitle"),
       description: t("featureThreeDescription"),
     },
+  ];
+
+  const processSteps = [
+    {
+      title: process("stepOneTitle"),
+      description: process("stepOneDescription"),
+    },
+    {
+      title: process("stepTwoTitle"),
+      description: process("stepTwoDescription"),
+    },
+    {
+      title: process("stepThreeTitle"),
+      description: process("stepThreeDescription"),
+    },
+    {
+      title: process("stepFourTitle"),
+      description: process("stepFourDescription"),
+    },
+  ];
+
+  const technologyItems = [
+    "React",
+    "Next.js",
+    "TypeScript",
+    "Node.js",
+    "Express",
+    "PostgreSQL",
+    "Prisma",
+    "Git & GitHub",
   ];
 
   return (
@@ -93,6 +133,38 @@ export default async function ITConsultingPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      <ITConsultingShowcaseSection
+        eyebrow={showcase("eyebrow")}
+        title={showcase("title")}
+        description={showcase("description")}
+        pointOne={showcase("pointOne")}
+        pointTwo={showcase("pointTwo")}
+        pointThree={showcase("pointThree")}
+        demoLabel={showcase("demoLabel")}
+      />
+
+      <ITConsultingProcessSection
+        eyebrow={process("eyebrow")}
+        title={process("title")}
+        description={process("description")}
+        steps={processSteps}
+      />
+
+      <ITConsultingTechnologiesSection
+        eyebrow={technologies("eyebrow")}
+        title={technologies("title")}
+        description={technologies("description")}
+        technologies={technologyItems}
+      />
+
+      <ITConsultingCTA
+        locale={locale}
+        eyebrow={cta("eyebrow")}
+        title={cta("title")}
+        description={cta("description")}
+        buttonText={cta("buttonText")}
+      />
     </main>
   );
 }
