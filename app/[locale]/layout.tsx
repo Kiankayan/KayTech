@@ -5,8 +5,9 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import Navbar from "@/components/Navbar";
-import "../globals.css";
+import Footer from "@/components/Footer";
 import JsonLd from "@/components/seo/JsonLd";
+import "../globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -136,6 +137,7 @@ export default async function LocaleLayout({ children, params }: Props) {
             }}
           />
           {children}
+          <Footer />
         </NextIntlClientProvider>
       </body>
     </html>
