@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import AnimatedSectionHeading from "@/components/AnimatedSectionHeading";
 
 type Testimonial = {
@@ -27,20 +27,30 @@ export default function TestimonialsSection({
   testimonials,
 }: TestimonialsSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
   const shouldReduceMotion = useReducedMotion();
 
   const currentTestimonial = testimonials[activeIndex];
 
   const showPrevious = () => {
+    setDirection(-1);
     setActiveIndex((current) =>
       current === 0 ? testimonials.length - 1 : current - 1,
     );
   };
 
   const showNext = () => {
+    setDirection(1);
     setActiveIndex((current) =>
       current === testimonials.length - 1 ? 0 : current + 1,
     );
+  };
+
+  const showTestimonial = (index: number) => {
+    if (index === activeIndex) return;
+
+    setDirection(index > activeIndex ? 1 : -1);
+    setActiveIndex(index);
   };
 
   if (testimonials.length === 0) {
@@ -89,25 +99,47 @@ export default function TestimonialsSection({
           </p>
 
           <div className="mt-8 grid gap-10 md:grid-cols-[1fr_auto] md:items-center">
-            <div>
-              <p className="text-2xl leading-relaxed sm:text-3xl">
-                “{currentTestimonial.quote}”
-              </p>
-
-              <div className="mt-10 flex items-center gap-4">
-                <img
-                  src={currentTestimonial.image}
-                  alt=""
-                  className="h-36 w-36 shrink-0 rounded-full object-cover"
-                />
-
-                <div>
-                  <p className="font-semibold">{currentTestimonial.name}</p>
-                  <p className="mt-1 text-sm text-charcoal/60">
-                    {currentTestimonial.role}
+            <div className="min-w-0 overflow-hidden">
+              <AnimatePresence mode="wait" initial={false} custom={direction}>
+                <motion.div
+                  key={activeIndex}
+                  custom={direction}
+                  initial={
+                    shouldReduceMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, x: direction * 80 }
+                  }
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={
+                    shouldReduceMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, x: direction * -80 }
+                  }
+                  transition={{
+                    duration: shouldReduceMotion ? 0.2 : 0.45,
+                    ease: "easeInOut",
+                  }}
+                >
+                  <p className="text-2xl leading-relaxed sm:text-3xl">
+                    “{currentTestimonial.quote}”
                   </p>
-                </div>
-              </div>
+
+                  <div className="mt-10 flex items-center gap-4">
+                    <img
+                      src={currentTestimonial.image}
+                      alt=""
+                      className="h-36 w-36 shrink-0 rounded-full object-cover"
+                    />
+
+                    <div>
+                      <p className="font-semibold">{currentTestimonial.name}</p>
+                      <p className="mt-1 text-sm text-charcoal/60">
+                        {currentTestimonial.role}
+                      </p>
+                    </div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
             </div>
 
             <div className="flex items-center gap-3">
@@ -115,7 +147,7 @@ export default function TestimonialsSection({
                 type="button"
                 onClick={showPrevious}
                 aria-label="Previous testimonial"
-                className="flex h-12 w-12 items-center justify-center rounded-full border border-charcoal/20 transition hover:bg-charcoal hover:text-white"
+                className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-charcoal/20 transition hover:bg-charcoal hover:text-white"
               >
                 ←
               </button>
@@ -124,7 +156,7 @@ export default function TestimonialsSection({
                 type="button"
                 onClick={showNext}
                 aria-label="Next testimonial"
-                className="flex h-12 w-12 items-center justify-center rounded-full border border-charcoal/20 transition hover:bg-charcoal hover:text-white"
+                className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-charcoal/20 transition hover:bg-charcoal hover:text-white"
               >
                 →
               </button>
@@ -136,7 +168,7 @@ export default function TestimonialsSection({
               <button
                 key={testimonial.name}
                 type="button"
-                onClick={() => setActiveIndex(index)}
+                onClick={() => showTestimonial(index)}
                 aria-label={`Go to testimonial ${index + 1}`}
                 aria-current={activeIndex === index ? "true" : undefined}
                 className={`h-1.5 rounded-full transition-all ${
