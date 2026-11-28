@@ -77,14 +77,14 @@ export default function AboutSection({
             <motion.article
               key={value.number}
               className="rounded-2xl border border-charcoal/10 bg-cream p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 25 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
               whileInView={
                 shouldReduceMotion ? undefined : { opacity: 1, y: 0 }
               }
               viewport={{ once: true, amount: 0.2 }}
               transition={{
-                duration: 0.6,
-                delay: shouldReduceMotion ? 0 : index * 0.15,
+                duration: 1.2,
+                delay: shouldReduceMotion ? 0 : index * 0.4,
                 ease: "easeOut",
               }}
             >

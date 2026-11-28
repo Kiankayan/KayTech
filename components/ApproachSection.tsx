@@ -1,3 +1,7 @@
+"use client";
+
+import { motion, useReducedMotion } from "motion/react";
+
 type ApproachStep = {
   number: string;
   title: string;
@@ -17,6 +21,8 @@ export default function ApproachSection({
   description,
   steps,
 }: ApproachSectionProps) {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section id="approach" className="bg-cream px-6 py-24 lg:px-12 lg:py-32">
       <div className="mx-auto max-w-7xl">
@@ -35,10 +41,20 @@ export default function ApproachSection({
         </div>
 
         <div className="mt-16 grid gap-6 md:grid-cols-3">
-          {steps.map((step) => (
-            <article
+          {steps.map((step, index) => (
+            <motion.article
               key={step.number}
               className="rounded-2xl border border-charcoal/10 bg-sand p-8"
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
+              whileInView={
+                shouldReduceMotion ? undefined : { opacity: 1, y: 0 }
+              }
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 1.2,
+                delay: shouldReduceMotion ? 0 : index * 0.4,
+                ease: "easeOut",
+              }}
             >
               <span className="text-sm font-semibold tracking-widest text-terracotta">
                 {step.number}
@@ -49,7 +65,7 @@ export default function ApproachSection({
               <p className="mt-4 leading-relaxed text-charcoal/70">
                 {step.description}
               </p>
-            </article>
+            </motion.article>
           ))}
         </div>
       </div>

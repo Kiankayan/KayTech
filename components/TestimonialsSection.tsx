@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 
 type Testimonial = {
   quote: string;
@@ -25,6 +26,7 @@ export default function TestimonialsSection({
   testimonials,
 }: TestimonialsSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const shouldReduceMotion = useReducedMotion();
 
   const currentTestimonial = testimonials[activeIndex];
 
@@ -64,7 +66,17 @@ export default function TestimonialsSection({
           </p>
         </div>
 
-        <div className="mt-16 rounded-3xl border border-charcoal/10 bg-sand p-8 lg:p-12">
+        <motion.div
+          className="mt-16 rounded-3xl border border-charcoal/10 bg-sand p-8 lg:p-12"
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
+          whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{
+            duration: 1.2,
+            delay: 0,
+            ease: "easeOut",
+          }}
+        >
           <p className="text-xs font-semibold uppercase tracking-widest text-terracotta">
             {demoLabel}
           </p>
@@ -128,7 +140,7 @@ export default function TestimonialsSection({
               />
             ))}
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

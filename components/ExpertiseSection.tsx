@@ -1,3 +1,7 @@
+"use client";
+
+import { motion, useReducedMotion } from "motion/react";
+
 type ExpertiseItem = {
   number: string;
   title: string;
@@ -18,6 +22,8 @@ export default function ExpertiseSection({
   description,
   items,
 }: ExpertiseSectionProps) {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section id="expertise" className="bg-sand px-6 py-24 lg:px-12 lg:py-32">
       <div className="mx-auto max-w-7xl">
@@ -36,10 +42,20 @@ export default function ExpertiseSection({
         </div>
 
         <div className="mt-16 grid gap-6 md:grid-cols-3">
-          {items.map((item) => (
-            <article
+          {items.map((item, index) => (
+            <motion.article
               key={item.number}
               className="rounded-2xl border border-charcoal/10 bg-cream p-8"
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
+              whileInView={
+                shouldReduceMotion ? undefined : { opacity: 1, y: 0 }
+              }
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 1.2,
+                delay: shouldReduceMotion ? 0 : index * 0.4,
+                ease: "easeOut",
+              }}
             >
               <span className="text-sm font-semibold tracking-widest text-terracotta">
                 {item.number}
@@ -61,7 +77,7 @@ export default function ExpertiseSection({
                   </span>
                 ))}
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
       </div>
