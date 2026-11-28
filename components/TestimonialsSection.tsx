@@ -84,7 +84,7 @@ export default function TestimonialsSection({
         </div>
 
         <motion.div
-          className="mt-16 rounded-3xl border border-charcoal/10 bg-sand p-8 lg:p-12"
+          className="relative isolate mt-16"
           initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
           whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -94,90 +94,96 @@ export default function TestimonialsSection({
             ease: "easeOut",
           }}
         >
-          <p className="text-xs font-semibold uppercase tracking-widest text-terracotta">
-            {demoLabel}
-          </p>
+          <div className="absolute -left-6 -top-6 -z-10 h-40 w-40 rounded-3xl bg-terracotta/20" />
 
-          <div className="mt-8 grid gap-10 md:grid-cols-[1fr_auto] md:items-center">
-            <div className="min-w-0 overflow-hidden">
-              <AnimatePresence mode="wait" initial={false} custom={direction}>
-                <motion.div
-                  key={activeIndex}
-                  custom={direction}
-                  initial={
-                    shouldReduceMotion
-                      ? { opacity: 0 }
-                      : { opacity: 0, x: direction * 80 }
-                  }
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={
-                    shouldReduceMotion
-                      ? { opacity: 0 }
-                      : { opacity: 0, x: direction * -80 }
-                  }
-                  transition={{
-                    duration: shouldReduceMotion ? 0.2 : 0.45,
-                    ease: "easeInOut",
-                  }}
-                >
-                  <p className="text-2xl leading-relaxed sm:text-3xl">
-                    “{currentTestimonial.quote}”
-                  </p>
+          <div className="relative z-10 rounded-3xl border border-charcoal/10 bg-sand p-8 lg:p-12">
+            <p className="text-xs font-semibold uppercase tracking-widest text-terracotta">
+              {demoLabel}
+            </p>
 
-                  <div className="mt-10 flex items-center gap-4">
-                    <img
-                      src={currentTestimonial.image}
-                      alt=""
-                      className="h-36 w-36 shrink-0 rounded-full object-cover"
-                    />
+            <div className="mt-8 grid gap-10 md:grid-cols-[1fr_auto] md:items-center">
+              <div className="min-w-0 overflow-hidden">
+                <AnimatePresence mode="wait" initial={false} custom={direction}>
+                  <motion.div
+                    key={activeIndex}
+                    custom={direction}
+                    initial={
+                      shouldReduceMotion
+                        ? { opacity: 0 }
+                        : { opacity: 0, x: direction * 80 }
+                    }
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={
+                      shouldReduceMotion
+                        ? { opacity: 0 }
+                        : { opacity: 0, x: direction * -80 }
+                    }
+                    transition={{
+                      duration: shouldReduceMotion ? 0.2 : 0.45,
+                      ease: "easeInOut",
+                    }}
+                  >
+                    <p className="text-2xl leading-relaxed sm:text-3xl">
+                      “{currentTestimonial.quote}”
+                    </p>
 
-                    <div>
-                      <p className="font-semibold">{currentTestimonial.name}</p>
-                      <p className="mt-1 text-sm text-charcoal/60">
-                        {currentTestimonial.role}
-                      </p>
+                    <div className="mt-10 flex items-center gap-4">
+                      <img
+                        src={currentTestimonial.image}
+                        alt=""
+                        className="h-36 w-36 shrink-0 rounded-full object-cover"
+                      />
+
+                      <div>
+                        <p className="font-semibold">
+                          {currentTestimonial.name}
+                        </p>
+                        <p className="mt-1 text-sm text-charcoal/60">
+                          {currentTestimonial.role}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={showPrevious}
+                  aria-label="Previous testimonial"
+                  className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-charcoal/20 transition hover:bg-charcoal hover:text-white"
+                >
+                  ←
+                </button>
+
+                <button
+                  type="button"
+                  onClick={showNext}
+                  aria-label="Next testimonial"
+                  className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-charcoal/20 transition hover:bg-charcoal hover:text-white"
+                >
+                  →
+                </button>
+              </div>
             </div>
 
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={showPrevious}
-                aria-label="Previous testimonial"
-                className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-charcoal/20 transition hover:bg-charcoal hover:text-white"
-              >
-                ←
-              </button>
-
-              <button
-                type="button"
-                onClick={showNext}
-                aria-label="Next testimonial"
-                className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-charcoal/20 transition hover:bg-charcoal hover:text-white"
-              >
-                →
-              </button>
+            <div className="mt-10 flex gap-2">
+              {testimonials.map((testimonial, index) => (
+                <button
+                  key={testimonial.name}
+                  type="button"
+                  onClick={() => showTestimonial(index)}
+                  aria-label={`Go to testimonial ${index + 1}`}
+                  aria-current={activeIndex === index ? "true" : undefined}
+                  className={`h-1.5 rounded-full transition-all ${
+                    activeIndex === index
+                      ? "w-10 bg-terracotta"
+                      : "w-5 bg-charcoal/20"
+                  }`}
+                />
+              ))}
             </div>
-          </div>
-
-          <div className="mt-10 flex gap-2">
-            {testimonials.map((testimonial, index) => (
-              <button
-                key={testimonial.name}
-                type="button"
-                onClick={() => showTestimonial(index)}
-                aria-label={`Go to testimonial ${index + 1}`}
-                aria-current={activeIndex === index ? "true" : undefined}
-                className={`h-1.5 rounded-full transition-all ${
-                  activeIndex === index
-                    ? "w-10 bg-terracotta"
-                    : "w-5 bg-charcoal/20"
-                }`}
-              />
-            ))}
           </div>
         </motion.div>
       </div>
