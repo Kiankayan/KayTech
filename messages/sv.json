@@ -176,5 +176,11 @@
     "eyebrow": "Teknik och verktyg",
     "title": "Byggt med modern teknik.",
     "description": "Vi använder beprövade och moderna tekniker för att skapa snabba, stabila och skalbara digitala lösningar."
+  },
+  "WebDevelopmentCTA": {
+    "eyebrow": "Har du ett projekt i åtanke?",
+    "title": "Låt oss skapa något riktigt bra tillsammans.",
+    "description": "Oavsett om du vill bygga en ny webbplats eller utveckla en befintlig lösning hjälper vi dig att ta nästa steg.",
+    "buttonText": "Diskutera ditt projekt"
   }
 }

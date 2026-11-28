@@ -6,6 +6,7 @@ import {
   WebProcessSection,
   WebTechnologiesSection,
 } from "./components/WebDevelopmentSections";
+import WebDevelopmentCTA from "./components/WebDevelopmentCTA";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -39,6 +40,7 @@ export default async function WebDevelopmentPage({ params }: Props) {
   const showcase = await getTranslations("WebShowcase");
   const process = await getTranslations("WebProcess");
   const technologies = await getTranslations("WebTechnologies");
+  const cta = await getTranslations("WebDevelopmentCTA");
 
   const processSteps = [
     {
@@ -157,6 +159,14 @@ export default async function WebDevelopmentPage({ params }: Props) {
         title={technologies("title")}
         description={technologies("description")}
         technologies={technologyItems}
+      />
+
+      <WebDevelopmentCTA
+        locale={locale}
+        eyebrow={cta("eyebrow")}
+        title={cta("title")}
+        description={cta("description")}
+        buttonText={cta("buttonText")}
       />
     </main>
   );

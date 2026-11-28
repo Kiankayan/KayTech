@@ -176,5 +176,11 @@
     "eyebrow": "Technology and tools",
     "title": "Built with modern technology.",
     "description": "We use proven and modern technologies to create fast, reliable and scalable digital solutions."
+  },
+  "WebDevelopmentCTA": {
+    "eyebrow": "Have a project in mind?",
+    "title": "Let's create something great together.",
+    "description": "Whether you want to build a new website or improve an existing solution, we're here to help you take the next step.",
+    "buttonText": "Discuss your project"
   }
 }
