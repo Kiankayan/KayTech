@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 
@@ -16,6 +17,12 @@ type ServicesSectionProps = {
   description: string;
   services: Service[];
 };
+
+const serviceImages = [
+  "/images/services/web-development-v3.png",
+  "/images/services/system-development.png",
+  "/images/services/it-consulting.png",
+];
 
 export default function ServicesSection({
   eyebrow,
@@ -62,24 +69,38 @@ export default function ServicesSection({
             >
               <Link
                 href={service.href}
-                className="group flex min-h-72 flex-col rounded-3xl border border-charcoal/10 bg-white/70 p-8 transition-all duration-300 hover:-translate-y-2 hover:border-terracotta/40 hover:shadow-xl"
+                className="group relative isolate flex min-h-[420px] flex-col overflow-hidden rounded-3xl border border-charcoal/10 bg-white/70 p-8 transition-all duration-300 hover:-translate-y-2 hover:border-terracotta/40 hover:shadow-xl"
               >
-                <span className="text-sm font-semibold tracking-widest text-terracotta">
-                  {service.number}
-                </span>
+                <div className="relative -mx-4 -mt-4 mb-6 h-64 overflow-hidden rounded-2xl bg-cream/40">
+                  <Image
+                    src={serviceImages[index]}
+                    alt=""
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-contain p-0 transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
 
-                <h3 className="mt-12 text-2xl font-semibold tracking-tight">
-                  {service.title}
-                </h3>
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-cream/35 to-cream" />
 
-                <p className="mt-4 leading-relaxed text-charcoal/65">
-                  {service.description}
-                </p>
-
-                <div className="mt-auto flex justify-end pt-8">
-                  <span className="text-2xl text-terracotta transition-transform duration-300 group-hover:translate-x-2">
-                    →
+                <div className="relative z-10 mt-auto">
+                  <span className="text-sm font-semibold tracking-widest text-terracotta">
+                    {service.number}
                   </span>
+
+                  <h3 className="mt-3 text-2xl font-semibold tracking-tight text-charcoal">
+                    {service.title}
+                  </h3>
+
+                  <p className="mt-4 leading-relaxed text-charcoal/65">
+                    {service.description}
+                  </p>
+
+                  <div className="mt-6 flex justify-end">
+                    <span className="text-2xl text-terracotta transition-transform duration-300 group-hover:translate-x-2">
+                      →
+                    </span>
+                  </div>
                 </div>
               </Link>
             </motion.div>
