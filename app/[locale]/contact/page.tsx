@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import ContactForm from "@/components/ContactForm";
 import CalendlyButton from "@/components/CalendlyButton";
+import ContactPageAnimations from "@/components/ContactPageAnimations";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -36,7 +37,7 @@ export default async function ContactPage() {
   return (
     <main className="min-h-screen bg-cream px-6 py-32 text-charcoal">
       <section className="mx-auto max-w-7xl">
-        <div className="mb-12 max-w-2xl">
+        <ContactPageAnimations className="mb-12 max-w-2xl">
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-coral">
             {t("eyebrow")}
           </p>
@@ -48,10 +49,10 @@ export default async function ContactPage() {
           <p className="text-lg leading-relaxed text-charcoal/70">
             {t("description")}
           </p>
-        </div>
+        </ContactPageAnimations>
 
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-16">
-          <div>
+          <ContactPageAnimations direction="left">
             <div className="mb-8">
               <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-coral">
                 {locale === "sv" ? "Vårt verksamhetsområde" : "Our location"}
@@ -80,9 +81,9 @@ export default async function ContactPage() {
                 referrerPolicy="strict-origin-when-cross-origin"
               />
             </div>
-          </div>
+          </ContactPageAnimations>
 
-          <div>
+          <ContactPageAnimations direction="right" delay={0.15}>
             <ContactForm
               labels={{
                 name: t("name"),
@@ -108,10 +109,10 @@ export default async function ContactPage() {
                 required: t("required"),
               }}
             />
-          </div>
+          </ContactPageAnimations>
         </div>
 
-        <div className="mt-24 border-t border-charcoal/10 pt-16">
+        <ContactPageAnimations className="mt-24 border-t border-charcoal/10 pt-16">
           <div className="mb-10 max-w-2xl">
             <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-coral">
               {locale === "sv" ? "Boka ett möte" : "Book a meeting"}
@@ -133,7 +134,7 @@ export default async function ContactPage() {
           <div className="flex justify-start">
             <CalendlyButton locale={locale} />
           </div>
-        </div>
+        </ContactPageAnimations>
       </section>
     </main>
   );
