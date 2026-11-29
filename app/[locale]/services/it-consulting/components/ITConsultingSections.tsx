@@ -326,7 +326,10 @@ function ProcessStepItem({
   const textY = useTransform(textActivation, [0.65, 1], [18, 0]);
 
   return (
-    <div className="relative">
+    <motion.article
+      className="relative"
+      whileHover={reducedMotion ? undefined : { y: -8 }}
+    >
       <motion.div
         style={
           reducedMotion
@@ -369,7 +372,7 @@ function ProcessStepItem({
       >
         {step.description}
       </motion.p>
-    </div>
+    </motion.article>
   );
 }
 

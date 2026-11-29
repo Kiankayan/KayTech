@@ -1,4 +1,5 @@
 "use client";
+
 import {
   SiReact,
   SiNextdotjs,
@@ -12,14 +13,13 @@ import {
 import type { IconType } from "react-icons";
 import {
   motion,
-  useMotionValueEvent,
   useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
   type MotionValue,
 } from "motion/react";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 
 type SectionProps = {
   eyebrow: string;
@@ -251,11 +251,14 @@ function ProcessStepItem({
   const end = index === total - 1 ? 1 : (index + 0.35) / (total - 1);
 
   const activation = useTransform(progress, [start, end], [0, 1]);
-  const [showText, setShowText] = useState(false);
 
-  useMotionValueEvent(activation, "change", (latest) => {
-    setShowText(latest >= 0.98);
+  const textActivation = useSpring(activation, {
+    stiffness: 35,
+    damping: 18,
   });
+
+  const textOpacity = useTransform(textActivation, [0.65, 1], [0, 1]);
+  const textY = useTransform(textActivation, [0.65, 1], [18, 0]);
 
   const scale = useTransform(activation, [0, 1], [1, 1.12]);
   const backgroundColor = useTransform(
@@ -268,10 +271,6 @@ function ProcessStepItem({
   return (
     <motion.article
       className="relative"
-      initial={reducedMotion ? false : { opacity: 0, y: 25 }}
-      whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.6, delay: reducedMotion ? 0 : index * 0.12 }}
       whileHover={reducedMotion ? undefined : { y: -8 }}
     >
       <motion.div
@@ -290,16 +289,14 @@ function ProcessStepItem({
       </motion.div>
 
       <motion.div
-        initial={false}
-        animate={
-          showText
-            ? { opacity: 1, y: 0 }
-            : { opacity: 0, y: reducedMotion ? 0 : 30 }
+        style={
+          reducedMotion
+            ? undefined
+            : {
+                opacity: textOpacity,
+                y: textY,
+              }
         }
-        transition={{
-          duration: reducedMotion ? 0 : 1.5,
-          ease: "easeOut",
-        }}
       >
         <h3 className="mt-8 text-xl font-semibold">{step.title}</h3>
 
