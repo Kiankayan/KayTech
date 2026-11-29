@@ -314,8 +314,13 @@ function ProcessStepItem({
     ["#faf8f4", "#d98e72"],
   );
   const circleColor = useTransform(activation, [0, 1], ["#b96854", "#ffffff"]);
-  const textOpacity = useTransform(activation, [0.95, 1], [0, 1]);
-  const textY = useTransform(activation, [0.95, 1], [10, 0]);
+  const textActivation = useSpring(activation, {
+    stiffness: 35,
+    damping: 18,
+  });
+
+  const textOpacity = useTransform(textActivation, [0.65, 1], [0, 1]);
+  const textY = useTransform(textActivation, [0.65, 1], [18, 0]);
 
   return (
     <div className="relative">
