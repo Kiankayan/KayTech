@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import ContactForm from "@/components/ContactForm";
 import CalendlyButton from "@/components/CalendlyButton";
 import ContactPageAnimations from "@/components/ContactPageAnimations";
+import ParticleGlobe from "@/components/animations/ParticleGlobe";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -113,26 +114,34 @@ export default async function ContactPage() {
         </div>
 
         <ContactPageAnimations className="mt-24 border-t border-charcoal/10 pt-16">
-          <div className="mb-10 max-w-2xl">
-            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-coral">
-              {locale === "sv" ? "Boka ett möte" : "Book a meeting"}
-            </p>
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <div className="mb-10 max-w-2xl">
+                <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-coral">
+                  {locale === "sv" ? "Boka ett möte" : "Book a meeting"}
+                </p>
 
-            <h2 className="mb-5 text-3xl font-semibold tracking-tight md:text-4xl">
-              {locale === "sv"
-                ? "Låt oss prata om ditt projekt."
-                : "Let's talk about your project."}
-            </h2>
+                <h2 className="mb-5 text-3xl font-semibold tracking-tight md:text-4xl">
+                  {locale === "sv"
+                    ? "Låt oss prata om ditt projekt."
+                    : "Let's talk about your project."}
+                </h2>
 
-            <p className="text-lg leading-relaxed text-charcoal/70">
-              {locale === "sv"
-                ? "Boka ett kostnadsfritt introduktionsmöte på 30 minuter med KAY TECH via Google Meet."
-                : "Book a free 30-minute introductory meeting with KAY TECH via Google Meet."}
-            </p>
-          </div>
+                <p className="text-lg leading-relaxed text-charcoal/70">
+                  {locale === "sv"
+                    ? "Boka ett kostnadsfritt introduktionsmöte på 30 minuter med KAY TECH via Google Meet."
+                    : "Book a free 30-minute introductory meeting with KAY TECH via Google Meet."}
+                </p>
+              </div>
 
-          <div className="flex justify-start">
-            <CalendlyButton locale={locale} />
+              <div className="flex justify-start">
+                <CalendlyButton locale={locale} />
+              </div>
+            </div>
+
+            <div className="w-full">
+              <ParticleGlobe />
+            </div>
           </div>
         </ContactPageAnimations>
       </section>
