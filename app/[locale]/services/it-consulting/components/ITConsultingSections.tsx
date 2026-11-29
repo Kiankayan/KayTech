@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import { Search, Network, ListChecks, Workflow } from "lucide-react";
 
 type FeaturesProps = {
   title: string;
@@ -289,7 +290,7 @@ export function ITConsultingProcessSection({
   steps,
 }: ProcessProps) {
   return (
-    <section className="bg-sand/50 px-6 py-24 md:px-12 lg:px-20 lg:py-32">
+    <section className="overflow-hidden bg-sand/50 px-6 py-24 md:px-12 lg:px-20 lg:py-32">
       <div className="mx-auto max-w-7xl">
         <motion.div
           variants={reveal}
@@ -312,8 +313,8 @@ export function ITConsultingProcessSection({
           </p>
         </motion.div>
 
-        <div className="relative mt-20 grid gap-10 md:grid-cols-4 md:gap-6">
-          <div className="absolute left-0 right-0 top-7 hidden h-px bg-terracotta/40 md:block" />
+        <div className="relative mt-20 grid gap-12 md:grid-cols-4 md:gap-6">
+          <div className="absolute left-[6.25%] right-[6.25%] top-7 hidden h-px bg-terracotta/35 md:block" />
 
           {steps.map((step, index) => (
             <motion.article
@@ -322,16 +323,19 @@ export function ITConsultingProcessSection({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.6, delay: index * 0.15 }}
-              whileHover={{ y: -8 }}
               className="relative"
             >
               <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full border border-terracotta/40 bg-cream text-lg font-semibold text-terracotta shadow-sm">
                 0{index + 1}
               </div>
 
-              <h3 className="mt-7 text-xl font-semibold">{step.title}</h3>
+              <p className="mt-7 text-xs font-semibold uppercase tracking-[0.2em] text-terracotta">
+                STEG 0{index + 1}
+              </p>
 
-              <p className="mt-4 leading-relaxed text-charcoal/65">
+              <h3 className="mt-3 text-xl font-semibold">{step.title}</h3>
+
+              <p className="mt-4 max-w-xs leading-relaxed text-charcoal/65">
                 {step.description}
               </p>
             </motion.article>
@@ -346,20 +350,39 @@ export function ITConsultingTechnologiesSection({
   eyebrow,
   title,
   description,
-  technologies,
 }: TechnologiesProps) {
-  const groups = [
+  const benefits = [
     {
-      title: "Frontend",
-      items: technologies.slice(0, 3),
+      number: "01",
+      title: "Tydligare beslutsunderlag",
+      description:
+        "Vi hjälper er förstå nuläget, identifiera möjligheter och fatta välgrundade tekniska beslut.",
+      detail: "ANALYS & INSIKT",
+      icon: Search,
     },
     {
-      title: "Backend & APIs",
-      items: technologies.slice(3, 6),
+      number: "02",
+      title: "Genomtänkt arkitektur",
+      description:
+        "Vi utvärderar system och tekniska lösningar för att skapa en stabil grund för framtida utveckling.",
+      detail: "STRUKTUR & HÅLLBARHET",
+      icon: Network,
     },
     {
-      title: "Infrastructure & Tools",
-      items: technologies.slice(6),
+      number: "03",
+      title: "Tydliga prioriteringar",
+      description:
+        "Vi identifierar vad som behöver göras först och hjälper er fokusera på insatser som skapar värde.",
+      detail: "STRATEGI & PLANERING",
+      icon: ListChecks,
+    },
+    {
+      number: "04",
+      title: "Praktiskt genomförande",
+      description:
+        "Vi hjälper till att omsätta rekommendationer och planer till fungerande digitala lösningar.",
+      detail: "UTVECKLING & RESULTAT",
+      icon: Workflow,
     },
   ];
 
@@ -387,34 +410,37 @@ export function ITConsultingTechnologiesSection({
           </p>
         </motion.div>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-3">
-          {groups.map((group, index) => (
-            <motion.div
-              key={group.title}
-              initial={{ opacity: 0, y: 25 }}
+        <div className="mt-14 grid gap-5 sm:grid-cols-2">
+          {benefits.map((benefit, index) => (
+            <motion.article
+              key={benefit.number}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.12 }}
-              className="rounded-2xl border border-charcoal/10 bg-white p-7 shadow-sm"
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.6, delay: index * 0.12 }}
+              whileHover={{ y: -5 }}
+              className="group relative overflow-hidden rounded-2xl border border-charcoal/10 bg-white p-7 shadow-sm transition-shadow hover:shadow-lg sm:p-9"
             >
-              <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-sand text-xs font-semibold text-terracotta">
-                  0{index + 1}
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-sand text-terracotta">
+                  <benefit.icon size={21} strokeWidth={1.7} />
+                </div>
+
+                <span className="text-xs font-semibold tracking-[0.15em] text-terracotta/70">
+                  {benefit.detail}
                 </span>
-                <h3 className="text-lg font-semibold">{group.title}</h3>
               </div>
 
-              <div className="mt-7 flex flex-wrap gap-3">
-                {group.items.map((technology) => (
-                  <span
-                    key={technology}
-                    className="rounded-full border border-charcoal/10 bg-cream px-4 py-2 text-sm font-medium text-charcoal/75"
-                  >
-                    {technology}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
+              <h3 className="mt-8 text-xl font-semibold text-charcoal sm:text-2xl">
+                {benefit.title}
+              </h3>
+
+              <p className="mt-4 max-w-lg leading-relaxed text-charcoal/65">
+                {benefit.description}
+              </p>
+
+              <div className="mt-8 h-px w-full bg-charcoal/10 transition-colors group-hover:bg-terracotta/50" />
+            </motion.article>
           ))}
         </div>
       </div>
