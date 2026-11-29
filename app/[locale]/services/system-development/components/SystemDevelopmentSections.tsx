@@ -83,7 +83,6 @@ export function SystemFeaturesSection({
           className="max-w-3xl"
         >
           <h2 className="text-3xl font-semibold md:text-4xl">{title}</h2>
-
           <p className="mt-6 text-lg leading-relaxed text-charcoal/70">
             {description}
           </p>
@@ -103,9 +102,7 @@ export function SystemFeaturesSection({
               <span className="text-sm font-semibold text-terracotta">
                 0{index + 1}
               </span>
-
               <h3 className="mt-8 text-xl font-semibold">{feature.title}</h3>
-
               <p className="mt-4 leading-relaxed text-charcoal/70">
                 {feature.description}
               </p>
@@ -141,11 +138,9 @@ export function SystemShowcaseSection({
           <p className="text-sm font-semibold uppercase tracking-[0.25em] text-terracotta">
             {eyebrow}
           </p>
-
           <h2 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl">
             {title}
           </h2>
-
           <p className="mt-6 text-lg leading-relaxed text-charcoal/65">
             {description}
           </p>
@@ -247,7 +242,6 @@ export function SystemShowcaseSection({
                     <div className="h-2 w-24 rounded-full bg-charcoal/60" />
                     <div className="h-2 w-10 rounded-full bg-coral/40" />
                   </div>
-
                   <div className="mt-5 flex h-24 items-end gap-2">
                     {[38, 58, 45, 75, 55, 88, 68, 96, 72, 84].map(
                       (height, index) => (
@@ -309,8 +303,8 @@ function ProcessStepItem({
   progress,
   reducedMotion,
 }: ProcessStepItemProps) {
-  const start = index / total;
-  const end = (index + 1) / total;
+  const start = index === 0 ? 0 : (index - 0.35) / (total - 1);
+  const end = index === total - 1 ? 1 : (index + 0.35) / (total - 1);
 
   const activation = useTransform(progress, [start, end], [0, 1]);
   const circleScale = useTransform(activation, [0, 1], [1, 1.08]);
@@ -408,11 +402,9 @@ export function SystemProcessSection({
           <p className="text-sm font-semibold uppercase tracking-[0.25em] text-terracotta">
             {eyebrow}
           </p>
-
           <h2 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl">
             {title}
           </h2>
-
           <p className="mt-6 text-lg leading-relaxed text-charcoal/65">
             {description}
           </p>
@@ -547,11 +539,15 @@ export function SystemTechnologiesSection({
 }: TechnologiesProps) {
   const reducedMotion = useReducedMotion();
 
+  const allTechnologies = [
+    ...new Set([...technologies, "JavaScript", "Tailwind CSS"]),
+  ];
+
   const groups = [
     {
       title: "Frontend",
       description: "Tekniker för moderna och responsiva användargränssnitt.",
-      items: technologies.filter((technology) =>
+      items: allTechnologies.filter((technology) =>
         frontendTechnologies.has(technology.toLowerCase()),
       ),
     },
@@ -578,11 +574,9 @@ export function SystemTechnologiesSection({
           <p className="text-sm font-semibold uppercase tracking-[0.25em] text-terracotta">
             {eyebrow}
           </p>
-
           <h2 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl">
             {title}
           </h2>
-
           <p className="mt-6 text-lg leading-relaxed text-charcoal/65">
             {description}
           </p>
@@ -635,7 +629,6 @@ export function SystemTechnologiesSection({
                           style={{ color: info.color }}
                         />
                       </span>
-
                       <span className="text-base font-semibold sm:text-lg">
                         {technology}
                       </span>
