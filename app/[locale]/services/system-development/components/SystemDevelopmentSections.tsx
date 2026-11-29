@@ -1,6 +1,14 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+  type MotionValue,
+} from "motion/react";
+import { useRef } from "react";
 import {
   SiReact,
   SiNextdotjs,
@@ -286,14 +294,108 @@ export function SystemShowcaseSection({
   );
 }
 
+type ProcessStepItemProps = {
+  step: ProcessStep;
+  index: number;
+  total: number;
+  progress: MotionValue<number>;
+  reducedMotion: boolean;
+};
+
+function ProcessStepItem({
+  step,
+  index,
+  total,
+  progress,
+  reducedMotion,
+}: ProcessStepItemProps) {
+  const start = index / total;
+  const end = (index + 1) / total;
+
+  const activation = useTransform(progress, [start, end], [0, 1]);
+  const circleScale = useTransform(activation, [0, 1], [1, 1.08]);
+  const circleBackground = useTransform(
+    activation,
+    [0, 1],
+    ["#faf8f4", "#d98e72"],
+  );
+  const circleColor = useTransform(activation, [0, 1], ["#b96854", "#ffffff"]);
+  const textOpacity = useTransform(activation, [0.95, 1], [0, 1]);
+  const textY = useTransform(activation, [0.95, 1], [10, 0]);
+
+  return (
+    <div className="relative">
+      <motion.div
+        style={
+          reducedMotion
+            ? undefined
+            : {
+                scale: circleScale,
+                backgroundColor: circleBackground,
+                color: circleColor,
+              }
+        }
+        className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full border border-coral/30 bg-cream text-lg font-semibold text-terracotta shadow-sm"
+      >
+        0{index + 1}
+      </motion.div>
+
+      <motion.h3
+        style={
+          reducedMotion
+            ? undefined
+            : {
+                opacity: textOpacity,
+                y: textY,
+              }
+        }
+        className="mt-7 text-xl font-semibold"
+      >
+        {step.title}
+      </motion.h3>
+
+      <motion.p
+        style={
+          reducedMotion
+            ? undefined
+            : {
+                opacity: textOpacity,
+                y: textY,
+              }
+        }
+        className="mt-4 leading-relaxed text-charcoal/65"
+      >
+        {step.description}
+      </motion.p>
+    </div>
+  );
+}
+
 export function SystemProcessSection({
   eyebrow,
   title,
   description,
   steps,
 }: ProcessProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const reducedMotion = useReducedMotion() ?? false;
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start center", "end 100%"],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
   return (
-    <section className="bg-sand/50 px-6 py-24 md:px-12 lg:px-20 lg:py-32">
+    <section
+      ref={sectionRef}
+      className="bg-sand/50 px-6 py-24 md:px-12 lg:px-20 lg:py-32"
+    >
       <div className="mx-auto max-w-7xl">
         <motion.div
           variants={reveal}
@@ -319,26 +421,27 @@ export function SystemProcessSection({
         <div className="relative mt-20 grid gap-10 md:grid-cols-4 md:gap-6">
           <div className="absolute left-0 right-0 top-7 hidden h-px bg-charcoal/15 md:block" />
 
+          <motion.div
+            style={
+              reducedMotion
+                ? undefined
+                : {
+                    scaleX: smoothProgress,
+                    transformOrigin: "left",
+                  }
+            }
+            className="absolute left-0 right-0 top-7 hidden h-px bg-coral md:block"
+          />
+
           {steps.map((step, index) => (
-            <motion.article
+            <ProcessStepItem
               key={step.title}
-              initial={{ opacity: 0, y: 35 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6, delay: index * 0.15 }}
-              whileHover={{ y: -8 }}
-              className="relative"
-            >
-              <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full border border-coral/30 bg-cream text-lg font-semibold text-terracotta shadow-sm">
-                0{index + 1}
-              </div>
-
-              <h3 className="mt-7 text-xl font-semibold">{step.title}</h3>
-
-              <p className="mt-4 leading-relaxed text-charcoal/65">
-                {step.description}
-              </p>
-            </motion.article>
+              step={step}
+              index={index}
+              total={steps.length}
+              progress={smoothProgress}
+              reducedMotion={reducedMotion}
+            />
           ))}
         </div>
       </div>
