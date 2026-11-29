@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { wgslTurbopackRule } from "@vgpu/wgsl/next";
 
 const withNextIntl = createNextIntlPlugin();
 
@@ -12,6 +13,7 @@ const nextConfig: NextConfig = {
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
       },
+      "*.wgsl": wgslTurbopackRule(),
     },
   },
 };
