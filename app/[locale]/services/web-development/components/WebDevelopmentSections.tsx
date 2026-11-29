@@ -1,6 +1,15 @@
 "use client";
 
-import { motion } from "motion/react";
+import {
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+  type MotionValue,
+} from "motion/react";
+import { useRef, useState } from "react";
 
 type SectionProps = {
   eyebrow: string;
@@ -215,14 +224,108 @@ export function WebShowcaseSection({
   );
 }
 
+function ProcessStepItem({
+  step,
+  index,
+  total,
+  progress,
+  reducedMotion,
+}: {
+  step: ProcessStep;
+  index: number;
+  total: number;
+  progress: MotionValue<number>;
+  reducedMotion: boolean;
+}) {
+  const start = index === 0 ? 0 : (index - 0.35) / (total - 1);
+  const end = index === total - 1 ? 1 : (index + 0.35) / (total - 1);
+
+  const activation = useTransform(progress, [start, end], [0, 1]);
+  const [showText, setShowText] = useState(false);
+
+  useMotionValueEvent(activation, "change", (latest) => {
+    setShowText(latest >= 0.98);
+  });
+
+  const scale = useTransform(activation, [0, 1], [1, 1.12]);
+  const backgroundColor = useTransform(
+    activation,
+    [0, 1],
+    ["#f8f5ef", "#d98f73"],
+  );
+  const color = useTransform(activation, [0, 1], ["#b96854", "#ffffff"]);
+
+  return (
+    <motion.article
+      className="relative"
+      initial={reducedMotion ? false : { opacity: 0, y: 25 }}
+      whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.6, delay: reducedMotion ? 0 : index * 0.12 }}
+      whileHover={reducedMotion ? undefined : { y: -8 }}
+    >
+      <motion.div
+        style={
+          reducedMotion
+            ? undefined
+            : {
+                scale,
+                backgroundColor,
+                color,
+              }
+        }
+        className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full border border-coral/30 bg-cream text-lg font-semibold text-terracotta shadow-sm"
+      >
+        0{index + 1}
+      </motion.div>
+
+      <motion.div
+        initial={false}
+        animate={
+          showText
+            ? { opacity: 1, y: 0 }
+            : { opacity: 0, y: reducedMotion ? 0 : 30 }
+        }
+        transition={{
+          duration: reducedMotion ? 0 : 1.5,
+          ease: "easeOut",
+        }}
+      >
+        <h3 className="mt-8 text-xl font-semibold">{step.title}</h3>
+
+        <p className="mt-4 leading-relaxed text-charcoal/70">
+          {step.description}
+        </p>
+      </motion.div>
+    </motion.article>
+  );
+}
+
 export function WebProcessSection({
   eyebrow,
   title,
   description,
   steps,
 }: ProcessProps) {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const reducedMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start center", "end 100%"],
+  });
+
+  const progress = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 25,
+    restDelta: 0.001,
+  });
+
   return (
-    <section className="bg-sand/50 px-6 py-24 md:px-12 lg:px-20 lg:py-32">
+    <section
+      ref={sectionRef}
+      className="bg-sand/50 px-6 py-24 md:px-12 lg:px-20 lg:py-32"
+    >
       <div className="mx-auto max-w-7xl">
         <motion.div
           variants={reveal}
@@ -235,9 +338,11 @@ export function WebProcessSection({
           <p className="text-sm font-semibold uppercase tracking-[0.25em] text-terracotta">
             {eyebrow}
           </p>
+
           <h2 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl">
             {title}
           </h2>
+
           <p className="mt-6 text-lg leading-relaxed text-charcoal/65">
             {description}
           </p>
@@ -246,25 +351,22 @@ export function WebProcessSection({
         <div className="relative mt-20 grid gap-10 md:grid-cols-4 md:gap-6">
           <div className="absolute left-0 right-0 top-7 hidden h-px bg-charcoal/15 md:block" />
 
-          {steps.map((step, index) => (
-            <motion.article
-              key={step.title}
-              initial={{ opacity: 0, y: 35 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6, delay: index * 0.15 }}
-              whileHover={{ y: -8 }}
-              className="relative"
-            >
-              <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full border border-coral/30 bg-cream text-lg font-semibold text-terracotta shadow-sm">
-                0{index + 1}
-              </div>
+          <motion.div
+            className="absolute left-0 right-0 top-7 hidden h-px origin-left bg-coral md:block"
+            style={{
+              scaleX: reducedMotion ? 1 : progress,
+            }}
+          />
 
-              <h3 className="mt-7 text-xl font-semibold">{step.title}</h3>
-              <p className="mt-4 leading-relaxed text-charcoal/65">
-                {step.description}
-              </p>
-            </motion.article>
+          {steps.map((step, index) => (
+            <ProcessStepItem
+              key={step.title}
+              step={step}
+              index={index}
+              total={steps.length}
+              progress={progress}
+              reducedMotion={!!reducedMotion}
+            />
           ))}
         </div>
       </div>
