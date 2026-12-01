@@ -114,13 +114,22 @@ let imageHalfWidth =
   imageHalfHeight / params.grid.y
 ) * 1.02;
 
-  let globeParticleSize = vec2f(
+    let globeParticleSize = vec2f(
     params.particleSize / params.aspect,
     params.particleSize
   );
 
+  let darkParticleSize = globeParticleSize * 0.8;
+  let lightParticleSize = globeParticleSize * 1.3;
+
+  let selectedParticleSize = select(
+    lightParticleSize,
+    darkParticleSize,
+    randomX > 0.94
+  );
+
   let particleHalfSize = mix(
-    globeParticleSize,
+    selectedParticleSize,
     imageParticleSize,
     progress
   );
@@ -134,18 +143,33 @@ let imageHalfWidth =
     1.0
   );
 
-  let globeShade = 0.5 + 0.5 * smoothstep(
-    -0.8,
-    0.8,
-    globePosition.z
+  let upperColor = vec3f(0.55, 0.20, 0.11);
+  let middleColor = vec3f(0.82, 0.62, 0.30);
+  let lowerColor = vec3f(0.42, 0.23, 0.22);
+  let darkColor = vec3f(0.008, 0.007, 0.006);
+
+  let lowerToMiddle = smoothstep(-0.32, -0.28, sphereY);
+let middleToUpper = smoothstep(0.28, 0.32, sphereY);
+
+  var globeColor = mix(
+    lowerColor,
+    middleColor,
+    lowerToMiddle
   );
 
-  let globeColor = mix(
-    vec3f(0.008, 0.018, 0.035),
-    vec3f(0.12, 0.28, 0.42),
-    globeShade
+  globeColor = mix(
+    globeColor,
+    upperColor,
+    middleToUpper
   );
 
+      let isDarkParticle = randomX > 0.94;
+
+  globeColor = select(
+    globeColor,
+    darkColor,
+    isDarkParticle
+  );
   out.color = mix(
     globeColor,
     imageColor.rgb,
