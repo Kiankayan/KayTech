@@ -174,7 +174,7 @@ export default async function Home() {
           <div className="max-w-3xl">
             <AnimatedReveal delay={0.1}>
               <p className="mb-8 text-sm font-semibold uppercase tracking-[0.3em] text-coral">
-                Digital Studio & Technology
+                {t("eyebrow")}
               </p>
             </AnimatedReveal>
 
