@@ -154,21 +154,26 @@ export function WebShowcaseSection({
           </p>
 
           <div className="mt-10 space-y-5">
-            {[pointOne, pointTwo, pointThree].map((point, index) => (
-              <motion.div
-                key={point}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.15 }}
-                className="flex items-center gap-4"
-              >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-coral/15 text-sm font-semibold text-terracotta">
-                  0{index + 1}
-                </span>
-                <span className="font-medium">{point}</span>
-              </motion.div>
-            ))}
+            {[pointOne, pointTwo, pointThree].map((point, index) => {
+              const icons = [LuPalette, LuMonitorSmartphone, LuCpu];
+              const PointIcon = icons[index];
+
+              return (
+                <motion.div
+                  key={point}
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: index * 0.15 }}
+                  className="flex items-center gap-4"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-coral/30 bg-coral/10 text-terracotta">
+                    <PointIcon size={19} />
+                  </span>
+                  <span className="font-medium">{point}</span>
+                </motion.div>
+              );
+            })}
           </div>
         </motion.div>
 
