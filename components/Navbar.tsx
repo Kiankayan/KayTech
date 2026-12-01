@@ -130,7 +130,7 @@ export default function Navbar({ locale, labels }: NavbarProps) {
           : "border-b border-transparent bg-transparent text-white"
       }`}
     >
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-7 lg:px-12">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-5 sm:px-6 sm:py-7 lg:px-12">
         <Link
           href="/#home"
           onClick={() => {
@@ -231,7 +231,7 @@ export default function Navbar({ locale, labels }: NavbarProps) {
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="mr-5 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-current/20 md:hidden"
+            className="mr-3 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-current/20 md:hidden"
           >
             <span className="relative flex h-5 w-6 flex-col justify-between">
               <span
