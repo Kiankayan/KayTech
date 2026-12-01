@@ -231,7 +231,7 @@ export default function Navbar({ locale, labels }: NavbarProps) {
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-current/20 md:hidden"
+            className="mr-5 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-current/20 md:hidden"
           >
             <span className="relative flex h-5 w-6 flex-col justify-between">
               <span
