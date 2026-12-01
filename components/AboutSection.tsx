@@ -88,11 +88,7 @@ export default function AboutSection({
                 ease: "easeOut",
               }}
             >
-              <span className="text-sm font-semibold tracking-widest text-terracotta">
-                {value.number}
-              </span>
-
-              <h3 className="mt-6 text-xl font-semibold">{value.title}</h3>
+              <h3 className="text-xl font-semibold">{value.title}</h3>
 
               <p className="mt-3 leading-relaxed text-charcoal/65">
                 {value.description}
