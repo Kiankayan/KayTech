@@ -22,6 +22,20 @@ animate.addEffect(vgpuEffect);
 export default function ParticleGlobe() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const animateGlobeRef = useRef<((showImage: boolean) => void) | null>(null);
+  const imageTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const showImageTemporarily = () => {
+    animateGlobeRef.current?.(true);
+
+    if (imageTimeoutRef.current) {
+      clearTimeout(imageTimeoutRef.current);
+    }
+
+    imageTimeoutRef.current = setTimeout(() => {
+      animateGlobeRef.current?.(false);
+      imageTimeoutRef.current = null;
+    }, 5000);
+  };
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -170,6 +184,12 @@ export default function ParticleGlobe() {
 
     return () => {
       cancelled = true;
+
+      if (imageTimeoutRef.current) {
+        clearTimeout(imageTimeoutRef.current);
+        imageTimeoutRef.current = null;
+      }
+
       animateGlobeRef.current = null;
       stopLoop?.();
       imageTexture?.destroy();
@@ -181,15 +201,8 @@ export default function ParticleGlobe() {
     <div
       className="relative aspect-[117/70] w-full overflow-hidden rounded-2xl"
       style={{ clipPath: "inset(0 round 1rem)" }}
-      onPointerEnter={() => animateGlobeRef.current?.(true)}
-      onPointerLeave={() => animateGlobeRef.current?.(false)}
-      onPointerDown={() => animateGlobeRef.current?.(true)}
-      onPointerUp={(event) => {
-        if (event.pointerType !== "mouse") {
-          animateGlobeRef.current?.(false);
-        }
-      }}
-      onPointerCancel={() => animateGlobeRef.current?.(false)}
+      onPointerEnter={showImageTemporarily}
+      onPointerDown={showImageTemporarily}
     >
       <canvas
         ref={canvasRef}
