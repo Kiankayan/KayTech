@@ -21,6 +21,7 @@ import {
 } from "motion/react";
 import { useRef } from "react";
 import { LuPalette, LuMonitorSmartphone, LuCpu } from "react-icons/lu";
+import { useTranslations } from "next-intl";
 
 type SectionProps = {
   eyebrow: string;
@@ -468,19 +469,20 @@ export function WebTechnologiesSection({
   description,
   technologies,
 }: TechnologiesProps) {
+  const t = useTranslations("WebTechnologies");
   const reducedMotion = useReducedMotion();
 
   const groups = [
     {
-      title: "Frontend",
-      description: "Tekniker för moderna och responsiva användargränssnitt.",
+      title: t("frontendTitle"),
+      description: t("frontendDescription"),
       items: technologies.filter((technology) =>
         frontendTechnologies.has(technology.toLowerCase()),
       ),
     },
     {
-      title: "Backend & databas",
-      description: "Tekniker för serverlogik, API:er och datahantering.",
+      title: t("backendTitle"),
+      description: t("backendDescription"),
       items: technologies.filter(
         (technology) => !frontendTechnologies.has(technology.toLowerCase()),
       ),

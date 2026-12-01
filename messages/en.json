@@ -176,7 +176,11 @@
   "WebTechnologies": {
     "eyebrow": "Technology and tools",
     "title": "Built with modern technology.",
-    "description": "We use proven and modern technologies to create fast, reliable and scalable digital solutions."
+    "description": "We use proven and modern technologies to create fast, reliable and scalable digital solutions.",
+    "frontendTitle": "Frontend",
+    "frontendDescription": "Technologies for modern and responsive user interfaces.",
+    "backendTitle": "Backend & database",
+    "backendDescription": "Technologies for server logic, APIs and data management."
   },
   "WebDevelopmentCTA": {
     "eyebrow": "Have a project in mind?",

@@ -176,7 +176,11 @@
   "WebTechnologies": {
     "eyebrow": "Teknik och verktyg",
     "title": "Byggt med modern teknik.",
-    "description": "Vi använder beprövade och moderna tekniker för att skapa snabba, stabila och skalbara digitala lösningar."
+    "description": "Vi använder beprövade och moderna tekniker för att skapa snabba, stabila och skalbara digitala lösningar.",
+    "frontendTitle": "Frontend",
+    "frontendDescription": "Tekniker för moderna och responsiva användargränssnitt.",
+    "backendTitle": "Backend & databas",
+    "backendDescription": "Tekniker för serverlogik, API:er och datahantering."
   },
   "WebDevelopmentCTA": {
     "eyebrow": "Har du ett projekt i åtanke?",
