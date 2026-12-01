@@ -250,7 +250,19 @@
   "ITConsultingTechnologies": {
     "eyebrow": "Technology and expertise",
     "title": "Technical understanding that moves development forward.",
-    "description": "We work with modern technologies and development principles to help businesses build stable, efficient and future-ready digital solutions."
+    "description": "We work with modern technologies and development principles to help businesses build stable, efficient and future-ready digital solutions.",
+    "benefitOneTitle": "Clearer decision-making",
+    "benefitOneDescription": "We help you understand your current situation, identify opportunities and make well-informed technical decisions.",
+    "benefitOneDetail": "ANALYSIS & INSIGHT",
+    "benefitTwoTitle": "Thoughtful architecture",
+    "benefitTwoDescription": "We evaluate systems and technical solutions to create a stable foundation for future development.",
+    "benefitTwoDetail": "STRUCTURE & SUSTAINABILITY",
+    "benefitThreeTitle": "Clear priorities",
+    "benefitThreeDescription": "We identify what needs to be done first and help you focus on initiatives that create value.",
+    "benefitThreeDetail": "STRATEGY & PLANNING",
+    "benefitFourTitle": "Practical implementation",
+    "benefitFourDescription": "We help turn recommendations and plans into working digital solutions.",
+    "benefitFourDetail": "DEVELOPMENT & RESULTS"
   },
   "ITConsultingCTA": {
     "eyebrow": "Need technical guidance?",

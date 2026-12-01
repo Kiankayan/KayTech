@@ -251,7 +251,19 @@
   "ITConsultingTechnologies": {
     "eyebrow": "Teknik och kompetens",
     "title": "Teknisk förståelse som driver utvecklingen framåt.",
-    "description": "Vi arbetar med moderna tekniker och utvecklingsprinciper för att hjälpa företag att bygga stabila, effektiva och framtidssäkra digitala lösningar."
+    "description": "Vi arbetar med moderna tekniker och utvecklingsprinciper för att hjälpa företag att bygga stabila, effektiva och framtidssäkra digitala lösningar.",
+    "benefitOneTitle": "Tydligare beslutsunderlag",
+    "benefitOneDescription": "Vi hjälper er förstå nuläget, identifiera möjligheter och fatta välgrundade tekniska beslut.",
+    "benefitOneDetail": "ANALYS & INSIKT",
+    "benefitTwoTitle": "Genomtänkt arkitektur",
+    "benefitTwoDescription": "Vi utvärderar system och tekniska lösningar för att skapa en stabil grund för framtida utveckling.",
+    "benefitTwoDetail": "STRUKTUR & HÅLLBARHET",
+    "benefitThreeTitle": "Tydliga prioriteringar",
+    "benefitThreeDescription": "Vi identifierar vad som behöver göras först och hjälper er fokusera på insatser som skapar värde.",
+    "benefitThreeDetail": "STRATEGI & PLANERING",
+    "benefitFourTitle": "Praktiskt genomförande",
+    "benefitFourDescription": "Vi hjälper till att omsätta rekommendationer och planer till fungerande digitala lösningar.",
+    "benefitFourDetail": "UTVECKLING & RESULTAT"
   },
   "ITConsultingCTA": {
     "eyebrow": "Behöver du teknisk vägledning?",

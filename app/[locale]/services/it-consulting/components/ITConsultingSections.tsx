@@ -9,6 +9,7 @@ import {
   type MotionValue,
 } from "motion/react";
 import { useRef } from "react";
+import { useTranslations } from "next-intl";
 import {
   Search,
   Network,
@@ -486,37 +487,35 @@ export function ITConsultingTechnologiesSection({
   title,
   description,
 }: TechnologiesProps) {
+  const t = useTranslations("ITConsultingTechnologies");
+
   const benefits = [
     {
       number: "01",
-      title: "Tydligare beslutsunderlag",
-      description:
-        "Vi hjälper er förstå nuläget, identifiera möjligheter och fatta välgrundade tekniska beslut.",
-      detail: "ANALYS & INSIKT",
+      title: t("benefitOneTitle"),
+      description: t("benefitOneDescription"),
+      detail: t("benefitOneDetail"),
       icon: Search,
     },
     {
       number: "02",
-      title: "Genomtänkt arkitektur",
-      description:
-        "Vi utvärderar system och tekniska lösningar för att skapa en stabil grund för framtida utveckling.",
-      detail: "STRUKTUR & HÅLLBARHET",
+      title: t("benefitTwoTitle"),
+      description: t("benefitTwoDescription"),
+      detail: t("benefitTwoDetail"),
       icon: Network,
     },
     {
       number: "03",
-      title: "Tydliga prioriteringar",
-      description:
-        "Vi identifierar vad som behöver göras först och hjälper er fokusera på insatser som skapar värde.",
-      detail: "STRATEGI & PLANERING",
+      title: t("benefitThreeTitle"),
+      description: t("benefitThreeDescription"),
+      detail: t("benefitThreeDetail"),
       icon: ListChecks,
     },
     {
       number: "04",
-      title: "Praktiskt genomförande",
-      description:
-        "Vi hjälper till att omsätta rekommendationer och planer till fungerande digitala lösningar.",
-      detail: "UTVECKLING & RESULTAT",
+      title: t("benefitFourTitle"),
+      description: t("benefitFourDescription"),
+      detail: t("benefitFourDetail"),
       icon: Workflow,
     },
   ];
