@@ -72,20 +72,31 @@ fn fs_main(@location(0) uv: vec2f) -> @location(0) vec4f {
   let imageOpacity =
     1.0 - smoothstep(0.005, 0.035, params.globe);
 
-  let finalImage = mix(
-    sceneColour,
-    originalPhoto,
+    let photoAlpha = select(0.0, roundedAlpha, inside);
+
+  let finalAlpha = mix(
+    sceneColour.a,
+    photoAlpha,
     imageOpacity
   );
 
-  let finalAlpha = select(
-    0.0,
-    roundedAlpha,
-    inside
+  let scenePremultiplied = sceneColour.rgb * sceneColour.a;
+  let photoPremultiplied = originalPhoto.rgb * photoAlpha;
+
+  let finalPremultiplied = mix(
+    scenePremultiplied,
+    photoPremultiplied,
+    imageOpacity
   );
 
-return vec4f(
-  pow(finalImage.rgb, vec3f(1.0 / 2.2)),
-  1.0
-);
+  let finalStraight = select(
+    vec3f(0.0),
+    finalPremultiplied / max(finalAlpha, 0.00001),
+    finalAlpha > 0.00001
+  );
+
+  let finalRgb =
+    pow(finalStraight, vec3f(1.0 / 2.2)) * finalAlpha;
+
+  return vec4f(finalRgb, finalAlpha);
 }
