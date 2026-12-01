@@ -123,8 +123,8 @@ export default async function ContactPage() {
 
                 <h2 className="mb-5 text-3xl font-semibold tracking-tight md:text-4xl">
                   {locale === "sv"
-                    ? "Låt oss prata om ditt projekt."
-                    : "Let's talk about your project."}
+                    ? "Vi börjar med ett samtal."
+                    : "Let's start with a conversation."}
                 </h2>
 
                 <p className="text-lg leading-relaxed text-charcoal/70">
