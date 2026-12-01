@@ -92,11 +92,7 @@ export default function ServicesSection({
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent via-cream/35 to-cream" />
 
                 <div className="relative z-10 mt-auto">
-                  <span className="text-sm font-semibold tracking-widest text-terracotta">
-                    {service.number}
-                  </span>
-
-                  <h3 className="mt-3 text-2xl font-semibold tracking-tight text-charcoal">
+                  <h3 className="text-2xl font-semibold tracking-tight text-charcoal">
                     {service.title}
                   </h3>
 
