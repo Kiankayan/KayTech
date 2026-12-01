@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: isSwedish
-      ? "IT-konsultation för företag | KAY TECH"
+      ? "IT-konsulting för företag | KAY TECH"
       : "IT Consulting for Businesses | KAY TECH",
     description: isSwedish
       ? "KAY TECH erbjuder IT-konsultation för företag med fokus på teknikval, digital strategi och utveckling. Vi hjälper företag att hitta smarta och hållbara digitala lösningar."
