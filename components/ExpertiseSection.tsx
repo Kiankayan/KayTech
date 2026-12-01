@@ -87,11 +87,7 @@ export default function ExpertiseSection({
                 ease: "easeOut",
               }}
             >
-              <span className="text-sm font-semibold tracking-widest text-terracotta">
-                {item.number}
-              </span>
-
-              <h3 className="mt-8 text-2xl font-semibold">{item.title}</h3>
+              <h3 className="text-2xl font-semibold">{item.title}</h3>
 
               <p className="mt-4 leading-relaxed text-charcoal/70">
                 {item.description}
