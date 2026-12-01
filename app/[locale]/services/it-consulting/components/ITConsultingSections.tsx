@@ -174,21 +174,26 @@ export function ITConsultingShowcaseSection({
           </p>
 
           <div className="mt-10 space-y-5">
-            {points.map((point, index) => (
-              <motion.div
-                key={point}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.15 }}
-                className="flex items-center gap-4"
-              >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F3E2D9] text-sm font-semibold text-terracotta">
-                  0{index + 1}
-                </span>
-                <span className="font-medium">{point}</span>
-              </motion.div>
-            ))}
+            {points.map((point, index) => {
+              const icons = [ListChecks, Network, Workflow];
+              const PointIcon = icons[index];
+
+              return (
+                <motion.div
+                  key={point}
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: index * 0.15 }}
+                  className="flex items-center gap-4"
+                >
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F3E2D9] text-terracotta">
+                    <PointIcon size={18} />
+                  </span>
+                  <span className="font-medium">{point}</span>
+                </motion.div>
+              );
+            })}
           </div>
         </motion.div>
 
