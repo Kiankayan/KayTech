@@ -198,10 +198,19 @@ export function ITConsultingShowcaseSection({
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.94, y: 30 }}
-          whileInView={{ opacity: 1, scale: 1, y: 0 }}
+          initial={{ opacity: 0, scale: 0.94 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          animate={{ y: [0, -10, 0] }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.8 }}
+          transition={{
+            opacity: { duration: 0.8 },
+            scale: { duration: 0.8 },
+            y: {
+              duration: 6,
+              repeat: Infinity,
+              ease: "easeInOut",
+            },
+          }}
           className="relative"
         >
           <div className="overflow-hidden rounded-2xl border border-charcoal/10 bg-white shadow-2xl">
