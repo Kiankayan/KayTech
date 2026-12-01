@@ -9,7 +9,15 @@ import {
   type MotionValue,
 } from "motion/react";
 import { useRef } from "react";
-import { Search, Network, ListChecks, Workflow } from "lucide-react";
+import {
+  Search,
+  Network,
+  ListChecks,
+  Workflow,
+  Lightbulb,
+  Code2,
+  Compass,
+} from "lucide-react";
 
 type FeaturesProps = {
   title: string;
@@ -77,27 +85,32 @@ export function ITConsultingFeaturesSection({
         </motion.div>
 
         <div className="mt-16 grid gap-6 md:grid-cols-3">
-          {features.map((feature, index) => (
-            <motion.article
-              key={feature.title}
-              initial={{ opacity: 0, y: 35 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6, delay: index * 0.15 }}
-              whileHover={{ y: -8, scale: 1.02 }}
-              className="rounded-2xl border border-charcoal/10 bg-cream p-8 transition-shadow hover:shadow-xl"
-            >
-              <span className="text-sm font-semibold text-terracotta">
-                0{index + 1}
-              </span>
+          {features.map((feature, index) => {
+            const icons = [Lightbulb, Code2, Compass];
+            const FeatureIcon = icons[index];
 
-              <h3 className="mt-8 text-xl font-semibold">{feature.title}</h3>
+            return (
+              <motion.article
+                key={feature.title}
+                initial={{ opacity: 0, y: 35 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.6, delay: index * 0.15 }}
+                whileHover={{ y: -8, scale: 1.02 }}
+                className="rounded-2xl border border-charcoal/10 bg-cream p-8 transition-shadow hover:shadow-xl"
+              >
+                <div className="flex h-11 w-11 items-center justify-center rounded-full border border-coral/30 bg-coral/10 text-terracotta">
+                  <FeatureIcon size={21} />
+                </div>
 
-              <p className="mt-4 leading-relaxed text-charcoal/70">
-                {feature.description}
-              </p>
-            </motion.article>
-          ))}
+                <h3 className="mt-8 text-xl font-semibold">{feature.title}</h3>
+
+                <p className="mt-4 leading-relaxed text-charcoal/70">
+                  {feature.description}
+                </p>
+              </motion.article>
+            );
+          })}
         </div>
       </div>
     </section>
