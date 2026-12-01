@@ -87,7 +87,7 @@ export default function ParticleGlobe() {
           aspect: canvas.clientWidth / canvas.clientHeight,
           imageAspect,
           grid: [columns, rows],
-          particleSize: 0.0025,
+          particleSize: 0.004,
         });
 
         const imageSampler = sampler(instance, {
@@ -145,7 +145,7 @@ export default function ParticleGlobe() {
             aspect: canvas.clientWidth / canvas.clientHeight,
             imageAspect,
             grid: [columns, rows],
-            particleSize: 0.0025,
+            particleSize: 0.004,
           });
 
           frame.pass(
