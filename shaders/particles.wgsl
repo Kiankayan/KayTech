@@ -15,6 +15,7 @@ struct Params {
 struct VertexOut {
   @builtin(position) position: vec4f,
   @location(0) color: vec3f,
+  @location(1) globeCoord: vec2f,
 }
 
 @vertex
@@ -143,6 +144,11 @@ let imageHalfWidth =
     1.0
   );
 
+  out.globeCoord = vec2f(
+    out.position.x * params.aspect,
+    out.position.y
+  );
+
   let upperColor = vec3f(0.55, 0.20, 0.11);
   let middleColor = vec3f(0.82, 0.62, 0.30);
   let lowerColor = vec3f(0.42, 0.23, 0.22);
@@ -180,6 +186,19 @@ let middleToUpper = smoothstep(0.28, 0.32, sphereY);
 }
 
 @fragment
-fn fs_main(@location(0) color: vec3f) -> @location(0) vec4f {
+fn fs_main(
+  @location(0) color: vec3f,
+  @location(1) globeCoord: vec2f
+) -> @location(0) vec4f {
+  let clipRadius = mix(
+    2.0,
+    0.8,
+    smoothstep(0.0, 1.0, params.globe)
+  );
+
+  if (length(globeCoord) > clipRadius) {
+    discard;
+  }
+
   return vec4f(color, 1.0);
 }
