@@ -211,9 +211,13 @@
     "stepFourDescription": "Vi förbereder systemet för användning och säkerställer en stabil övergång till drift."
   },
   "SystemTechnologies": {
-    "eyebrow": "Teknik och arkitektur",
-    "title": "Stabil teknik för smarta system.",
-    "description": "Vi kombinerar moderna utvecklingsverktyg, backendteknik och databaser för att skapa pålitliga och skalbara system."
+    "eyebrow": "Teknik och verktyg",
+    "title": "Byggt med modern teknik.",
+    "description": "Vi använder moderna och beprövade tekniker för att bygga skalbara system, effektiva applikationer och lösningar anpassade efter verksamhetens behov.",
+    "frontendTitle": "Frontend",
+    "frontendDescription": "Tekniker för moderna och responsiva användargränssnitt.",
+    "backendTitle": "Backend & databas",
+    "backendDescription": "Tekniker för serverlogik, API:er och datahantering."
   },
   "SystemDevelopmentCTA": {
     "eyebrow": "Har du en idé för ett nytt system?",

@@ -211,9 +211,13 @@
     "stepFourDescription": "We prepare the system for use and ensure a smooth transition into operation."
   },
   "SystemTechnologies": {
-    "eyebrow": "Technology and architecture",
-    "title": "Reliable technology for smarter systems.",
-    "description": "We combine modern development tools, backend technologies and databases to create reliable and scalable systems."
+    "eyebrow": "Technology and tools",
+    "title": "Built with modern technology.",
+    "description": "We use modern and reliable technologies to build scalable systems, efficient applications and solutions tailored to your business needs.",
+    "frontendTitle": "Frontend",
+    "frontendDescription": "Technologies for modern and responsive user interfaces.",
+    "backendTitle": "Backend & database",
+    "backendDescription": "Technologies for server logic, APIs and data management."
   },
   "SystemDevelopmentCTA": {
     "eyebrow": "Have an idea for a new system?",

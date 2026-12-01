@@ -9,6 +9,7 @@ import {
   type MotionValue,
 } from "motion/react";
 import { useRef } from "react";
+import { useTranslations } from "next-intl";
 import {
   SiReact,
   SiNextdotjs,
@@ -563,6 +564,7 @@ export function SystemTechnologiesSection({
   description,
   technologies,
 }: TechnologiesProps) {
+  const t = useTranslations("SystemTechnologies");
   const reducedMotion = useReducedMotion();
 
   const allTechnologies = [
@@ -571,15 +573,15 @@ export function SystemTechnologiesSection({
 
   const groups = [
     {
-      title: "Frontend",
-      description: "Tekniker för moderna och responsiva användargränssnitt.",
+      title: t("frontendTitle"),
+      description: t("frontendDescription"),
       items: allTechnologies.filter((technology) =>
         frontendTechnologies.has(technology.toLowerCase()),
       ),
     },
     {
-      title: "Backend & databas",
-      description: "Tekniker för serverlogik, API:er och datahantering.",
+      title: t("backendTitle"),
+      description: t("backendDescription"),
       items: technologies.filter(
         (technology) => !frontendTechnologies.has(technology.toLowerCase()),
       ),
