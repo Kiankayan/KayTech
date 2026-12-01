@@ -19,6 +19,12 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : "http://localhost:3000");
+
 type Props = {
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
@@ -32,9 +38,7 @@ export async function generateMetadata({
   const isSwedish = locale === "sv";
 
   return {
-    metadataBase: new URL(
-      process.env.NEXT_PUBLIC_SITE_URL || "https://example.com",
-    ),
+    metadataBase: new URL(siteUrl),
     title: {
       default: isSwedish
         ? "KAY TECH | Digital studio och teknik"
@@ -100,7 +104,7 @@ export default async function LocaleLayout({ children, params }: Props) {
       "@context": "https://schema.org",
       "@type": "Organization",
       name: "KAY TECH",
-      url: "https://example.com",
+      url: siteUrl,
       description:
         "KAY TECH är en digital studio som utvecklar moderna webbplatser, system och digitala lösningar.",
       address: {
@@ -113,7 +117,7 @@ export default async function LocaleLayout({ children, params }: Props) {
       "@context": "https://schema.org",
       "@type": "WebSite",
       name: "KAY TECH",
-      url: "https://example.com",
+      url: siteUrl,
       inLanguage: ["sv", "en"],
     },
   ];
