@@ -65,7 +65,7 @@ export default function CalendlyButton({ locale }: CalendlyButtonProps) {
     <button
       type="button"
       onClick={openCalendly}
-      className="rounded-full bg-terracotta px-8 py-4 text-sm font-semibold text-white transition hover:bg-coral"
+      className="cursor-pointer rounded-full bg-terracotta px-8 py-4 text-sm font-semibold text-white transition hover:bg-coral"
     >
       {locale === "sv" ? "Boka ett möte" : "Book a meeting"}
     </button>
