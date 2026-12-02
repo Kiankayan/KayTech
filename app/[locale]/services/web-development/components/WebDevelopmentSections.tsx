@@ -282,7 +282,7 @@ function ProcessStepItem({
 
   return (
     <motion.article
-      className="relative"
+      className="relative z-10 grid grid-cols-[56px_minmax(0,1fr)] items-start gap-x-5 md:block"
       whileHover={reducedMotion ? undefined : { y: -8 }}
     >
       <motion.div
@@ -295,7 +295,7 @@ function ProcessStepItem({
                 color,
               }
         }
-        className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full border border-coral/30 bg-cream text-lg font-semibold text-terracotta shadow-sm"
+        className="relative z-20 flex h-14 w-14 items-center justify-center rounded-full border border-coral/30 bg-cream text-lg font-semibold text-terracotta shadow-sm"
       >
         0{index + 1}
       </motion.div>
@@ -309,10 +309,11 @@ function ProcessStepItem({
                 y: textY,
               }
         }
+        className="pt-1 md:pt-0"
       >
-        <h3 className="mt-8 text-xl font-semibold">{step.title}</h3>
+        <h3 className="text-xl font-semibold md:mt-8">{step.title}</h3>
 
-        <p className="mt-4 leading-relaxed text-charcoal/70">
+        <p className="mt-2 leading-relaxed text-charcoal/70 md:mt-4">
           {step.description}
         </p>
       </motion.div>
@@ -368,6 +369,15 @@ export function WebProcessSection({
         </motion.div>
 
         <div className="relative mt-20 grid gap-10 md:grid-cols-4 md:gap-6">
+          <div className="absolute left-[27px] top-7 z-0 h-[calc(100%-56px)] w-px bg-charcoal/15 md:hidden" />
+
+          <motion.div
+            className="absolute left-[27px] top-7 z-0 h-[calc(100%-56px)] w-px origin-top bg-coral md:hidden"
+            style={{
+              scaleY: reducedMotion ? 1 : progress,
+            }}
+          />
+
           <div className="absolute left-0 right-0 top-7 hidden h-px bg-charcoal/15 md:block" />
 
           <motion.div
