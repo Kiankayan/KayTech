@@ -99,7 +99,7 @@ export default function MobileNavbar({ locale, labels }: MobileNavbarProps) {
           KAY<span className="text-coral">.</span>TECH
         </a>
 
-        <div className="mr-6 flex items-center gap-3">
+        <div className="mr-7 flex items-center gap-3">
           <div
             className={`relative flex items-center rounded-full border p-1 backdrop-blur-md ${
               solidNavbar
