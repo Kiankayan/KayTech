@@ -150,43 +150,77 @@ export default function MobileNavbar({ locale, labels }: MobileNavbarProps) {
             type="button"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
             onClick={() => setMenuOpen(!menuOpen)}
             className="flex h-11 w-11 items-center justify-center rounded-full border border-current/20"
           >
-            <span className="text-2xl">{menuOpen ? "×" : "☰"}</span>
+            <span className="relative flex h-5 w-6 flex-col justify-between">
+              <span
+                className={`h-0.5 w-6 rounded-full bg-current transition-all duration-300 ease-in-out ${
+                  menuOpen
+                    ? "translate-y-[9px] rotate-45"
+                    : "translate-y-0 rotate-0"
+                }`}
+              />
+
+              <span
+                className={`h-0.5 w-6 rounded-full bg-current transition-all duration-300 ease-in-out ${
+                  menuOpen ? "scale-x-0 opacity-0" : "scale-x-100 opacity-100"
+                }`}
+              />
+
+              <span
+                className={`h-0.5 w-6 rounded-full bg-current transition-all duration-300 ease-in-out ${
+                  menuOpen
+                    ? "-translate-y-[9px] -rotate-45"
+                    : "translate-y-0 rotate-0"
+                }`}
+              />
+            </span>
           </button>
         </div>
       </div>
 
-      {menuOpen && (
-        <nav
-          className={`border-t px-6 py-6 backdrop-blur-xl ${
-            solidNavbar
-              ? "border-charcoal/10 bg-cream/95 text-charcoal"
-              : "border-white/10 bg-charcoal/95 text-white"
-          }`}
-        >
-          <div className="flex flex-col gap-6 text-base font-medium">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMenuOpen(false)}
-              >
-                {item.label}
-              </Link>
-            ))}
+      <div
+        id="mobile-navigation"
+        aria-hidden={!menuOpen}
+        inert={!menuOpen}
+        className={`grid transition-[grid-template-rows,opacity] duration-500 ease-in-out ${
+          menuOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <div
+            className={`border-t px-6 py-6 backdrop-blur-xl transition-[background-color,border-color,color,backdrop-filter,transform] duration-500 ease-in-out ${
+              menuOpen ? "translate-y-0" : "-translate-y-3"
+            } ${
+              solidNavbar
+                ? "border-charcoal/10 bg-cream/95 text-charcoal"
+                : "border-white/10 bg-charcoal/95 text-white"
+            }`}
+          >
+            <nav className="flex flex-col gap-6 text-base font-medium">
+              {navItems.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {item.label}
+                </Link>
+              ))}
 
-            <Link
-              href="/#contact"
-              onClick={() => setMenuOpen(false)}
-              className="rounded-full bg-coral px-6 py-3 text-center text-white"
-            >
-              {labels.button} →
-            </Link>
+              <Link
+                href="/#contact"
+                onClick={() => setMenuOpen(false)}
+                className="mt-2 rounded-full bg-coral px-6 py-3 text-center text-white"
+              >
+                {labels.button} →
+              </Link>
+            </nav>
           </div>
-        </nav>
-      )}
+        </div>
+      </div>
     </header>
   );
 }
