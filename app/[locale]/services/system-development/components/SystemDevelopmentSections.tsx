@@ -307,32 +307,24 @@ export function SystemShowcaseSection({
   );
 }
 
-type ProcessStepItemProps = {
-  step: ProcessStep;
-  index: number;
-  total: number;
-  progress: MotionValue<number>;
-  reducedMotion: boolean;
-};
-
 function ProcessStepItem({
   step,
   index,
   total,
   progress,
   reducedMotion,
-}: ProcessStepItemProps) {
+}: {
+  step: ProcessStep;
+  index: number;
+  total: number;
+  progress: MotionValue<number>;
+  reducedMotion: boolean;
+}) {
   const start = index === 0 ? 0 : (index - 0.35) / (total - 1);
   const end = index === total - 1 ? 1 : (index + 0.35) / (total - 1);
 
   const activation = useTransform(progress, [start, end], [0, 1]);
-  const circleScale = useTransform(activation, [0, 1], [1, 1.08]);
-  const circleBackground = useTransform(
-    activation,
-    [0, 1],
-    ["#faf8f4", "#d98e72"],
-  );
-  const circleColor = useTransform(activation, [0, 1], ["#b96854", "#ffffff"]);
+
   const textActivation = useSpring(activation, {
     stiffness: 35,
     damping: 18,
@@ -341,9 +333,17 @@ function ProcessStepItem({
   const textOpacity = useTransform(textActivation, [0.65, 1], [0, 1]);
   const textY = useTransform(textActivation, [0.65, 1], [18, 0]);
 
+  const scale = useTransform(activation, [0, 1], [1, 1.12]);
+  const backgroundColor = useTransform(
+    activation,
+    [0, 1],
+    ["#f8f5ef", "#d98f73"],
+  );
+  const color = useTransform(activation, [0, 1], ["#b96854", "#ffffff"]);
+
   return (
     <motion.article
-      className="relative"
+      className="relative z-10 grid grid-cols-[56px_minmax(0,1fr)] items-start gap-x-5 md:block"
       whileHover={reducedMotion ? undefined : { y: -8 }}
     >
       <motion.div
@@ -351,17 +351,17 @@ function ProcessStepItem({
           reducedMotion
             ? undefined
             : {
-                scale: circleScale,
-                backgroundColor: circleBackground,
-                color: circleColor,
+                scale,
+                backgroundColor,
+                color,
               }
         }
-        className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full border border-coral/30 bg-cream text-lg font-semibold text-terracotta shadow-sm"
+        className="relative z-20 flex h-14 w-14 items-center justify-center rounded-full border border-coral/30 bg-cream text-lg font-semibold text-terracotta shadow-sm"
       >
         0{index + 1}
       </motion.div>
 
-      <motion.h3
+      <motion.div
         style={
           reducedMotion
             ? undefined
@@ -370,24 +370,14 @@ function ProcessStepItem({
                 y: textY,
               }
         }
-        className="mt-7 text-xl font-semibold"
+        className="pt-1 md:pt-0"
       >
-        {step.title}
-      </motion.h3>
+        <h3 className="text-xl font-semibold md:mt-8">{step.title}</h3>
 
-      <motion.p
-        style={
-          reducedMotion
-            ? undefined
-            : {
-                opacity: textOpacity,
-                y: textY,
-              }
-        }
-        className="mt-4 leading-relaxed text-charcoal/65"
-      >
-        {step.description}
-      </motion.p>
+        <p className="mt-2 leading-relaxed text-charcoal/70 md:mt-4">
+          {step.description}
+        </p>
+      </motion.div>
     </motion.article>
   );
 }
@@ -398,17 +388,17 @@ export function SystemProcessSection({
   description,
   steps,
 }: ProcessProps) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const reducedMotion = useReducedMotion() ?? false;
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const reducedMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start center", "end 100%"],
   });
 
-  const smoothProgress = useSpring(scrollYProgress, {
+  const progress = useSpring(scrollYProgress, {
     stiffness: 100,
-    damping: 30,
+    damping: 25,
     restDelta: 0.001,
   });
 
@@ -429,27 +419,33 @@ export function SystemProcessSection({
           <p className="text-sm font-semibold uppercase tracking-[0.25em] text-terracotta">
             {eyebrow}
           </p>
+
           <h2 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl">
             {title}
           </h2>
+
           <p className="mt-6 text-lg leading-relaxed text-charcoal/65">
             {description}
           </p>
         </motion.div>
 
         <div className="relative mt-20 grid gap-10 md:grid-cols-4 md:gap-6">
+          <div className="absolute left-[27px] top-7 z-0 h-[calc(100%-56px)] w-px bg-charcoal/15 md:hidden" />
+
+          <motion.div
+            className="absolute left-[27px] top-7 z-0 h-[calc(100%-56px)] w-px origin-top bg-coral md:hidden"
+            style={{
+              scaleY: reducedMotion ? 1 : progress,
+            }}
+          />
+
           <div className="absolute left-0 right-0 top-7 hidden h-px bg-charcoal/15 md:block" />
 
           <motion.div
-            style={
-              reducedMotion
-                ? undefined
-                : {
-                    scaleX: smoothProgress,
-                    transformOrigin: "left",
-                  }
-            }
-            className="absolute left-0 right-0 top-7 hidden h-px bg-coral md:block"
+            className="absolute left-0 right-0 top-7 hidden h-px origin-left bg-coral md:block"
+            style={{
+              scaleX: reducedMotion ? 1 : progress,
+            }}
           />
 
           {steps.map((step, index) => (
@@ -458,8 +454,8 @@ export function SystemProcessSection({
               step={step}
               index={index}
               total={steps.length}
-              progress={smoothProgress}
-              reducedMotion={reducedMotion}
+              progress={progress}
+              reducedMotion={!!reducedMotion}
             />
           ))}
         </div>
