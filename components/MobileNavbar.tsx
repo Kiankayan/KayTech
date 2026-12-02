@@ -99,7 +99,7 @@ export default function MobileNavbar({ locale, labels }: MobileNavbarProps) {
           KAY<span className="text-coral">.</span>TECH
         </a>
 
-        <div className="flex items-center gap-3">
+        <div className="mr-6 flex items-center gap-3">
           <div
             className={`relative flex items-center rounded-full border p-1 backdrop-blur-md ${
               solidNavbar
@@ -146,38 +146,38 @@ export default function MobileNavbar({ locale, labels }: MobileNavbarProps) {
             </button>
           </div>
 
-          <button
-            type="button"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-navigation"
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-current/20"
-          >
-            <span className="relative flex h-5 w-6 flex-col justify-between">
-              <span
-                className={`h-0.5 w-6 rounded-full bg-current transition-all duration-300 ease-in-out ${
-                  menuOpen
-                    ? "translate-y-[9px] rotate-45"
-                    : "translate-y-0 rotate-0"
-                }`}
-              />
-
-              <span
-                className={`h-0.5 w-6 rounded-full bg-current transition-all duration-300 ease-in-out ${
-                  menuOpen ? "scale-x-0 opacity-0" : "scale-x-100 opacity-100"
-                }`}
-              />
-
-              <span
-                className={`h-0.5 w-6 rounded-full bg-current transition-all duration-300 ease-in-out ${
-                  menuOpen
-                    ? "-translate-y-[9px] -rotate-45"
-                    : "translate-y-0 rotate-0"
-                }`}
-              />
-            </span>
-          </button>
+          <div className="w-8 shrink-0">
+            <button
+              type="button"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-navigation"
+              onClick={() => setMenuOpen(!menuOpen)}
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-current/20"
+            >
+              <span className="relative flex h-5 w-6 flex-col justify-between">
+                <span
+                  className={`h-0.5 w-6 rounded-full bg-current transition-all duration-300 ease-in-out ${
+                    menuOpen
+                      ? "translate-y-[9px] rotate-45"
+                      : "translate-y-0 rotate-0"
+                  }`}
+                />
+                <span
+                  className={`h-0.5 w-6 rounded-full bg-current transition-all duration-300 ease-in-out ${
+                    menuOpen ? "scale-x-0 opacity-0" : "scale-x-100 opacity-100"
+                  }`}
+                />
+                <span
+                  className={`h-0.5 w-6 rounded-full bg-current transition-all duration-300 ease-in-out ${
+                    menuOpen
+                      ? "-translate-y-[9px] -rotate-45"
+                      : "translate-y-0 rotate-0"
+                  }`}
+                />
+              </span>
+            </button>
+          </div>
         </div>
       </div>
 
