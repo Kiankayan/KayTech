@@ -101,20 +101,26 @@ export default function MobileNavbar({ locale, labels }: MobileNavbarProps) {
 
         <div className="flex items-center gap-3">
           <div
-            className={`flex items-center rounded-full border p-1 backdrop-blur-md ${
+            className={`relative flex items-center rounded-full border p-1 backdrop-blur-md ${
               solidNavbar
                 ? "border-charcoal/10 bg-charcoal/5"
                 : "border-white/20 bg-white/10"
             }`}
           >
+            <span
+              className={`absolute bottom-1 left-1 top-1 w-[calc(50%_-_4px)] rounded-full transition-transform duration-300 ease-in-out ${
+                selectedLocale === "en" ? "translate-x-full" : "translate-x-0"
+              } ${solidNavbar ? "bg-charcoal" : "bg-white"}`}
+            />
+
             <button
               type="button"
               onClick={() => changeLocale("sv")}
-              className={`rounded-full px-3 py-2 text-sm font-semibold transition-colors duration-300 ${
+              className={`relative z-10 rounded-full px-3 py-2 text-sm font-semibold transition-colors duration-300 ${
                 selectedLocale === "sv"
                   ? solidNavbar
-                    ? "bg-charcoal text-white"
-                    : "bg-white text-charcoal"
+                    ? "text-white"
+                    : "text-charcoal"
                   : solidNavbar
                     ? "text-charcoal/60"
                     : "text-white/70"
@@ -126,11 +132,11 @@ export default function MobileNavbar({ locale, labels }: MobileNavbarProps) {
             <button
               type="button"
               onClick={() => changeLocale("en")}
-              className={`rounded-full px-3 py-2 text-sm font-semibold transition-colors duration-300 ${
+              className={`relative z-10 rounded-full px-3 py-2 text-sm font-semibold transition-colors duration-300 ${
                 selectedLocale === "en"
                   ? solidNavbar
-                    ? "bg-charcoal text-white"
-                    : "bg-white text-charcoal"
+                    ? "text-white"
+                    : "text-charcoal"
                   : solidNavbar
                     ? "text-charcoal/60"
                     : "text-white/70"
