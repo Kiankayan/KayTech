@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import Navbar from "@/components/Navbar";
+import MobileNavbar from "@/components/MobileNavbar";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/seo/JsonLd";
 import "../globals.css";
@@ -125,12 +126,26 @@ export default async function LocaleLayout({ children, params }: Props) {
   return (
     <html
       lang={locale}
+      data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <JsonLd data={jsonLd} />
         <NextIntlClientProvider>
-          <Navbar
+          <div className="hidden md:block">
+            <Navbar
+              locale={locale}
+              labels={{
+                home: nav("home"),
+                services: nav("services"),
+                about: nav("about"),
+                contact: nav("contact"),
+                button: hero("button"),
+              }}
+            />
+          </div>
+
+          <MobileNavbar
             locale={locale}
             labels={{
               home: nav("home"),
