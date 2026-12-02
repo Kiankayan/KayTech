@@ -89,7 +89,7 @@ export default function WebDevelopmentHero({
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
             className="relative z-10"
           >
-            <div className="overflow-hidden rounded-t-2xl border-[7px] border-charcoal bg-charcoal shadow-2xl">
+            <div className="overflow-hidden rounded-t-2xl border-[5px] border-charcoal bg-charcoal shadow-2xl sm:border-[7px]">
               <div className="flex h-8 items-center gap-1.5 bg-charcoal px-3">
                 <span className="h-2 w-2 rounded-full bg-coral" />
                 <span className="h-2 w-2 rounded-full bg-white/40" />
@@ -97,45 +97,45 @@ export default function WebDevelopmentHero({
                 <div className="ml-4 h-4 flex-1 rounded-full bg-white/10" />
               </div>
 
-              <div className="min-h-[280px] bg-[#fffaf5] p-5 sm:min-h-[340px] sm:p-8">
-                <div className="flex items-center justify-between border-b border-charcoal/10 pb-4">
-                  <span className="text-sm font-bold tracking-tight">
+              <div className="min-h-0 bg-[#fffaf5] px-3 py-0 sm:min-h-[340px] sm:p-8">
+                <div className="flex items-center justify-between border-b border-charcoal/10 pb-2 sm:pb-4">
+                  <span className="text-xs font-bold tracking-tight sm:text-sm">
                     STUDIO<span className="text-coral">.</span>
                   </span>
-                  <div className="flex gap-3">
-                    <span className="h-2 w-8 rounded-full bg-charcoal/20" />
-                    <span className="h-2 w-8 rounded-full bg-charcoal/20" />
-                    <span className="h-2 w-8 rounded-full bg-charcoal/20" />
+                  <div className="flex gap-2 sm:gap-3">
+                    <span className="h-1.5 w-6 rounded-full bg-charcoal/20 sm:h-2 sm:w-8" />
+                    <span className="h-1.5 w-6 rounded-full bg-charcoal/20 sm:h-2 sm:w-8" />
+                    <span className="h-1.5 w-6 rounded-full bg-charcoal/20 sm:h-2 sm:w-8" />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 items-center gap-4 py-8">
+                <div className="grid grid-cols-2 items-center gap-3 py-1 sm:gap-4 sm:py-8">
                   <div>
-                    <div className="h-3 w-20 rounded-full bg-coral/50" />
-                    <div className="mt-4 h-5 w-full rounded bg-charcoal/80" />
-                    <div className="mt-2 h-5 w-4/5 rounded bg-charcoal/80" />
-                    <div className="mt-4 h-2 w-full rounded bg-charcoal/10" />
-                    <div className="mt-2 h-2 w-4/5 rounded bg-charcoal/10" />
-                    <div className="mt-5 h-8 w-24 rounded-full bg-coral" />
+                    <div className="h-2 w-16 rounded-full bg-coral/50 sm:h-3 sm:w-20" />
+                    <div className="mt-2 h-3.5 w-full rounded bg-charcoal/80 sm:mt-4 sm:h-5" />
+                    <div className="mt-1.5 h-3.5 w-4/5 rounded bg-charcoal/80 sm:mt-2 sm:h-5" />
+                    <div className="mt-2 h-1.5 w-full rounded bg-charcoal/10 sm:mt-4 sm:h-2" />
+                    <div className="mt-1.5 h-1.5 w-4/5 rounded bg-charcoal/10 sm:mt-2 sm:h-2" />
+                    <div className="mt-3 h-6 w-20 rounded-full bg-coral sm:mt-5 sm:h-8 sm:w-24" />
                   </div>
 
-                  <div className="relative h-40 overflow-hidden rounded-xl bg-gradient-to-br from-[#f6c8b9] via-[#e99b83] to-[#b96854] sm:h-48">
-                    <div className="absolute -right-5 top-5 h-28 w-28 rounded-full bg-white/30 blur-xl" />
-                    <div className="absolute bottom-0 left-4 h-24 w-20 rounded-t-full bg-[#f8e5d5]" />
-                    <div className="absolute bottom-0 right-5 h-32 w-20 rounded-t-full bg-[#f2d2be]" />
-                    <div className="absolute bottom-0 left-1/2 h-16 w-16 -translate-x-1/2 rounded-t-full bg-[#fff7ef]" />
+                  <div className="relative h-20 overflow-hidden rounded-xl bg-gradient-to-br from-[#f6c8b9] via-[#e99b83] to-[#b96854] sm:h-48">
+                    <div className="absolute -right-5 top-3 h-20 w-20 rounded-full bg-white/30 blur-xl sm:top-5 sm:h-28 sm:w-28" />
+                    <div className="absolute bottom-0 left-3 h-14 w-12 rounded-t-full bg-[#f8e5d5] sm:left-4 sm:h-24 sm:w-20" />
+                    <div className="absolute bottom-0 right-3 h-16 w-12 rounded-t-full bg-[#f2d2be] sm:right-5 sm:h-32 sm:w-20" />
+                    <div className="absolute bottom-0 left-1/2 h-10 w-10 -translate-x-1/2 rounded-t-full bg-[#fff7ef] sm:h-16 sm:w-16" />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-3 gap-2 sm:gap-3">
                   {[1, 2, 3].map((item) => (
                     <div
                       key={item}
-                      className="rounded-lg border border-charcoal/10 bg-white p-3"
+                      className="rounded-lg border border-charcoal/10 bg-white p-2 sm:p-3"
                     >
-                      <div className="h-5 w-5 rounded-md bg-coral/20" />
-                      <div className="mt-3 h-2 w-full rounded bg-charcoal/20" />
-                      <div className="mt-2 h-2 w-3/4 rounded bg-charcoal/10" />
+                      <div className="h-3.5 w-3.5 rounded-md bg-coral/20 sm:h-5 sm:w-5" />
+                      <div className="mt-1.5 h-1.5 w-full rounded bg-charcoal/20 sm:mt-3 sm:h-2" />
+                      <div className="mt-1 h-1.5 w-3/4 rounded bg-charcoal/10 sm:mt-2 sm:h-2" />
                     </div>
                   ))}
                 </div>
