@@ -18,9 +18,13 @@ export default function MobileNavbar({ locale, labels }: MobileNavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedLocale, setSelectedLocale] = useState(locale);
   const [viewportOffset, setViewportOffset] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
 
   const pathname = usePathname();
   const router = useRouter();
+
+  const isHomePage = pathname === "/";
+  const solidNavbar = scrolled || !isHomePage;
 
   const navItems = [
     { label: labels.home, href: "/#home" },
@@ -52,6 +56,24 @@ export default function MobileNavbar({ locale, labels }: MobileNavbarProps) {
     };
   }, []);
 
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY >= window.innerHeight - 100);
+    };
+
+    handleScroll();
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  useEffect(() => {
+    setSelectedLocale(locale);
+  }, [locale]);
+
   const changeLocale = (nextLocale: "sv" | "en") => {
     if (nextLocale === locale) return;
 
@@ -63,7 +85,11 @@ export default function MobileNavbar({ locale, labels }: MobileNavbarProps) {
   return (
     <header
       style={{ top: `${viewportOffset}px` }}
-      className="fixed inset-x-0 z-[60] border-b border-charcoal/10 bg-cream/95 text-charcoal shadow-md backdrop-blur-md md:hidden"
+      className={`fixed inset-x-0 z-[60] border-b transition-[background-color,border-color,color,box-shadow,backdrop-filter] duration-500 ease-in-out md:hidden ${
+        solidNavbar
+          ? "border-charcoal/10 bg-cream/95 text-charcoal shadow-md backdrop-blur-md"
+          : "border-transparent bg-transparent text-white"
+      }`}
     >
       <div className="flex items-center justify-between px-4 py-4">
         <a
@@ -74,14 +100,24 @@ export default function MobileNavbar({ locale, labels }: MobileNavbarProps) {
         </a>
 
         <div className="flex items-center gap-3">
-          <div className="flex items-center rounded-full border border-charcoal/10 bg-charcoal/5 p-1">
+          <div
+            className={`flex items-center rounded-full border p-1 backdrop-blur-md ${
+              solidNavbar
+                ? "border-charcoal/10 bg-charcoal/5"
+                : "border-white/20 bg-white/10"
+            }`}
+          >
             <button
               type="button"
               onClick={() => changeLocale("sv")}
-              className={`rounded-full px-3 py-2 text-sm font-semibold ${
+              className={`rounded-full px-3 py-2 text-sm font-semibold transition-colors duration-300 ${
                 selectedLocale === "sv"
-                  ? "bg-charcoal text-white"
-                  : "text-charcoal/60"
+                  ? solidNavbar
+                    ? "bg-charcoal text-white"
+                    : "bg-white text-charcoal"
+                  : solidNavbar
+                    ? "text-charcoal/60"
+                    : "text-white/70"
               }`}
             >
               SV
@@ -90,10 +126,14 @@ export default function MobileNavbar({ locale, labels }: MobileNavbarProps) {
             <button
               type="button"
               onClick={() => changeLocale("en")}
-              className={`rounded-full px-3 py-2 text-sm font-semibold ${
+              className={`rounded-full px-3 py-2 text-sm font-semibold transition-colors duration-300 ${
                 selectedLocale === "en"
-                  ? "bg-charcoal text-white"
-                  : "text-charcoal/60"
+                  ? solidNavbar
+                    ? "bg-charcoal text-white"
+                    : "bg-white text-charcoal"
+                  : solidNavbar
+                    ? "text-charcoal/60"
+                    : "text-white/70"
               }`}
             >
               EN
@@ -105,7 +145,7 @@ export default function MobileNavbar({ locale, labels }: MobileNavbarProps) {
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen(!menuOpen)}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-charcoal/20"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-current/20"
           >
             <span className="text-2xl">{menuOpen ? "×" : "☰"}</span>
           </button>
@@ -113,7 +153,13 @@ export default function MobileNavbar({ locale, labels }: MobileNavbarProps) {
       </div>
 
       {menuOpen && (
-        <nav className="border-t border-charcoal/10 bg-cream px-6 py-6">
+        <nav
+          className={`border-t px-6 py-6 backdrop-blur-xl ${
+            solidNavbar
+              ? "border-charcoal/10 bg-cream/95 text-charcoal"
+              : "border-white/10 bg-charcoal/95 text-white"
+          }`}
+        >
           <div className="flex flex-col gap-6 text-base font-medium">
             {navItems.map((item) => (
               <Link
