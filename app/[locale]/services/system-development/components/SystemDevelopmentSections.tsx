@@ -191,7 +191,7 @@ export function SystemShowcaseSection({
           className="relative"
         >
           <div className="overflow-hidden rounded-2xl border border-charcoal/10 bg-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-charcoal/10 px-5 py-4">
+            <div className="flex items-center justify-between border-b border-charcoal/10 px-4 py-3 sm:px-5 sm:py-4">
               <div className="flex items-center gap-2">
                 <span className="h-2.5 w-2.5 rounded-full bg-coral" />
                 <span className="h-2.5 w-2.5 rounded-full bg-[#e6c5a8]" />
@@ -202,27 +202,27 @@ export function SystemShowcaseSection({
               </span>
             </div>
 
-            <div className="grid min-h-[340px] grid-cols-[76px_1fr] sm:grid-cols-[115px_1fr]">
-              <div className="space-y-5 bg-charcoal p-3 sm:p-5">
+            <div className="grid min-h-[220px] grid-cols-[68px_1fr] sm:min-h-[340px] sm:grid-cols-[115px_1fr]">
+              <div className="space-y-3 bg-charcoal p-2.5 sm:space-y-5 sm:p-5">
                 <div className="h-7 w-7 rounded-lg bg-coral" />
                 <div className="h-2 w-full rounded-full bg-white/70" />
                 <div className="h-2 w-4/5 rounded-full bg-white/25" />
                 <div className="h-2 w-full rounded-full bg-white/25" />
                 <div className="h-2 w-3/4 rounded-full bg-white/25" />
-                <div className="mt-8 h-2 w-full rounded-full bg-white/25" />
+                <div className="mt-5 h-2 w-full rounded-full bg-white/25 sm:mt-8" />
                 <div className="h-2 w-4/5 rounded-full bg-white/25" />
               </div>
 
-              <div className="min-w-0 bg-[#FAF8F5] p-4 sm:p-6">
+              <div className="min-w-0 bg-[#FAF8F5] p-2 sm:p-6">
                 <div className="flex items-center justify-between gap-2">
                   <div>
                     <div className="h-3 w-24 rounded-full bg-charcoal/80 sm:w-32" />
-                    <div className="mt-2 h-2 w-16 rounded-full bg-charcoal/15" />
+                    <div className="mt-1.5 h-2 w-16 rounded-full bg-charcoal/15 sm:mt-2" />
                   </div>
-                  <div className="h-8 w-8 rounded-full bg-coral/20" />
+                  <div className="h-7 w-7 rounded-full bg-coral/20 sm:h-8 sm:w-8" />
                 </div>
 
-                <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                <div className="mt-3 grid grid-cols-2 gap-2 sm:mt-7 sm:grid-cols-3 sm:gap-3">
                   {[
                     { label: "Projects", value: "24" },
                     { label: "Tasks", value: "86" },
@@ -230,17 +230,17 @@ export function SystemShowcaseSection({
                   ].map((stat, index) => (
                     <div
                       key={stat.label}
-                      className={`rounded-xl border border-charcoal/5 bg-white p-3 ${
+                      className={`rounded-xl border border-charcoal/5 bg-white p-2 sm:p-3 ${
                         index === 2 ? "col-span-2 sm:col-span-1" : ""
                       }`}
                     >
                       <p className="text-[10px] text-charcoal/45">
                         {stat.label}
                       </p>
-                      <p className="mt-2 text-xl font-semibold text-charcoal">
+                      <p className="mt-1 text-lg font-semibold text-charcoal sm:mt-2 sm:text-xl">
                         {stat.value}
                       </p>
-                      <div className="mt-2 h-1.5 rounded-full bg-sand">
+                      <div className="mt-1 h-1 rounded-full bg-sand sm:mt-2 sm:h-1.5">
                         <motion.div
                           initial={{ width: 0 }}
                           whileInView={{ width: `${45 + index * 20}%` }}
@@ -256,12 +256,12 @@ export function SystemShowcaseSection({
                   ))}
                 </div>
 
-                <div className="mt-5 rounded-xl border border-charcoal/5 bg-white p-4">
+                <div className="mt-3 rounded-xl border border-charcoal/5 bg-white p-2 sm:mt-5 sm:p-4">
                   <div className="flex items-center justify-between">
                     <div className="h-2 w-24 rounded-full bg-charcoal/60" />
                     <div className="h-2 w-10 rounded-full bg-coral/40" />
                   </div>
-                  <div className="mt-5 flex h-24 items-end gap-2">
+                  <div className="mt-3 flex h-10 items-end gap-1.5 sm:mt-5 sm:h-24 sm:gap-2">
                     {[38, 58, 45, 75, 55, 88, 68, 96, 72, 84].map(
                       (height, index) => (
                         <motion.div
@@ -280,7 +280,7 @@ export function SystemShowcaseSection({
                   </div>
                 </div>
 
-                <div className="mt-4 flex gap-3">
+                <div className="mt-2 flex gap-3 sm:mt-4">
                   <div className="h-2 flex-1 rounded-full bg-charcoal/10" />
                   <div className="h-2 w-1/4 rounded-full bg-charcoal/10" />
                 </div>
@@ -291,12 +291,12 @@ export function SystemShowcaseSection({
           <motion.div
             animate={{ y: [0, -10, 0] }}
             transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -bottom-6 -left-4 rounded-xl border border-charcoal/10 bg-white px-5 py-4 shadow-xl sm:-left-8"
+            className="absolute -bottom-5 -left-3 rounded-xl border border-charcoal/10 bg-white px-4 py-3 shadow-xl sm:-bottom-6 sm:-left-8 sm:px-5 sm:py-4"
           >
             <p className="text-xs font-semibold text-charcoal/45">
               SYSTEM STATUS
             </p>
-            <div className="mt-2 flex items-center gap-2">
+            <div className="mt-1.5 flex items-center gap-2 sm:mt-2">
               <span className="h-2 w-2 rounded-full bg-[#78a77b]" />
               <span className="text-sm font-semibold">All systems running</span>
             </div>
