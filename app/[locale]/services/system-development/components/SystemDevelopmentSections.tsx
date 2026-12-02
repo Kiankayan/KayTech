@@ -643,17 +643,23 @@ export function SystemTechnologiesSection({
                       whileHover={
                         reducedMotion ? undefined : { y: -6, scale: 1.02 }
                       }
-                      className="group flex min-h-32 items-center gap-4 rounded-2xl border border-charcoal/10 bg-white p-5 shadow-sm transition-all duration-300 hover:border-coral/40 hover:shadow-lg sm:p-6"
+                      className="group flex min-h-32 min-w-0 items-center gap-3 rounded-2xl border border-charcoal/10 bg-white p-3 shadow-sm transition-all duration-300 hover:border-coral/40 hover:shadow-lg sm:gap-4 sm:p-6"
                     >
                       <span
-                        className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110 ${info.accent}`}
+                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110 sm:h-12 sm:w-12 ${info.accent}`}
                       >
                         <info.icon
                           className="h-6 w-6"
                           style={{ color: info.color }}
                         />
                       </span>
-                      <span className="text-base font-semibold sm:text-lg">
+                      <span
+                        className={`min-w-0 text-xs font-semibold leading-snug sm:text-lg ${
+                          technology.toLowerCase() === "postgresql"
+                            ? "whitespace-nowrap"
+                            : "whitespace-normal break-words"
+                        }`}
+                      >
                         {technology}
                       </span>
                     </motion.article>
