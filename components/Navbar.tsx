@@ -131,16 +131,12 @@ export default function Navbar({ locale, labels }: NavbarProps) {
       }`}
     >
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-5 sm:px-6 sm:py-7 lg:px-12">
-        <Link
-          href="/#home"
-          onClick={() => {
-            setActiveSection("home");
-            closeMobileMenu();
-          }}
+        <a
+          href={`/${locale}#home`}
           className="text-2xl font-bold tracking-tight"
         >
           KAY<span className="text-coral">.</span>TECH
-        </Link>
+        </a>
 
         <nav className="hidden items-center gap-10 text-sm font-medium md:flex">
           {navItems.map((item) => (
