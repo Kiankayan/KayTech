@@ -1,146 +1,18 @@
 "use client";
 
-import { useState } from "react";
-
-type ContactFormProps = {
-  labels: {
-    name: string;
-    namePlaceholder: string;
-    email: string;
-    emailPlaceholder: string;
-    company: string;
-    companyPlaceholder: string;
-    service: string;
-    servicePlaceholder: string;
-    webDevelopment: string;
-    systemDevelopment: string;
-    itConsulting: string;
-    other: string;
-    message: string;
-    messagePlaceholder: string;
-    submit: string;
-    sending: string;
-    successTitle: string;
-    successMessage: string;
-    errorTitle: string;
-    errorMessage: string;
-    required: string;
-  };
-};
-
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/xyewbjdl";
+import useContactForm from "@/components/contact/useContactForm";
+import type { ContactFormProps } from "@/components/contact/contactFormTypes";
 
 export default function ContactForm({ labels }: ContactFormProps) {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    company: "",
-    service: "",
-    message: "",
-  });
-
-  const [errors, setErrors] = useState<Record<string, string>>({});
-  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const handleChange = (
-    event: React.ChangeEvent<
-      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >,
-  ) => {
-    const { name, value } = event.target;
-
-    setFormData((previous) => ({
-      ...previous,
-      [name]: value,
-    }));
-
-    setErrors((previous) => ({
-      ...previous,
-      [name]: "",
-    }));
-
-    setStatus("idle");
-  };
-
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-
-    const newErrors: Record<string, string> = {};
-
-    if (!formData.name.trim()) {
-      newErrors.name = labels.required;
-    }
-
-    if (!formData.email.trim()) {
-      newErrors.email = labels.required;
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = labels.errorMessage;
-    }
-
-    if (!formData.message.trim()) {
-      newErrors.message = labels.required;
-    }
-
-    setErrors(newErrors);
-
-    if (Object.keys(newErrors).length > 0) {
-      return;
-    }
-
-    setIsSubmitting(true);
-    setStatus("idle");
-
-    try {
-      const submissionData = new FormData(event.currentTarget);
-
-      const serviceLabels: Record<string, string> = {
-        "web-development": labels.webDevelopment,
-        "system-development": labels.systemDevelopment,
-        "it-consulting": labels.itConsulting,
-        other: labels.other,
-      };
-
-      submissionData.set(
-        "service",
-        serviceLabels[formData.service] ?? formData.service,
-      );
-
-      if (!formData.company.trim()) {
-        submissionData.delete("company");
-      }
-
-      submissionData.append("_subject", "New contact request - KAY TECH");
-
-      const response = await fetch(FORMSPREE_ENDPOINT, {
-        method: "POST",
-        body: submissionData,
-        headers: {
-          Accept: "application/json",
-        },
-      });
-
-      if (!response.ok) {
-        throw new Error("Form submission failed");
-      }
-
-      setStatus("success");
-      setFormData({
-        name: "",
-        email: "",
-        company: "",
-        service: "",
-        message: "",
-      });
-    } catch {
-      setStatus("error");
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  const inputClass =
-    "w-full rounded-xl border border-charcoal/15 bg-white px-5 py-4 text-charcoal outline-none transition focus:border-coral focus:ring-2 focus:ring-coral/20";
+  const {
+    formData,
+    errors,
+    status,
+    isSubmitting,
+    handleChange,
+    handleSubmit,
+    inputClass,
+  } = useContactForm(labels);
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
@@ -154,6 +26,7 @@ export default function ContactForm({ labels }: ContactFormProps) {
           autoComplete="off"
         />
       </div>
+
       <div className="grid gap-6 md:grid-cols-2">
         <div>
           <label htmlFor="name" className="mb-2 block text-sm font-semibold">
