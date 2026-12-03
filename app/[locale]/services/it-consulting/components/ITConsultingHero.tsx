@@ -94,17 +94,19 @@ export default function ITConsultingHero({
           <motion.div
             animate={{ y: [0, -10, 0] }}
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            className="relative z-10 rounded-3xl border border-charcoal/10 bg-white p-6 shadow-2xl sm:p-9"
+            className="relative z-10 rounded-3xl border border-charcoal/10 bg-white p-3 shadow-2xl sm:p-9"
           >
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta">
                   KAY TECH
                 </p>
-                <h2 className="mt-2 text-xl font-semibold">Digital strategy</h2>
+                <h2 className="mt-1 text-lg font-semibold sm:mt-2 sm:text-xl">
+                  Digital strategy
+                </h2>
               </div>
 
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-coral/10">
+              <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-coral/10 sm:h-12 sm:w-12">
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -118,15 +120,17 @@ export default function ITConsultingHero({
               </div>
             </div>
 
-            <div className="mt-8 rounded-2xl bg-[#fffaf5] p-5">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-semibold">Strategic roadmap</span>
-                <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
+            <div className="mt-3 rounded-2xl bg-[#fffaf5] p-3 sm:mt-8 sm:p-5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold sm:text-sm">
+                  Strategic roadmap
+                </span>
+                <span className="shrink-0 rounded-full bg-green-100 px-2 py-1 text-[9px] font-semibold text-green-700 sm:px-3 sm:text-xs">
                   In progress
                 </span>
               </div>
 
-              <div className="mt-6 space-y-5">
+              <div className="mt-3 space-y-3 sm:mt-6 sm:space-y-5">
                 {strategyItems.map((item, index) => (
                   <motion.div
                     key={item.number}
@@ -134,24 +138,26 @@ export default function ITConsultingHero({
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.7 + index * 0.2, duration: 0.5 }}
                   >
-                    <div className="flex items-center gap-3">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-coral/10 text-xs font-bold text-terracotta">
+                    <div className="flex items-center gap-2 sm:gap-3">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-coral/10 text-[10px] font-bold text-terracotta sm:h-9 sm:w-9 sm:rounded-xl sm:text-xs">
                         {item.number}
                       </span>
 
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-semibold">{item.title}</p>
-                        <p className="mt-1 text-xs text-charcoal/50">
+                        <p className="text-xs font-semibold sm:text-sm">
+                          {item.title}
+                        </p>
+                        <p className="mt-0.5 text-[9px] leading-tight text-charcoal/50 sm:mt-1 sm:text-xs">
                           {item.description}
                         </p>
                       </div>
 
-                      <span className="text-xs font-semibold text-terracotta">
+                      <span className="text-[9px] font-semibold text-terracotta sm:text-xs">
                         0{index + 1}
                       </span>
                     </div>
 
-                    <div className="ml-12 mt-3 h-1.5 overflow-hidden rounded-full bg-charcoal/5">
+                    <div className="ml-9 mt-1.5 h-1 overflow-hidden rounded-full bg-charcoal/5 sm:ml-12 sm:mt-3 sm:h-1.5">
                       <motion.div
                         initial={{ width: 0 }}
                         animate={{
@@ -171,23 +177,29 @@ export default function ITConsultingHero({
               </div>
             </div>
 
-            <div className="mt-6 grid grid-cols-2 gap-4">
-              <div className="rounded-2xl border border-charcoal/10 p-4">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-coral/10 text-terracotta">
-                  <span className="text-lg">◇</span>
+            <div className="mt-3 grid grid-cols-2 gap-2 sm:mt-6 sm:gap-4">
+              <div className="rounded-xl border border-charcoal/10 p-2.5 sm:rounded-2xl sm:p-4">
+                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-coral/10 text-terracotta sm:h-9 sm:w-9 sm:rounded-xl">
+                  <span className="text-base">◇</span>
                 </div>
-                <p className="mt-3 text-sm font-semibold">Smart decisions</p>
-                <p className="mt-1 text-xs text-charcoal/50">
+                <p className="mt-1.5 text-xs font-semibold sm:mt-3 sm:text-sm">
+                  Smart decisions
+                </p>
+                <p className="mt-0.5 text-[9px] leading-tight text-charcoal/50 sm:mt-1 sm:text-xs">
                   Technology with purpose
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-charcoal/10 p-4">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-terracotta/10 text-terracotta">
-                  <span className="text-lg">↗</span>
+              <div className="rounded-xl border border-charcoal/10 p-2.5 sm:rounded-2xl sm:p-4">
+                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-terracotta/10 text-terracotta sm:h-9 sm:w-9 sm:rounded-xl">
+                  <span className="text-base">↗</span>
                 </div>
-                <p className="mt-3 text-sm font-semibold">Future ready</p>
-                <p className="mt-1 text-xs text-charcoal/50">Built to grow</p>
+                <p className="mt-1.5 text-xs font-semibold sm:mt-3 sm:text-sm">
+                  Future ready
+                </p>
+                <p className="mt-0.5 text-[9px] leading-tight text-charcoal/50 sm:mt-1 sm:text-xs">
+                  Built to grow
+                </p>
               </div>
             </div>
           </motion.div>
@@ -195,15 +207,17 @@ export default function ITConsultingHero({
           <motion.div
             animate={{ y: [0, 10, 0], rotate: [0, 2, 0] }}
             transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -right-3 top-1/4 z-20 rounded-2xl border border-white/70 bg-white/95 p-4 shadow-xl backdrop-blur-md sm:-right-7"
+            className="absolute -right-2 top-1/4 z-20 rounded-2xl border border-white/70 bg-white/95 p-2.5 shadow-xl backdrop-blur-md sm:-right-7 sm:p-4"
           >
-            <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-green-100 text-green-700">
+            <div className="flex items-center gap-2 sm:gap-3">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-green-100 text-green-700 sm:h-9 sm:w-9 sm:rounded-xl">
                 ✓
               </span>
               <div>
-                <p className="text-xs font-semibold">Strategy aligned</p>
-                <p className="mt-1 text-[10px] text-charcoal/50">
+                <p className="text-[9px] font-semibold sm:text-xs">
+                  Strategy aligned
+                </p>
+                <p className="mt-1 text-[8px] text-charcoal/50 sm:text-[10px]">
                   Clear direction
                 </p>
               </div>
