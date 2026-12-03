@@ -355,7 +355,7 @@ function ProcessStepItem({
 
   return (
     <motion.article
-      className="relative"
+      className="relative flex items-start gap-5 md:block"
       whileHover={reducedMotion ? undefined : { y: -8 }}
     >
       <motion.div
@@ -368,38 +368,40 @@ function ProcessStepItem({
                 color: circleColor,
               }
         }
-        className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full border border-terracotta/40 bg-cream text-lg font-semibold text-terracotta shadow-sm"
+        className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-terracotta/40 bg-cream text-lg font-semibold text-terracotta shadow-sm"
       >
         0{index + 1}
       </motion.div>
 
-      <motion.h3
-        style={
-          reducedMotion
-            ? undefined
-            : {
-                opacity: textOpacity,
-                y: textY,
-              }
-        }
-        className="mt-7 text-xl font-semibold"
-      >
-        {step.title}
-      </motion.h3>
+      <div className="min-w-0 flex-1">
+        <motion.h3
+          style={
+            reducedMotion
+              ? undefined
+              : {
+                  opacity: textOpacity,
+                  y: textY,
+                }
+          }
+          className="text-xl font-semibold md:mt-7"
+        >
+          {step.title}
+        </motion.h3>
 
-      <motion.p
-        style={
-          reducedMotion
-            ? undefined
-            : {
-                opacity: textOpacity,
-                y: textY,
-              }
-        }
-        className="mt-4 max-w-xs leading-relaxed text-charcoal/65"
-      >
-        {step.description}
-      </motion.p>
+        <motion.p
+          style={
+            reducedMotion
+              ? undefined
+              : {
+                  opacity: textOpacity,
+                  y: textY,
+                }
+          }
+          className="mt-2 max-w-xs leading-relaxed text-charcoal/65 md:mt-4"
+        >
+          {step.description}
+        </motion.p>
+      </div>
     </motion.article>
   );
 }
@@ -452,6 +454,20 @@ export function ITConsultingProcessSection({
         </motion.div>
 
         <div className="relative mt-20 grid gap-10 md:grid-cols-4 md:gap-6">
+          <div className="absolute bottom-7 left-7 top-7 w-px bg-charcoal/15 md:hidden" />
+
+          <motion.div
+            style={
+              reducedMotion
+                ? undefined
+                : {
+                    scaleY: smoothProgress,
+                    transformOrigin: "top",
+                  }
+            }
+            className="absolute bottom-7 left-7 top-7 w-px bg-coral md:hidden"
+          />
+
           <div className="absolute left-0 right-0 top-7 hidden h-px bg-charcoal/15 md:block" />
 
           <motion.div
