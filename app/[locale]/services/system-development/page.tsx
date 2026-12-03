@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import SystemDevelopmentHero from "./components/SystemDevelopmentHero";
-import {
-  SystemFeaturesSection,
-  SystemShowcaseSection,
-  SystemProcessSection,
-  SystemTechnologiesSection,
-} from "./components/SystemDevelopmentSections";
+import { SystemFeaturesSection } from "./components/sections/SystemFeaturesSection";
+import { SystemShowcaseSection } from "./components/sections/SystemShowcaseSection";
+import { SystemProcessSection } from "./components/sections/SystemProcessSection";
+import { SystemTechnologiesSection } from "./components/sections/SystemTechnologiesSection";
 import SystemDevelopmentCTA from "./components/SystemDevelopmentCTA";
 
 type Props = {
