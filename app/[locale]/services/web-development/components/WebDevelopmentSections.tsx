@@ -280,11 +280,39 @@ function ProcessStepItem({
   );
   const color = useTransform(activation, [0, 1], ["#b96854", "#ffffff"]);
 
+  const segmentProgress = useTransform(
+    progress,
+    [index / Math.max(total - 1, 1), (index + 1) / Math.max(total - 1, 1)],
+    [0, 1],
+  );
+
+  const finalTailProgress = useTransform(progress, [0.85, 1], [0, 1]);
+  const isLastStep = index === total - 1;
+
   return (
     <motion.article
-      className="relative z-10 grid grid-cols-[56px_minmax(0,1fr)] items-start gap-x-5 md:block"
+      className="relative grid grid-cols-[56px_minmax(0,1fr)] items-start gap-x-5 md:block"
       whileHover={reducedMotion ? undefined : { y: -8 }}
     >
+      <div
+        className={`absolute left-[27px] z-0 w-px bg-charcoal/15 md:hidden ${
+          isLastStep ? "top-7 h-[66px]" : "top-7 h-[calc(100%+40px)]"
+        }`}
+      />
+
+      <motion.div
+        className={`absolute left-[27px] z-0 w-px origin-top bg-coral md:hidden ${
+          isLastStep ? "top-7 h-[66px]" : "top-7 h-[calc(100%+40px)]"
+        }`}
+        style={{
+          scaleY: reducedMotion
+            ? 1
+            : isLastStep
+              ? finalTailProgress
+              : segmentProgress,
+        }}
+      />
+
       <motion.div
         style={
           reducedMotion
@@ -309,7 +337,7 @@ function ProcessStepItem({
                 y: textY,
               }
         }
-        className="pt-1 md:pt-0"
+        className="relative z-10 pt-1 md:pt-0"
       >
         <h3 className="text-xl font-semibold md:mt-8">{step.title}</h3>
 
@@ -369,15 +397,6 @@ export function WebProcessSection({
         </motion.div>
 
         <div className="relative mt-20 grid gap-10 md:grid-cols-4 md:gap-6">
-          <div className="absolute left-[27px] top-7 z-0 h-[calc(100%-56px)] w-px bg-charcoal/15 md:hidden" />
-
-          <motion.div
-            className="absolute left-[27px] top-7 z-0 h-[calc(100%-56px)] w-px origin-top bg-coral md:hidden"
-            style={{
-              scaleY: reducedMotion ? 1 : progress,
-            }}
-          />
-
           <div className="absolute left-0 right-0 top-7 hidden h-px bg-charcoal/15 md:block" />
 
           <motion.div
