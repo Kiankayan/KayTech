@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import WebDevelopmentHero from "./components/WebDevelopmentHero";
-import {
-  WebFeaturesSection,
-  WebShowcaseSection,
-  WebProcessSection,
-  WebTechnologiesSection,
-} from "./components/WebDevelopmentSections";
+import { WebFeaturesSection } from "./components/sections/WebFeaturesSection";
+import { WebShowcaseSection } from "./components/sections/WebShowcaseSection";
+import { WebProcessSection } from "./components/sections/WebProcessSection";
+import { WebTechnologiesSection } from "./components/sections/WebTechnologiesSection";
 import WebDevelopmentCTA from "./components/WebDevelopmentCTA";
 
 type Props = {
