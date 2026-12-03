@@ -141,7 +141,7 @@ export default async function ContactPage() {
                 </p>
               </div>
 
-              <div className="flex justify-start">
+              <div className="flex justify-center">
                 <CalendlyButton locale={locale} />
               </div>
             </div>

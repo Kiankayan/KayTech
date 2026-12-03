@@ -124,7 +124,7 @@ export default function ContactForm({ labels }: ContactFormProps) {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="cursor-pointer rounded-full bg-coral px-8 py-4 font-semibold text-white transition hover:bg-charcoal disabled:cursor-not-allowed disabled:opacity-60"
+        className="mx-auto block cursor-pointer rounded-full bg-coral px-8 py-4 font-semibold text-white transition hover:bg-charcoal disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isSubmitting ? labels.sending : labels.submit}
       </button>
