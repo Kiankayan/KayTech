@@ -205,6 +205,7 @@ export default function MobileNavbar({ locale, labels }: MobileNavbarProps) {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
+                  className="relative w-fit after:absolute after:-bottom-2 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-out after:content-[''] hover:after:scale-x-100"
                 >
                   {item.label}
                 </Link>
