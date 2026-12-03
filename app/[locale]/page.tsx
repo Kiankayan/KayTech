@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import AboutSection from "@/components/AboutSection";
 import ApproachSection from "@/components/ApproachSection";
 import ExpertiseSection from "@/components/ExpertiseSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import ServicesSection from "@/components/ServicesSection";
-import AnimatedHeading from "@/components/AnimatedHeading";
-import AnimatedReveal from "@/components/AnimatedReveal";
-import AnimatedSectionHeading from "@/components/AnimatedSectionHeading";
+import HomeHero from "@/components/home/HomeHero";
+import HomeContactSection from "@/components/home/HomeContactSection";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -151,64 +149,13 @@ export default async function Home() {
 
   return (
     <main className="bg-cream text-charcoal">
-      <section
-        id="home"
-        className="relative flex min-h-screen flex-col overflow-hidden bg-charcoal text-white"
-      >
-        <div className="absolute inset-0">
-          <video
-            className="h-full w-full object-cover"
-            src="/videos/kaytech-hero.mp4"
-            poster="/images/kaytech-hero-poster.webp"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-          />
-          <div className="absolute inset-0 bg-charcoal/65" />
-          <div className="absolute inset-0 bg-gradient-to-r from-charcoal/80 via-charcoal/45 to-transparent" />
-        </div>
-
-        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center px-6 py-20 lg:px-12">
-          <div className="max-w-3xl">
-            <AnimatedReveal delay={0.1}>
-              <p className="mb-8 text-sm font-semibold uppercase tracking-[0.3em] text-coral">
-                {t("eyebrow")}
-              </p>
-            </AnimatedReveal>
-
-            <AnimatedHeading className="max-w-3xl text-5xl font-semibold leading-[1.08] tracking-tight sm:text-6xl lg:text-8xl">
-              {t("title")}
-              <span className="text-coral">.</span>
-            </AnimatedHeading>
-
-            <AnimatedReveal delay={0.35}>
-              <p className="mt-8 max-w-xl text-lg leading-relaxed text-white/80 sm:text-xl">
-                {t("description")}
-              </p>
-            </AnimatedReveal>
-
-            <AnimatedReveal delay={0.55}>
-              <div className="mt-10 flex flex-wrap gap-4">
-                <a
-                  href="#contact"
-                  className="rounded-full bg-coral px-8 py-4 text-sm font-semibold text-white transition hover:bg-white hover:text-charcoal"
-                >
-                  {t("button")} →
-                </a>
-
-                <a
-                  href="#services"
-                  className="rounded-full border border-white/40 px-8 py-4 text-sm font-semibold text-white transition hover:border-coral hover:bg-white/10"
-                >
-                  {nav("services")}
-                </a>
-              </div>
-            </AnimatedReveal>
-          </div>
-        </div>
-      </section>
+      <HomeHero
+        eyebrow={t("eyebrow")}
+        title={t("title")}
+        description={t("description")}
+        buttonText={t("button")}
+        servicesText={nav("services")}
+      />
 
       <ServicesSection
         eyebrow={s("eyebrow")}
@@ -246,53 +193,15 @@ export default async function Home() {
         testimonials={testimonialItems}
       />
 
-      <section
-        id="contact"
-        className="scroll-mt-24 md:scroll-mt-0 relative overflow-hidden bg-charcoal px-6 py-24 text-white lg:px-12 lg:py-32"
-      >
-        <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-terracotta/20 blur-3xl" />
-
-        <div className="relative mx-auto max-w-7xl">
-          <div className="max-w-3xl">
-            <AnimatedSectionHeading>
-              <p className="text-sm font-semibold uppercase tracking-[0.3em] text-coral">
-                {c("eyebrow")}
-              </p>
-            </AnimatedSectionHeading>
-
-            <AnimatedSectionHeading delay={0.15}>
-              <h2 className="mt-6 text-4xl font-semibold tracking-tight sm:text-5xl lg:text-7xl">
-                {c("title")}
-                <span className="text-coral">.</span>
-              </h2>
-            </AnimatedSectionHeading>
-
-            <AnimatedSectionHeading delay={0.3}>
-              <p className="mt-8 max-w-2xl text-lg leading-relaxed text-white/70">
-                {c("description")}
-              </p>
-            </AnimatedSectionHeading>
-
-            <AnimatedSectionHeading delay={0.45}>
-              <Link
-                href={`/${locale}/contact`}
-                className="mt-10 inline-flex items-center gap-4 rounded-full bg-coral px-8 py-4 text-sm font-semibold text-white transition-all duration-300 hover:translate-x-2 hover:bg-white hover:text-charcoal"
-              >
-                {c("button")}
-                <span className="text-xl">→</span>
-              </Link>
-            </AnimatedSectionHeading>
-
-            <AnimatedSectionHeading delay={0.6}>
-              <p className="mt-8 text-sm text-white/50">{c("emailLabel")}</p>
-            </AnimatedSectionHeading>
-
-            <AnimatedSectionHeading delay={0.75}>
-              <p className="mt-2 text-sm text-white/70">{c("availability")}</p>
-            </AnimatedSectionHeading>
-          </div>
-        </div>
-      </section>
+      <HomeContactSection
+        locale={locale}
+        eyebrow={c("eyebrow")}
+        title={c("title")}
+        description={c("description")}
+        buttonText={c("button")}
+        emailLabel={c("emailLabel")}
+        availability={c("availability")}
+      />
     </main>
   );
 }
