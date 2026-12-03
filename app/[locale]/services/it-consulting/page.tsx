@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import ITConsultingHero from "./components/ITConsultingHero";
-import {
-  ITConsultingFeaturesSection,
-  ITConsultingShowcaseSection,
-  ITConsultingProcessSection,
-  ITConsultingTechnologiesSection,
-} from "./components/ITConsultingSections";
+import { ITConsultingFeaturesSection } from "./components/sections/ITConsultingFeaturesSection";
+import { ITConsultingShowcaseSection } from "./components/sections/ITConsultingShowcaseSection";
+import { ITConsultingProcessSection } from "./components/sections/ITConsultingProcessSection";
+import { ITConsultingTechnologiesSection } from "./components/sections/ITConsultingTechnologiesSection";
 import ITConsultingCTA from "./components/ITConsultingCTA";
 
 type Props = {
