@@ -53,7 +53,42 @@ export default async function ContactPage() {
         </ContactPageAnimations>
 
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-16">
-          <ContactPageAnimations direction="left">
+          <ContactPageAnimations
+            direction="right"
+            delay={0.15}
+            className="order-1 lg:order-2"
+          >
+            <ContactForm
+              labels={{
+                name: t("name"),
+                namePlaceholder: t("namePlaceholder"),
+                email: t("email"),
+                emailPlaceholder: t("emailPlaceholder"),
+                company: t("company"),
+                companyPlaceholder: t("companyPlaceholder"),
+                service: t("service"),
+                servicePlaceholder: t("servicePlaceholder"),
+                webDevelopment: t("webDevelopment"),
+                systemDevelopment: t("systemDevelopment"),
+                itConsulting: t("itConsulting"),
+                other: t("other"),
+                message: t("message"),
+                messagePlaceholder: t("messagePlaceholder"),
+                submit: t("submit"),
+                sending: t("sending"),
+                successTitle: t("successTitle"),
+                successMessage: t("successMessage"),
+                errorTitle: t("errorTitle"),
+                errorMessage: t("errorMessage"),
+                required: t("required"),
+              }}
+            />
+          </ContactPageAnimations>
+
+          <ContactPageAnimations
+            direction="left"
+            className="order-2 lg:order-1"
+          >
             <div className="mb-8">
               <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-coral">
                 {locale === "sv" ? "Vårt verksamhetsområde" : "Our location"}
@@ -82,34 +117,6 @@ export default async function ContactPage() {
                 referrerPolicy="strict-origin-when-cross-origin"
               />
             </div>
-          </ContactPageAnimations>
-
-          <ContactPageAnimations direction="right" delay={0.15}>
-            <ContactForm
-              labels={{
-                name: t("name"),
-                namePlaceholder: t("namePlaceholder"),
-                email: t("email"),
-                emailPlaceholder: t("emailPlaceholder"),
-                company: t("company"),
-                companyPlaceholder: t("companyPlaceholder"),
-                service: t("service"),
-                servicePlaceholder: t("servicePlaceholder"),
-                webDevelopment: t("webDevelopment"),
-                systemDevelopment: t("systemDevelopment"),
-                itConsulting: t("itConsulting"),
-                other: t("other"),
-                message: t("message"),
-                messagePlaceholder: t("messagePlaceholder"),
-                submit: t("submit"),
-                sending: t("sending"),
-                successTitle: t("successTitle"),
-                successMessage: t("successMessage"),
-                errorTitle: t("errorTitle"),
-                errorMessage: t("errorMessage"),
-                required: t("required"),
-              }}
-            />
           </ContactPageAnimations>
         </div>
 
