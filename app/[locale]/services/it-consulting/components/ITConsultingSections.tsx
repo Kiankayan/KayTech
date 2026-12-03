@@ -215,30 +215,30 @@ export function ITConsultingShowcaseSection({
           className="relative"
         >
           <div className="overflow-hidden rounded-2xl border border-charcoal/10 bg-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-charcoal/10 px-5 py-4">
+            <div className="flex items-center justify-between border-b border-charcoal/10 px-3 py-2.5 sm:px-5 sm:py-4">
               <div className="flex items-center gap-2">
                 <span className="h-2.5 w-2.5 rounded-full bg-coral" />
                 <span className="h-2.5 w-2.5 rounded-full bg-[#D9C6A8]" />
                 <span className="h-2.5 w-2.5 rounded-full bg-terracotta/50" />
               </div>
 
-              <span className="text-xs font-medium text-charcoal/40">
+              <span className="text-[9px] font-medium text-charcoal/40 sm:text-xs">
                 {demoLabel}
               </span>
             </div>
 
-            <div className="bg-[#F8F7F3] p-5 sm:p-8">
-              <div className="mb-7 flex items-center justify-between">
+            <div className="bg-[#F8F7F3] p-1.5 sm:p-8">
+              <div className="mb-2 flex items-center justify-between sm:mb-7">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-widest text-charcoal/40">
+                  <p className="text-[9px] font-semibold uppercase tracking-widest text-charcoal/40 sm:text-xs">
                     Architecture overview
                   </p>
-                  <p className="mt-1 text-lg font-semibold">
+                  <p className="mt-0.5 text-sm font-semibold sm:mt-1 sm:text-lg">
                     Digital ecosystem
                   </p>
                 </div>
 
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sand text-sm font-semibold text-terracotta">
+                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-sand text-[10px] font-semibold text-terracotta sm:h-10 sm:w-10 sm:rounded-xl sm:text-sm">
                   KT
                 </div>
               </div>
@@ -254,17 +254,17 @@ export function ITConsultingShowcaseSection({
                         duration: 0.5,
                         delay: index * 0.15,
                       }}
-                      className="flex items-center gap-4 rounded-xl border border-charcoal/10 bg-white p-4 shadow-sm"
+                      className="flex items-center gap-2.5 rounded-xl border border-charcoal/10 bg-white p-2 shadow-sm sm:gap-4 sm:p-4"
                     >
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-sand text-sm font-semibold text-terracotta">
+                      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-sand text-[10px] font-semibold text-terracotta sm:h-11 sm:w-11 sm:text-sm">
                         {layer.icon}
                       </div>
 
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold text-charcoal">
+                        <p className="text-[11px] font-semibold text-charcoal sm:text-sm">
                           {layer.label}
                         </p>
-                        <p className="mt-1 text-xs text-charcoal/50">
+                        <p className="mt-0.5 text-[9px] leading-tight text-charcoal/50 sm:mt-1 sm:text-xs">
                           {layer.detail}
                         </p>
                       </div>
@@ -273,7 +273,7 @@ export function ITConsultingShowcaseSection({
                     </motion.div>
 
                     {index < architectureLayers.length - 1 && (
-                      <div className="flex h-8 justify-center">
+                      <div className="flex h-2.5 justify-center sm:h-8">
                         <motion.div
                           initial={{ height: 0 }}
                           whileInView={{ height: "100%" }}
@@ -287,11 +287,11 @@ export function ITConsultingShowcaseSection({
                 ))}
               </div>
 
-              <div className="mt-6 flex items-center justify-between rounded-xl bg-sand px-4 py-3">
-                <span className="text-xs font-medium text-terracotta">
+              <div className="mt-2 flex items-center justify-between rounded-lg bg-sand px-2.5 py-1.5 sm:mt-6 sm:rounded-xl sm:px-4 sm:py-3">
+                <span className="text-[9px] font-medium text-terracotta sm:text-xs">
                   Connected architecture
                 </span>
-                <span className="text-xs font-semibold text-terracotta">
+                <span className="text-[9px] font-semibold text-terracotta sm:text-xs">
                   4 layers
                 </span>
               </div>
@@ -301,14 +301,14 @@ export function ITConsultingShowcaseSection({
           <motion.div
             animate={{ y: [0, -9, 0] }}
             transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -bottom-6 -left-4 rounded-xl border border-charcoal/10 bg-white px-5 py-4 shadow-xl sm:-left-8"
+            className="absolute -bottom-4 -left-2 rounded-xl border border-charcoal/10 bg-white px-2.5 py-2.5 shadow-xl sm:-bottom-6 sm:-left-8 sm:px-5 sm:py-4"
           >
-            <p className="text-xs font-semibold text-charcoal/45">
+            <p className="text-[9px] font-semibold text-charcoal/45 sm:text-xs">
               TECHNICAL STRATEGY
             </p>
-            <div className="mt-2 flex items-center gap-2">
+            <div className="mt-1 flex items-center gap-2 sm:mt-2">
               <span className="h-2 w-2 rounded-full bg-coral" />
-              <span className="text-sm font-semibold">
+              <span className="text-[11px] font-semibold sm:text-sm">
                 Built for the future
               </span>
             </div>
