@@ -31,50 +31,33 @@ export default function useNavbar(locale: string) {
   }, []);
 
   useEffect(() => {
-    const sections = document.querySelectorAll<HTMLElement>(
-      "#home, #services, #about, #contact",
+    const sections = Array.from(
+      document.querySelectorAll<HTMLElement>(
+        "#home, #services, #about, #contact",
+      ),
     );
 
-    const observer = new IntersectionObserver(
-      () => {
-        const viewportCenter = window.innerHeight / 2;
-        const bandTop = window.innerHeight * 0.35;
-        const bandBottom = window.innerHeight * 0.65;
+    const handleScroll = () => {
+      const activationPoint = window.innerHeight * 0.4;
 
-        const visibleSections = Array.from(sections).filter((section) => {
-          const rect = section.getBoundingClientRect();
+      const currentSection = sections
+        .filter(
+          (section) => section.getBoundingClientRect().top <= activationPoint,
+        )
+        .at(-1);
 
-          return rect.bottom > bandTop && rect.top < bandBottom;
-        });
-
-        if (visibleSections.length === 0) return;
-
-        const currentSection = visibleSections.reduce((closest, section) => {
-          const closestRect = closest.getBoundingClientRect();
-          const currentRect = section.getBoundingClientRect();
-
-          const closestDistance = Math.abs(
-            closestRect.top + closestRect.height / 2 - viewportCenter,
-          );
-
-          const currentDistance = Math.abs(
-            currentRect.top + currentRect.height / 2 - viewportCenter,
-          );
-
-          return currentDistance < closestDistance ? section : closest;
-        });
-
+      if (currentSection) {
         setActiveSection(currentSection.id);
-      },
-      {
-        rootMargin: "-35% 0px -35% 0px",
-        threshold: 0,
-      },
-    );
+      }
+    };
 
-    sections.forEach((section) => observer.observe(section));
+    handleScroll();
 
-    return () => observer.disconnect();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   useLayoutEffect(() => {
