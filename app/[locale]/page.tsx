@@ -126,23 +126,29 @@ export default async function Home() {
   const testimonialItems = [
     {
       quote:
-        "The team understood our vision and turned it into a modern digital experience.",
+        locale === "sv"
+          ? "Teamet förstod vår vision och förvandlade den till en modern digital upplevelse."
+          : "The team understood our vision and turned it into a modern digital experience.",
       name: "Alex Morgan",
-      role: "Business Owner",
+      role: locale === "sv" ? "Företagare" : "Business Owner",
       image: "/images/testimonial-1.jpg",
     },
     {
       quote:
-        "A smooth development process with a strong focus on quality and usability.",
+        locale === "sv"
+          ? "En smidig utvecklingsprocess med stort fokus på kvalitet och användarvänlighet."
+          : "A smooth development process with a strong focus on quality and usability.",
       name: "Jamie Taylor",
-      role: "Project Manager",
+      role: locale === "sv" ? "Projektledare" : "Project Manager",
       image: "/images/testimonial-2.jpg",
     },
     {
       quote:
-        "Their technical approach helped us turn a complex idea into a clear solution.",
+        locale === "sv"
+          ? "Deras tekniska arbetssätt hjälpte oss att omvandla en komplex idé till en tydlig lösning."
+          : "Their technical approach helped us turn a complex idea into a clear solution.",
       name: "Jordan Lee",
-      role: "Founder",
+      role: locale === "sv" ? "Grundare" : "Founder",
       image: "/images/testimonial-3.jpg",
     },
   ];
