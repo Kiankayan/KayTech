@@ -1,7 +1,8 @@
 "use client";
 
-import { Link, usePathname, useRouter } from "../i18n/navigation";
-import { useEffect, useLayoutEffect, useState } from "react";
+import { Link } from "../i18n/navigation";
+import useNavbar from "./navbar/useNavbar";
+import NavbarLinks from "./navbar/NavbarLinks";
 
 type NavbarProps = {
   locale: string;
@@ -15,112 +16,25 @@ type NavbarProps = {
 };
 
 export default function Navbar({ locale, labels }: NavbarProps) {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
-  const [selectedLocale, setSelectedLocale] = useState(locale);
-  const [isAnimating, setIsAnimating] = useState(false);
-
-  const pathname = usePathname();
-  const router = useRouter();
-
-  const isHomePage = pathname === "/";
-  const solidNavbar = scrolled || !isHomePage;
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY >= window.innerHeight - 100);
-    };
-
-    handleScroll();
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-
-  useEffect(() => {
-    const sections = document.querySelectorAll<HTMLElement>(
-      "#home, #services, #about, #contact",
-    );
-
-    const observer = new IntersectionObserver(
-      () => {
-        const viewportCenter = window.innerHeight / 2;
-        const bandTop = window.innerHeight * 0.35;
-        const bandBottom = window.innerHeight * 0.65;
-
-        const visibleSections = Array.from(sections).filter((section) => {
-          const rect = section.getBoundingClientRect();
-
-          return rect.bottom > bandTop && rect.top < bandBottom;
-        });
-
-        if (visibleSections.length === 0) return;
-
-        const currentSection = visibleSections.reduce((closest, section) => {
-          const closestRect = closest.getBoundingClientRect();
-          const currentRect = section.getBoundingClientRect();
-
-          const closestDistance = Math.abs(
-            closestRect.top + closestRect.height / 2 - viewportCenter,
-          );
-
-          const currentDistance = Math.abs(
-            currentRect.top + currentRect.height / 2 - viewportCenter,
-          );
-
-          return currentDistance < closestDistance ? section : closest;
-        });
-
-        setActiveSection(currentSection.id);
-      },
-      {
-        rootMargin: "-35% 0px -35% 0px",
-        threshold: 0,
-      },
-    );
-
-    sections.forEach((section) => observer.observe(section));
-
-    return () => observer.disconnect();
-  }, []);
-
-  useLayoutEffect(() => {
-    setIsAnimating(false);
-    setSelectedLocale(locale);
-  }, [locale]);
-
-  const changeLocale = (nextLocale: "sv" | "en") => {
-    if (nextLocale === locale) return;
-
-    setIsAnimating(true);
-    setSelectedLocale(nextLocale);
-
-    window.setTimeout(() => {
-      router.replace(pathname, { locale: nextLocale });
-    }, 300);
-  };
-
-  const closeMobileMenu = () => setMobileMenuOpen(false);
+  const {
+    mobileMenuOpen,
+    setMobileMenuOpen,
+    activeSection,
+    setActiveSection,
+    selectedLocale,
+    isAnimating,
+    pathname,
+    solidNavbar,
+    changeLocale,
+    closeMobileMenu,
+  } = useNavbar(locale);
 
   const navItems = [
     { label: labels.home, href: "/#home", section: "home" },
     { label: labels.services, href: "/#services", section: "services" },
     { label: labels.about, href: "/#about", section: "about" },
     { label: labels.contact, href: "/#contact", section: "contact" },
-  ];
-
-  const navLinkClass = (section: string, mobile = false) =>
-    `relative ${
-      mobile ? "w-fit" : ""
-    } after:absolute after:-bottom-2 after:left-0 after:h-px after:w-full after:origin-left after:bg-current after:transition-transform after:duration-300 after:ease-out after:content-[''] ${
-      activeSection === section
-        ? "after:scale-x-100"
-        : "after:scale-x-0 hover:after:scale-x-100"
-    }`;
+  ] as const;
 
   return (
     <header
@@ -139,16 +53,11 @@ export default function Navbar({ locale, labels }: NavbarProps) {
         </a>
 
         <nav className="hidden items-center gap-10 text-sm font-medium md:flex">
-          {navItems.map((item) => (
-            <Link
-              key={item.section}
-              href={item.href}
-              onClick={() => setActiveSection(item.section)}
-              className={navLinkClass(item.section)}
-            >
-              {item.label}
-            </Link>
-          ))}
+          <NavbarLinks
+            items={navItems}
+            activeSection={activeSection}
+            onNavigate={setActiveSection}
+          />
         </nav>
 
         <div className="flex items-center gap-3">
@@ -279,19 +188,15 @@ export default function Navbar({ locale, labels }: NavbarProps) {
             }`}
           >
             <nav className="flex flex-col gap-6 text-base font-medium">
-              {navItems.map((item) => (
-                <Link
-                  key={item.section}
-                  href={item.href}
-                  onClick={() => {
-                    setActiveSection(item.section);
-                    closeMobileMenu();
-                  }}
-                  className={navLinkClass(item.section, true)}
-                >
-                  {item.label}
-                </Link>
-              ))}
+              <NavbarLinks
+                items={navItems}
+                activeSection={activeSection}
+                mobile
+                onNavigate={(section) => {
+                  setActiveSection(section);
+                  closeMobileMenu();
+                }}
+              />
 
               <Link
                 href="/#contact"
