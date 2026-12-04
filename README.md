@@ -1,36 +1,94 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# KAY TECH
+
+**Digital Studio & Technology**
+
+KAY TECH is a modern digital studio focused on building digital experiences, web applications and custom software solutions for businesses.
+
+The website presents KAY TECH's services, approach, technical expertise and contact options through a modern, responsive and bilingual experience.
+
+## Services
+
+- **Web Development** – Modern websites and responsive web applications.
+- **System Development** – Custom systems and applications designed around business needs.
+- **IT Consulting** – Technical guidance, architecture and digital development strategies.
+
+## Features
+
+- Bilingual website with Swedish and English support.
+- Responsive design for desktop, tablet and mobile.
+- Animated sections and interactive navigation.
+- Dedicated service pages.
+- Contact form with Formspree integration.
+- Meeting bookings through Calendly.
+- Privacy policy page.
+- Modern and accessible user interface.
+
+## Tech Stack
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Motion
+- next-intl
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js
+- npm
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Kiankayan/KayTech.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd KayTech
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+To create a production build:
 
-## Learn More
+```bash
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+To start the production server:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run start
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Status
 
-## Deploy on Vercel
+KAY TECH's website is developed and preparing for production deployment.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## License
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+All rights reserved.
+
+---
+
+**KAY TECH – Digital Studio & Technology**
