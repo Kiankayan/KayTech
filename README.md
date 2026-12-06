@@ -6,7 +6,7 @@ KAY TECH is a modern digital studio focused on building digital experiences, web
 
 The website presents KAY TECH's services, approach, technical expertise and contact options through a modern, responsive and bilingual experience.
 
-**Live Website:** [Visit KAY TECH](PASTE_YOUR_VERCEL_URL_HERE)
+**Live Website:** [Visit KAY TECH](https://kay-tech.vercel.app/)
 
 ## Preview
 
