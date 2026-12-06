@@ -8,7 +8,13 @@ The website presents KAY TECH's services, approach, technical expertise and cont
 
 **Live Website:** [Visit KAY TECH](PASTE_YOUR_VERCEL_URL_HERE)
 
-\<p align="center">   \<img src="[https://raw.githubusercontent.com/Kiankayan/KayTech/main/public/images/screenshots/homepage.png](https://raw.githubusercontent.com/Kiankayan/KayTech/main/public/images/screenshots/homepage.png)" width="32%" />   \<img src="[https://raw.githubusercontent.com/Kiankayan/KayTech/main/public/images/screenshots/services.png](https://raw.githubusercontent.com/Kiankayan/KayTech/main/public/images/screenshots/services.png)" width="32%" />   \<img src="[https://raw.githubusercontent.com/Kiankayan/KayTech/main/public/images/screenshots/system-development.png](https://raw.githubusercontent.com/Kiankayan/KayTech/main/public/images/screenshots/system-development.png)" width="32%" /> \</p>
+## Preview
+
+![Homepage](https://raw.githubusercontent.com/Kiankayan/KayTech/main/public/images/screenshots/homepage.png)
+
+![Services](https://raw.githubusercontent.com/Kiankayan/KayTech/main/public/images/screenshots/services.png)
+
+![System Development](https://raw.githubusercontent.com/Kiankayan/KayTech/main/public/images/screenshots/system-development.png)
 
 ## Services
 
@@ -36,47 +42,42 @@ The website presents KAY TECH's services, approach, technical expertise and cont
 
 ### Web Development
 
-
+![Web Development](https://raw.githubusercontent.com/Kiankayan/KayTech/main/public/images/screenshots/web-development.png)
 
 ### Work Process
 
-
+![Work Process](https://raw.githubusercontent.com/Kiankayan/KayTech/main/public/images/screenshots/process.png)
 
 ### Contact
 
-
+![Contact](https://raw.githubusercontent.com/Kiankayan/KayTech/main/public/images/screenshots/contact.png)
 
 ### Meeting Booking
 
-
+![Meeting Booking](https://raw.githubusercontent.com/Kiankayan/KayTech/main/public/images/screenshots/booking.png)
 
 ## Tech Stack
 
 **Core**
-
 - Next.js
 - React
 - TypeScript
 - Tailwind CSS
 
 **Animation & Graphics**
-
 - Motion
 - WebGPU
 - vgpu
 - WGSL Shaders
 
 **Internationalization**
-
 - next-intl
 
 **Icons**
-
 - Lucide React
 - React Icons
 
 **Integrations**
-
 - Formspree
 - Calendly
 
