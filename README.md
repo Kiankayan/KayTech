@@ -30,6 +30,11 @@ The website presents KAY TECH's services, approach, technical expertise and cont
 - Meeting bookings through Calendly.
 - Privacy policy page.
 - Modern and accessible user interface.
+- SEO optimization with page metadata, sitemap and robots.txt.
+- Search engine-friendly page structure.
+- Dynamic metadata and localized content for Swedish and English.
+- Responsive design for desktop, tablet and mobile.
+- Animated sections and interactive navigation powered by Motion.
 
 ## More Screenshots
 
