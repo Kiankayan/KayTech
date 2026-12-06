@@ -8,7 +8,11 @@ The website presents KAY TECH's services, approach, technical expertise and cont
 
 **Live Website:** [Visit KAY TECH](PASTE_YOUR_VERCEL_URL_HERE)
 
-\<p align="center">   \<img src="public/images/screenshots/homepage.png" width="32%" />   \<img src="public/images/screenshots/services.png" width="32%" />   \<img src="public/images/screenshots/system-development.png" width="32%" /> \</p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Kiankayan/KayTech/main/public/images/screenshots/homepage.png" width="32%" />
+  <img src="https://raw.githubusercontent.com/Kiankayan/KayTech/main/public/images/screenshots/services.png" width="32%" />
+  <img src="https://raw.githubusercontent.com/Kiankayan/KayTech/main/public/images/screenshots/system-development.png" width="32%" />
+</p>
 
 ## Services
 
@@ -31,19 +35,19 @@ The website presents KAY TECH's services, approach, technical expertise and cont
 
 ### Web Development
 
-
+![Web Development](https://raw.githubusercontent.com/Kiankayan/KayTech/main/public/images/screenshots/web-development.png)
 
 ### Work Process
 
-
+![Work Process](https://raw.githubusercontent.com/Kiankayan/KayTech/main/public/images/screenshots/process.png)
 
 ### Contact
 
-
+![Contact](https://raw.githubusercontent.com/Kiankayan/KayTech/main/public/images/screenshots/contact.png)
 
 ### Meeting Booking
 
-
+![Meeting Booking](https://raw.githubusercontent.com/Kiankayan/KayTech/main/public/images/screenshots/booking.png)
 
 ## Tech Stack
 
