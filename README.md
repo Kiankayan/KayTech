@@ -6,6 +6,10 @@ KAY TECH is a modern digital studio focused on building digital experiences, web
 
 The website presents KAY TECH's services, approach, technical expertise and contact options through a modern, responsive and bilingual experience.
 
+**Live Website:** [Visit KAY TECH](PASTE_YOUR_VERCEL_URL_HERE)
+
+\<p align="center">   \<img src="public/images/screenshots/homepage.png" width="32%" />   \<img src="public/images/screenshots/services.png" width="32%" />   \<img src="public/images/screenshots/system-development.png" width="32%" /> \</p>
+
 ## Services
 
 - **Web Development** – Modern websites and responsive web applications.
@@ -22,6 +26,24 @@ The website presents KAY TECH's services, approach, technical expertise and cont
 - Meeting bookings through Calendly.
 - Privacy policy page.
 - Modern and accessible user interface.
+
+## More Screenshots
+
+### Web Development
+
+
+
+### Work Process
+
+
+
+### Contact
+
+
+
+### Meeting Booking
+
+
 
 ## Tech Stack
 
@@ -83,7 +105,7 @@ npm run start
 
 ## Project Status
 
-KAY TECH's website is developed and preparing for production deployment.
+Completed and deployed on Vercel.
 
 ## License
 
