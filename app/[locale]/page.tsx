@@ -7,6 +7,7 @@ import TestimonialsSection from "@/components/TestimonialsSection";
 import ServicesSection from "@/components/ServicesSection";
 import HomeHero from "@/components/home/HomeHero";
 import HomeContactSection from "@/components/home/HomeContactSection";
+import StatisticsSection from "@/components/StatisticsSection";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -36,6 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function Home() {
   const t = await getTranslations("Hero");
+  const stats = await getTranslations("Statistics");
   const nav = await getTranslations("Navigation");
   const s = await getTranslations("Services");
   const a = await getTranslations("About");
@@ -161,6 +163,17 @@ export default async function Home() {
         description={t("description")}
         buttonText={t("button")}
         servicesText={nav("services")}
+      />
+
+      <StatisticsSection
+        eyebrow={stats("eyebrow")}
+        title={stats("title")}
+        description={stats("description")}
+        languages={stats("languages")}
+        serviceAreas={stats("serviceAreas")}
+        responsive={stats("responsive")}
+        availability={stats("availability")}
+        demoLabel={stats("demoLabel")}
       />
 
       <ServicesSection

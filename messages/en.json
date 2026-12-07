@@ -269,5 +269,15 @@
     "title": "Let's find the right direction for your digital development.",
     "description": "Tell us about your technical challenges and future goals. Together, we can identify opportunities and find a solution that fits your business.",
     "buttonText": "Book a consultation"
+  },
+  "Statistics": {
+    "eyebrow": "Ideas into Impact",
+    "title": "Digital experiences built around possibilities.",
+    "description": "A glimpse into what modern technology can make possible.",
+    "languages": "Languages",
+    "serviceAreas": "Service Areas",
+    "responsive": "Responsive Design",
+    "availability": "Digital Availability",
+    "demoLabel": "Illustrative figures – not measured customer results"
   }
 }

@@ -270,5 +270,15 @@
     "title": "Låt oss hitta rätt riktning för din digitala utveckling.",
     "description": "Berätta om dina tekniska utmaningar och framtida mål. Tillsammans kan vi identifiera möjligheter och hitta en lösning som passar verksamheten.",
     "buttonText": "Boka ett samtal"
+  },
+  "Statistics": {
+    "eyebrow": "Från idé till resultat",
+    "title": "Digitala upplevelser byggda på möjligheter.",
+    "description": "En inblick i vad modern teknik kan göra möjligt.",
+    "languages": "Språk",
+    "serviceAreas": "Tjänsteområden",
+    "responsive": "Responsiv design",
+    "availability": "Digital tillgänglighet",
+    "demoLabel": "Illustrativa värden – inte uppmätta kundresultat"
   }
 }
