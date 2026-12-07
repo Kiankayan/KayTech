@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import useContactForm from "@/components/contact/useContactForm";
 import type { ContactFormProps } from "@/components/contact/contactFormTypes";
 
@@ -13,6 +14,8 @@ export default function ContactForm({ labels }: ContactFormProps) {
     handleSubmit,
     inputClass,
   } = useContactForm(labels);
+
+  const shouldReduceMotion = useReducedMotion();
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
@@ -129,15 +132,54 @@ export default function ContactForm({ labels }: ContactFormProps) {
         {isSubmitting ? labels.sending : labels.submit}
       </button>
 
-      {status === "success" && (
-        <div
-          role="status"
-          className="rounded-xl bg-green-50 p-5 text-green-800"
-        >
-          <p className="font-semibold">{labels.successTitle}</p>
-          <p className="mt-1 text-sm">{labels.successMessage}</p>
-        </div>
-      )}
+      <AnimatePresence mode="wait">
+        {status === "success" && (
+          <motion.div
+            key="success"
+            role="status"
+            aria-live="polite"
+            initial={
+              shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 14 }
+            }
+            animate={{ opacity: 1, y: 0 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+            transition={{
+              duration: shouldReduceMotion ? 0.15 : 0.45,
+              ease: "easeOut",
+            }}
+            className="rounded-xl bg-green-50 p-5 text-green-800"
+          >
+            <div className="flex items-start gap-3">
+              <motion.svg
+                viewBox="0 0 24 24"
+                fill="none"
+                className="mt-0.5 h-6 w-6 shrink-0"
+                aria-hidden="true"
+              >
+                <motion.path
+                  d="M5 12.5L10 17L19 7"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  initial={shouldReduceMotion ? false : { pathLength: 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{
+                    duration: 0.55,
+                    delay: shouldReduceMotion ? 0 : 0.2,
+                    ease: "easeOut",
+                  }}
+                />
+              </motion.svg>
+
+              <div>
+                <p className="font-semibold">{labels.successTitle}</p>
+                <p className="mt-1 text-sm">{labels.successMessage}</p>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {status === "error" && (
         <div role="alert" className="rounded-xl bg-red-50 p-5 text-red-800">
