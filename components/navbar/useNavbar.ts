@@ -31,24 +31,34 @@ export default function useNavbar(locale: string) {
   }, []);
 
   useEffect(() => {
-    const sections = Array.from(
-      document.querySelectorAll<HTMLElement>(
-        "#home, #services, #about, #contact",
-      ),
-    );
+    if (!isHomePage) {
+      setActiveSection("");
+      return;
+    }
+
+    const sectionIds = ["home", "services", "about", "contact"];
 
     const handleScroll = () => {
-      const activationPoint = window.innerHeight * 0.4;
-
-      const currentSection = sections
-        .filter(
-          (section) => section.getBoundingClientRect().top <= activationPoint,
-        )
-        .at(-1);
-
-      if (currentSection) {
-        setActiveSection(currentSection.id);
+      if (window.scrollY <= 100) {
+        setActiveSection("home");
+        return;
       }
+
+      const activationPoint = window.innerHeight * 0.35;
+
+      let currentSection = "home";
+
+      for (const id of sectionIds) {
+        const section = document.getElementById(id);
+
+        if (!section) continue;
+
+        if (section.getBoundingClientRect().top <= activationPoint) {
+          currentSection = id;
+        }
+      }
+
+      setActiveSection(currentSection);
     };
 
     handleScroll();
@@ -58,18 +68,23 @@ export default function useNavbar(locale: string) {
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
-  }, []);
+  }, [pathname, locale, isHomePage]);
 
   useLayoutEffect(() => {
     setIsAnimating(false);
     setSelectedLocale(locale);
-  }, [locale]);
+
+    if (isHomePage) {
+      setActiveSection("home");
+    }
+  }, [locale, isHomePage]);
 
   const changeLocale = (nextLocale: "sv" | "en") => {
     if (nextLocale === locale) return;
 
     setIsAnimating(true);
     setSelectedLocale(nextLocale);
+    setActiveSection("home");
 
     window.setTimeout(() => {
       router.replace(pathname, { locale: nextLocale });
